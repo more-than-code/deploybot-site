@@ -14,7 +14,7 @@ the site deploys from a merge, with no token on any machine.
 | Deploy | `site/scripts/deploy.sh` on Joe's Mac, Wrangler direct upload with a Cloudflare API token in `~/.config/deploybot/cloudflare-pages-token` | Cloudflare Pages Git integration: a push to `main` deploys production, a push to `dev` a preview. No token anywhere |
 | Pages project | `deploybot-site` (direct upload) | `deploybot-landing` (Git). A direct-upload project cannot be switched to Git |
 | Gates | by hand, before `deploy.sh` | CI on every PR and push to `dev`/`main` (`.github/workflows/ci.yml`), and Pages runs build and guard before publishing |
-| Licence of the site code | AGPL-3.0-only (bot-control-plane) | Apache-2.0, this repo's licence (Joe's choice to confirm) |
+| Licence of the site code | AGPL-3.0-only (bot-control-plane) | Apache-2.0, this repo's licence (Joe chose it 2026-11-29) |
 | `GITHUB_URL` (the About page's GitHub link) | `more-than-code/deploybot` (redirects since the rename) | `more-than-code/deploybot-site`, in the site and the console |
 
 The pages, `_redirects`, `_headers`, `llms.txt` and the built output are unchanged: `build/` is byte
