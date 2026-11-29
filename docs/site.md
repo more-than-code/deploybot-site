@@ -144,7 +144,7 @@ deployment in the Pages dashboard.
 To release: check that CI passed on the `dev` commit, then move `main` to it (a fast-forward, no merge
 commit). The push to `main` deploys production.
 
-## Pages project (set by Joe in the Cloudflare dashboard)
+## Pages project (created 2026-11-29 in Joe's Cloudflare dashboard)
 
 A direct-upload project cannot be connected to Git later, so the site moves to a new project; the
 old direct-upload project `deploybot-site` holds that name until it is deleted.
@@ -159,7 +159,8 @@ old direct-upload project `deploybot-site` holds that name until it is deleted.
 | Build output directory | `build` |
 | Root directory | `/` |
 | Environment variables (production and preview) | `NODE_VERSION=22`, `PNPM_VERSION=10.28.0` |
-| Custom domain | `deploybot.dev`, at the cutover |
+| Production address | `https://deploybot-landing.pages.dev` (first build: `main` at `ebc4b21`) |
+| Custom domain | `deploybot.dev`, at the cutover (not added yet) |
 
 The variables are tool versions only: never put a secret in them, since every build of this public
 repo can read them.
