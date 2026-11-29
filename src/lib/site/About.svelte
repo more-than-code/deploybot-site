@@ -242,7 +242,7 @@
 		{
 			icon: UsersIcon,
 			title: "A small team's servers, without sharing SSH",
-			body: 'The organization owns the hosts. Each project gets the access it needs, each person their role, and every change lands in the audit log.'
+			body: 'The organization owns the hosts. Each project gets the access it needs, each person their role, and changes are recorded in the audit log.'
 		},
 		{
 			icon: MessageSquareIcon,

@@ -59,7 +59,7 @@
 		<text class="back" x={C} y={C + 47} text-anchor="middle" font-size="11" font-weight="600">Rolled back.</text>
 	</svg>
 	<figcaption class="text-muted-foreground mt-2 text-center text-sm">
-		Every change your AI agent makes goes round this loop.
+		A deploy from your AI agent goes round this loop.
 	</figcaption>
 </figure>
 
