@@ -120,11 +120,19 @@ https://:version.:project.pages.dev/*
   host matches two rules (`noindex, noindex`, still valid); every other header is set by one rule.
 - Redirects are applied before headers.
 
+## Updated date
+
+The footer shows "Updated <date>": the last commit that changed `src/` or `static/`, written to
+`src/lib/site/updated.ts` (not committed) by `scripts/site-updated.mjs`, which `check`, `test` and
+`build` run first. It comes from git history, never the build clock, and the build fails when git gives
+no date. A shallow clone (as some hosts make) gives the date of the checked-out commit.
+
 ## Release path
 
 | Branch | How it moves | What Pages does |
 |---|---|---|
 | `dev` (default) | pull requests only | builds a preview on `dev.<project>.pages.dev` |
+| `claude/*` (agent work branches) | pushes from agent sessions | builds a preview per branch, so Joe can see each round from his phone before a merge (Joe, 2026-11-29). Preview URLs are public to anyone with the link |
 | `main` | fast-forward from `dev`, by Joe or a release thread on Joe's word | builds production (`deploybot.dev`) |
 
 Nobody holds a deploy token. CI (`.github/workflows/ci.yml`, GitHub-hosted runners) runs install,
@@ -145,7 +153,7 @@ old direct-upload project `deploybot-site` holds that name until it is deleted.
 |---|---|
 | Project | `deploybot-landing`, connected to `more-than-code/deploybot-site` |
 | Production branch | `main` |
-| Preview branches | custom: include `dev` only (pull requests and other branches are not built) |
+| Preview branches | custom: include `dev` and `claude/*` (other branches are not built) |
 | Framework preset | None |
 | Build command | `pnpm build && pnpm guard` (Pages runs `pnpm install` first, detected from `pnpm-lock.yaml`) |
 | Build output directory | `build` |

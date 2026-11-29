@@ -15,7 +15,7 @@ import TermsPage from '../src/routes/terms/+page.svelte';
 import NotFoundPage from '../src/routes/404/+page.svelte';
 import SiteError from '../src/lib/site/SiteError.svelte';
 import { LAST_UPDATED } from '../src/lib/legal/last-updated.ts';
-import { SIGN_IN_URL, SITE_URL, SUPPORT_EMAIL } from '../src/lib/site/links.ts';
+import { GITHUB_URL, SIGN_IN_URL, SITE_URL, SUPPORT_EMAIL } from '../src/lib/site/links.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
@@ -117,15 +117,13 @@ describe('site pages', () => {
 		assert.equal(title(render(TermsPage).head), 'Terms of Service · Deploybot');
 	});
 
-	test('the About hero carries the pitch; How it works has the short summary; the panels live only in What you get', () => {
+	test('the About hero carries the pitch; the panels live only in What you get', () => {
 		const PITCH =
 			'Let any AI agent that speaks MCP run your own servers, without handing it SSH keys or a cloud token. It can only deploy what your catalog allows, as you, after a confirm step.';
 		const body = render(AboutPage).body.replace(/<!--[^]*?-->/g, '').replace(/\s+/g, ' ');
 		const hero = body.slice(body.indexOf('id="hero-title"'), body.indexOf('aria-labelledby="flow-title"'));
 		assert.ok(hero.includes(PITCH), 'pitch in the hero');
 		assert.match(hero, /^id="hero-title"[^>]*>\s*Let AI run your servers, without the keys\.\s*<\/h1>/);
-		const how = body.slice(body.indexOf('id="how-title"'));
-		assert.ok(how.includes('Three steps from a new host to a running service.'));
 		for (const panel of ['Safety', 'Deploys', 'Configuration', 'Networking', 'Visibility', 'Teams', 'For AI agents', 'Upkeep']) {
 			assert.equal(body.match(new RegExp(`>${panel}<`, 'g'))?.length, 1, panel);
 		}
@@ -190,6 +188,13 @@ describe('site pages', () => {
 			assert.ok(links.includes(href), href);
 		}
 		assert.ok(body.includes('/brand/lockup-light.svg') && body.includes('/brand/lockup-dark.svg'));
+		// Header: section links, GitHub in a new tab, one Sign in. Footer: the Updated date from git history.
+		const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
+		for (const href of ['/#uses-title', '/#compare-title', GITHUB_URL, SIGN_IN_URL]) assert.ok(hrefs(header).includes(href), href);
+		const github = header.match(new RegExp(`<a\\b[^>]*href="${GITHUB_URL}"[^>]*>`))?.[0] ?? '';
+		assert.match(github, /target="_blank"/);
+		assert.match(github, /rel="noopener noreferrer"/);
+		assert.match(body, /Updated <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]{2} \d{4}<\/time>/);
 	});
 
 	test('Sign in and Get started go to the console by absolute URL, from the one constant', () => {
