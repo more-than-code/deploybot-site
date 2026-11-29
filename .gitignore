@@ -1,3 +1,6 @@
 node_modules/
 .svelte-kit/
 build/
+
+# Skill Forge registry skills: the Project environment installs them in threads; `skf sync` writes them locally
+/.agents/skills/*
