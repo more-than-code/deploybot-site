@@ -175,5 +175,6 @@ direct-upload project `deploybot-site` and the Cloudflare API token that `deploy
 
 Done 2026-11-29 on Joe's word: the apex was already a CNAME to the old direct-upload project
 (`deploybot-site.pages.dev`), not an A record to us1, so the cutover was moving the custom domain
-from `deploybot-site` to `deploybot-landing`. Rollback now: remove `deploybot.dev` from
-`deploybot-landing` and add it back to `deploybot-site` (kept until Joe says to delete it).
+from `deploybot-site` to `deploybot-landing`. Joe then had the old project `deploybot-site` and
+its API token (`deploybot-site Pages deploy`) deleted the same day. Rollback now: in
+`deploybot-landing`, roll production back to an earlier deployment, or move `main` back.
