@@ -6,13 +6,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "pnpm updated && vite build && node scripts/postbuild.mjs",
     "build:diagram": "node scripts/build-pitch-diagram.mjs",
     "preview": "vite preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "check": "pnpm updated && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "prepare": "svelte-kit sync || echo ''",
-    "test": "node --import ./tests/register.mjs --test tests/*.test.ts",
-    "guard": "node --import ./tests/register.mjs --test tests/guard.build.ts"
+    "test": "pnpm updated && node --import ./tests/register.mjs --test tests/*.test.ts",
+    "guard": "node --import ./tests/register.mjs --test tests/guard.build.ts",
+    "updated": "node scripts/site-updated.mjs"
   },
   "devDependencies": {
     "@lucide/svelte": "1.23.0",

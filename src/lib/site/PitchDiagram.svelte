@@ -68,7 +68,7 @@
     <rect class="card" x="720" y="114" width="200" height="44" rx="12" stroke-width="1.5"/>
     <g class="line" transform="translate(734 126) scale(0.8333)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></g>
     <text class="ink" x="764" y="134" font-size="15" font-weight="600">Mac mini</text>
-    <text class="muted" x="764" y="150" font-size="12">on your desk</text>
+    <text class="muted" x="764" y="150" font-size="12">running Linux</text>
     <rect class="card" x="720" y="164" width="200" height="44" rx="12" stroke-width="1.5"/>
     <g class="line" transform="translate(734 176) scale(0.8333)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></g>
     <text class="ink" x="764" y="184" font-size="15" font-weight="600">VPS</text>

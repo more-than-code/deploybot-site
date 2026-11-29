@@ -1,5 +1,10 @@
 <script lang="ts">
 	import BellRingIcon from '@lucide/svelte/icons/bell-ring';
+	import HouseIcon from '@lucide/svelte/icons/house';
+	import KeyRoundIcon from '@lucide/svelte/icons/key-round';
+	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
+	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
+	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
 	import BotIcon from '@lucide/svelte/icons/bot';
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import CircleXIcon from '@lucide/svelte/icons/circle-x';
@@ -9,8 +14,9 @@
 	import SlidersHorizontalIcon from '@lucide/svelte/icons/sliders-horizontal';
 	import ShieldIcon from '@lucide/svelte/icons/shield';
 	import UsersIcon from '@lucide/svelte/icons/users';
-	import { GITHUB_URL, INSTALL_GUIDE_URL, REPO_URL, SIGN_IN_URL } from './links';
+	import { INSTALL_GUIDE_URL, REPO_URL, SIGN_IN_URL } from './links';
 	import ComponentsDiagram from './ComponentsDiagram.svelte';
+	import HeroCycle from './HeroCycle.svelte';
 	import PitchDiagram from './PitchDiagram.svelte';
 
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -226,10 +232,23 @@
 		}
 	];
 
-	const steps = [
-		{ title: 'Enrol a host', body: 'Install the agent and join the host to your organization.' },
-		{ title: 'Add a catalog entry', body: 'Describe the program or container you want to run.' },
-		{ title: 'Deploy and watch', body: 'Deploy it to your hosts and view its health and logs.' }
+	// Use cases: only what ships today (claims ledger in the PR that added them).
+	const useCases = [
+		{
+			icon: HouseIcon,
+			title: 'A home server you can hand to an agent',
+			body: 'A Raspberry Pi behind your router dials out, so no port is opened. Ask your agent to deploy from your catalog, and give it an HTTPS address on your own domain when you want it public.'
+		},
+		{
+			icon: UsersIcon,
+			title: "A small team's servers, without sharing SSH",
+			body: 'The organization owns the hosts. Each project gets the access it needs, each person their role, and changes are recorded in the audit log.'
+		},
+		{
+			icon: MessageSquareIcon,
+			title: 'Ship a new version from chat',
+			body: 'Ask for the new image tag. Deploybot shows the plan, waits for your yes, deploys, waits for health checks, and rolls back if the new version is unhealthy.'
+		}
 	];
 
 	const startSteps = [
@@ -239,21 +258,81 @@
 	];
 </script>
 
-<section class="py-10 sm:py-16" aria-labelledby="hero-title">
-	<h1 id="hero-title" class="text-4xl font-semibold tracking-tight sm:text-5xl">
-		Let AI run your servers, without the keys.
-	</h1>
-	<p class="text-muted-foreground mt-4 max-w-2xl text-lg">
-		Let any AI agent that speaks MCP run your own servers, without handing it SSH keys or a cloud token. It can
-		only deploy what your catalog allows, as you, after a confirm step.
-	</p>
-	<div class="mt-8 flex flex-wrap gap-3">
-		<a class={primaryButton} href={SIGN_IN_URL}>Get started</a>
-		<a class={outlineButton} href={GITHUB_URL} rel="noopener noreferrer" target="_blank"
-			>View on GitHub<span class="sr-only">{' (opens in a new tab)'}</span></a
-		>
+<section class="grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-[1.1fr_1fr]" aria-labelledby="hero-title">
+	<div>
+		<h1 id="hero-title" class="text-4xl font-semibold tracking-tight sm:text-5xl">
+			Let AI run your servers, without the keys.
+		</h1>
+		<p class="text-muted-foreground mt-4 max-w-2xl text-lg">
+			Let any AI agent that speaks MCP run your own servers, without handing it SSH keys or a cloud token. It
+			can only deploy what your catalog allows, as you, after a confirm step.
+		</p>
+		<div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+			<a class={primaryButton} href={SIGN_IN_URL}>Get started</a>
+			<a class={linkClass + ' text-sm font-medium'} href="#visual-title">See it in action ↓</a>
+		</div>
+		<p class="text-muted-foreground mt-3 text-sm">Agent for Linux amd64 and arm64 · Open source</p>
 	</div>
-	<p class="text-muted-foreground mt-3 text-sm">Agent for Linux amd64 and arm64 · Open source</p>
+	<HeroCycle />
+</section>
+
+<section class="py-8" aria-labelledby="value-title">
+	<h2 id="value-title" class="text-2xl font-semibold tracking-tight">Hand AI the work, not the keys</h2>
+	<div class="mt-4 grid gap-4 md:grid-cols-3">
+		<div class="rounded-xl border p-5">
+			<div class="bg-muted flex flex-wrap items-center gap-2 rounded-lg p-3 text-xs" aria-hidden="true">
+				<span class="bg-background rounded-md border px-2 py-1">AI agent</span>
+				<span class="text-muted-foreground">→</span>
+				<span class="bg-primary text-primary-foreground rounded-md px-2 py-1">Deploybot</span>
+				<span class="text-muted-foreground">←</span>
+				<span class="bg-background rounded-md border px-2 py-1">your host</span>
+				<span class="text-status-down basis-full">no SSH key, no cloud token</span>
+			</div>
+			<div class="mt-4 flex items-center gap-2">
+				<KeyRoundIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
+				<h3 class="font-semibold">No keys for the AI</h3>
+			</div>
+			<p class="text-muted-foreground mt-2 text-sm">
+				Your agent signs in as you over MCP. Hosts dial out to Deploybot, so there is no open port and no SSH key
+				or cloud token to hand over.
+			</p>
+		</div>
+		<div class="rounded-xl border p-5">
+			<div class="bg-muted rounded-lg p-3 text-xs" aria-hidden="true">
+				<p class="text-muted-foreground border-l-2 pl-2 font-mono">plan: deploy website</p>
+				<p class="mt-2 flex gap-2">
+					<span class="bg-primary text-primary-foreground rounded-md px-2 py-1">Confirm</span>
+					<span class="bg-background rounded-md border px-2 py-1">Cancel</span>
+				</p>
+			</div>
+			<div class="mt-4 flex items-center gap-2">
+				<ListChecksIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
+				<h3 class="font-semibold">Nothing changes until you confirm</h3>
+			</div>
+			<p class="text-muted-foreground mt-2 text-sm">
+				The agent can only use what your catalog allows. Every change shows a plan first and waits for your yes.
+			</p>
+		</div>
+		<div class="rounded-xl border p-5">
+			<div class="bg-muted space-y-1.5 rounded-lg p-3 text-xs" aria-hidden="true">
+				<p class="flex items-center gap-2">
+					<span class="bg-status-down size-2 rounded-full"></span>new version: unhealthy
+				</p>
+				<p class="flex items-center gap-2">
+					<span class="bg-status-up size-2 rounded-full"></span>rolled back: healthy
+				</p>
+			</div>
+			<div class="mt-4 flex items-center gap-2">
+				<RotateCcwIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
+				<h3 class="font-semibold">Bad deploys roll back on their own</h3>
+			</div>
+			<p class="text-muted-foreground mt-2 text-sm">
+				A deploy waits for its health checks. When the new version is unhealthy, the previous one comes back and
+				the deploy history says why.
+			</p>
+		</div>
+	</div>
+	<p class="text-muted-foreground mt-2 text-xs">Illustrative interface.</p>
 </section>
 
 <section class="py-8" aria-labelledby="flow-title">
@@ -324,54 +403,14 @@
 	</div>
 </section>
 
-<section class="py-8" aria-labelledby="compare-title">
-	<h2 id="compare-title" class="text-2xl font-semibold tracking-tight">Three ways to let AI run your servers</h2>
-	<!-- From sm up: the comparison table. On phones: one card per approach (the table is hidden there). -->
-	<table class="mt-4 w-full text-left text-sm max-sm:hidden" aria-labelledby="compare-title">
-		<thead>
-			<tr class="border-b">
-				<th scope="col" class="py-2 pr-4"><span class="sr-only">Aspect</span></th>
-				{#each approaches as approach (approach.name)}
-					<th
-						scope="col"
-						class={[
-							'px-3 py-2 align-bottom font-medium',
-							approach.highlight && 'bg-primary/5 text-primary border-primary rounded-t-lg border-t-2'
-						]}>{approach.name}</th
-					>
-				{/each}
-			</tr>
-		</thead>
-		<tbody>
-			{#each aspects as aspect (aspect.key)}
-				<tr class="border-b align-top">
-					<th scope="row" class="py-2 pr-4 font-medium">{aspect.label}</th>
-					{#each approaches as approach (approach.name)}
-						<td class={['px-3 py-2', approach.highlight ? 'bg-primary/5' : 'text-muted-foreground']}
-							>{approach[aspect.key]}</td
-						>
-					{/each}
-				</tr>
-			{/each}
-		</tbody>
-	</table>
-	<ul class="mt-4 grid gap-4 sm:hidden">
-		{#each approaches as approach (approach.name)}
-			<li
-				class={[
-					'rounded-xl border p-4',
-					approach.highlight && 'bg-primary/5 border-primary border-t-2'
-				]}
-			>
-				<h3 class={['font-semibold', approach.highlight && 'text-primary']}>{approach.name}</h3>
-				<dl class="mt-2 space-y-2 text-sm">
-					{#each aspects as aspect (aspect.key)}
-						<div>
-							<dt class="font-medium">{aspect.label}</dt>
-							<dd class="text-muted-foreground">{approach[aspect.key]}</dd>
-						</div>
-					{/each}
-				</dl>
+<section class="py-8" aria-labelledby="uses-title">
+	<h2 id="uses-title" class="text-2xl font-semibold tracking-tight">Use cases</h2>
+	<ul class="mt-4 grid gap-4 md:grid-cols-3" role="list">
+		{#each useCases as useCase (useCase.title)}
+			<li class="rounded-xl border p-5">
+				<useCase.icon class="text-primary size-5" aria-hidden="true" />
+				<h3 class="mt-2 font-semibold">{useCase.title}</h3>
+				<p class="text-muted-foreground mt-2 text-sm">{useCase.body}</p>
 			</li>
 		{/each}
 	</ul>
@@ -379,6 +418,9 @@
 
 <section class="py-8" aria-labelledby="features-title">
 	<h2 id="features-title" class="text-2xl font-semibold tracking-tight">What you get</h2>
+	<p class="text-muted-foreground mt-2">Safety, deploys, configuration, networking, visibility, teams, tools for AI agents and upkeep.</p>
+	<details class="group mt-4">
+		<summary class={`${linkClass} cursor-pointer text-sm font-medium`}>Show all features</summary>
 	<div class="mt-4 grid gap-4 md:grid-cols-2">
 		{#each features as feature (feature.title)}
 			<div class="rounded-xl border p-5">
@@ -399,6 +441,7 @@
 			</div>
 		{/each}
 	</div>
+	</details>
 </section>
 
 <section class="py-8" aria-labelledby="ai-title">
@@ -428,20 +471,6 @@
 	<p class="mt-4 text-sm">
 		<a class={linkClass} href="/llms.txt">Read the full list for AI agents</a>
 	</p>
-</section>
-
-<section class="py-8" aria-labelledby="how-title">
-	<h2 id="how-title" class="text-2xl font-semibold tracking-tight">How it works</h2>
-	<p class="text-muted-foreground mt-2">Three steps from a new host to a running service.</p>
-	<ol class="mt-4 grid gap-4 sm:grid-cols-3">
-		{#each steps as step, index (step.title)}
-			<li class="rounded-xl border p-5">
-				<p class="text-muted-foreground text-sm font-medium">Step {index + 1}</p>
-				<h3 class="mt-1 font-semibold">{step.title}</h3>
-				<p class="text-muted-foreground mt-2 text-sm">{step.body}</p>
-			</li>
-		{/each}
-	</ol>
 </section>
 
 <section class="py-8" aria-labelledby="source-title">
@@ -492,6 +521,71 @@
 	<p class="text-muted-foreground mt-2 text-sm">
 		The Deploybot name and logo are not licensed under any code licence; forks must use a different name.
 	</p>
+</section>
+
+<section class="py-8" aria-labelledby="compare-title">
+	<h2 id="compare-title" class="text-2xl font-semibold tracking-tight">Three ways to let AI run your servers</h2>
+	<ul class="mt-4 grid gap-4 sm:grid-cols-3" role="list">
+		{#each approaches as approach (approach.name)}
+			<li class={['rounded-xl border p-4', approach.highlight && 'bg-primary/5 border-primary border-t-2']}>
+				<p class={['font-semibold', approach.highlight && 'text-primary']}>{approach.name}</p>
+				<p class="mt-2 text-sm">{approach.can}</p>
+				<p class="text-muted-foreground mt-1 text-sm">{approach.ports}</p>
+			</li>
+		{/each}
+	</ul>
+	<details class="mt-4">
+		<summary class={`${linkClass} cursor-pointer text-sm font-medium`}>Full comparison</summary>
+	<!-- From sm up: the comparison table. On phones: one card per approach (the table is hidden there). -->
+	<table class="mt-4 w-full text-left text-sm max-sm:hidden" aria-labelledby="compare-title">
+		<thead>
+			<tr class="border-b">
+				<th scope="col" class="py-2 pr-4"><span class="sr-only">Aspect</span></th>
+				{#each approaches as approach (approach.name)}
+					<th
+						scope="col"
+						class={[
+							'px-3 py-2 align-bottom font-medium',
+							approach.highlight && 'bg-primary/5 text-primary border-primary rounded-t-lg border-t-2'
+						]}>{approach.name}</th
+					>
+				{/each}
+			</tr>
+		</thead>
+		<tbody>
+			{#each aspects as aspect (aspect.key)}
+				<tr class="border-b align-top">
+					<th scope="row" class="py-2 pr-4 font-medium">{aspect.label}</th>
+					{#each approaches as approach (approach.name)}
+						<td class={['px-3 py-2', approach.highlight ? 'bg-primary/5' : 'text-muted-foreground']}
+							>{approach[aspect.key]}</td
+						>
+					{/each}
+				</tr>
+			{/each}
+		</tbody>
+	</table>
+	<ul class="mt-4 grid gap-4 sm:hidden">
+		{#each approaches as approach (approach.name)}
+			<li
+				class={[
+					'rounded-xl border p-4',
+					approach.highlight && 'bg-primary/5 border-primary border-t-2'
+				]}
+			>
+				<h3 class={['font-semibold', approach.highlight && 'text-primary']}>{approach.name}</h3>
+				<dl class="mt-2 space-y-2 text-sm">
+					{#each aspects as aspect (aspect.key)}
+						<div>
+							<dt class="font-medium">{aspect.label}</dt>
+							<dd class="text-muted-foreground">{approach[aspect.key]}</dd>
+						</div>
+					{/each}
+				</dl>
+			</li>
+		{/each}
+	</ul>
+	</details>
 </section>
 
 <section class="py-8" aria-labelledby="start-title">

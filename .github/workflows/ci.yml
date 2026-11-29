@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Full history: the footer's Updated date comes from git (scripts/site-updated.mjs).
+          fetch-depth: 0
       # tests/parity.test.ts compares the theme and brand files with the console's. bot-control-plane
       # is public: an anonymous, shallow, sparse clone of its dev branch, outside the workspace so
       # svelte-check and the tests never scan it.

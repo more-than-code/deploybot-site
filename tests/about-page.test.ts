@@ -39,13 +39,14 @@ describe('About page', () => {
 		const sections = [...body.matchAll(/<section\b[^>]*aria-labelledby="([^"]+)"/g)].map((m) => m[1]);
 		assert.deepEqual(sections, [
 			'hero-title',
+			'value-title',
 			'flow-title',
 			'visual-title',
-			'compare-title',
+			'uses-title',
 			'features-title',
 			'ai-title',
-			'how-title',
 			'source-title',
+			'compare-title',
 			'start-title'
 		]);
 		for (const id of sections.slice(1)) assert.match(body, new RegExp(`<h2 id="${id}"`), id);
@@ -90,8 +91,8 @@ describe('About page', () => {
 			[...row[0].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((cell) => text(cell[2] ?? ''))
 		);
 		const [header = [], ...aspectRows] = tableRows;
-		const list = compare.match(/<ul\b[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
-		assert.match(list, /^<ul[^>]*class="[^"]*\bsm:hidden\b/);
+		const list = compare.match(/<ul\b[^>]*class="[^"]*\bsm:hidden\b[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? '';
+		assert.ok(list, 'the phone card list');
 		const cards = [...list.matchAll(/<li\b[\s\S]*?<\/li>/g)].map((m) => m[0]);
 		assert.equal(cards.length, 3);
 		cards.forEach((card, index) => {
@@ -126,7 +127,21 @@ describe('About page', () => {
 		}
 	});
 
-	test('both Get started links go to the console sign-in in the same tab; View on GitHub opens the repo in a new tab', () => {
+	test('the comparison shows a compact card per approach; the full table and phone cards sit in an expander', () => {
+		const compare = section('compare-title');
+		const compact = compare.match(/^[\s\S]*?<details\b/)?.[0] ?? '';
+		const cards = [...compact.matchAll(/<li\b[\s\S]*?<\/li>/g)].map((m) => text(m[0]));
+		assert.deepEqual(cards, [
+			'AI in a terminal (SSH) Any shell command SSH open, keys on a laptop',
+			'AI with your cloud tokens Anything the token allows Long-lived token in a file',
+			'Deploybot Only your catalog Hosts dial out, no keys for the AI'
+		]);
+		const details = compare.slice(compare.indexOf('<details'));
+		assert.ok(text(details).startsWith('Full comparison'));
+		assert.ok(details.includes('<table') && /<ul[^>]*\bsm:hidden\b/.test(details));
+	});
+
+	test('Get started links go to the console sign-in in the same tab; the hero has one action and a scroll link', () => {
 		assert.equal(SIGN_IN_URL, 'https://console.deploybot.dev/signin');
 		for (const id of ['hero-title', 'start-title']) {
 			const start = anchors(section(id)).filter((a) => a.includes(`href="${SIGN_IN_URL}"`));
@@ -134,12 +149,13 @@ describe('About page', () => {
 			assert.doesNotMatch(start[0] ?? '', /target=/, id);
 		}
 		assert.equal(GITHUB_URL, 'https://github.com/more-than-code/deploybot-site');
+		// GitHub lives in the header (one place per action); the hero adds only a scroll link.
 		const hero = section('hero-title');
-		const github = anchors(hero).find((a) => a.includes(`href="${GITHUB_URL}"`)) ?? '';
-		assert.match(github, /target="_blank"/);
-		assert.match(github, /rel="noopener noreferrer"/);
-		assert.ok(text(hero).includes('View on GitHub (opens in a new tab)'));
+		assert.equal(anchors(hero).some((a) => a.includes(GITHUB_URL)), false, 'no GitHub link in the hero');
+		assert.deepEqual(anchors(hero).map((a) => a.match(/href="([^"]+)"/)?.[1]), [SIGN_IN_URL, '#visual-title']);
+		assert.ok(text(hero).includes('See it in action ↓'));
 		assert.ok(text(hero).includes('Agent for Linux amd64 and arm64 · Open source'));
+		assert.match(hero, /<svg[^>]*role="img"[^>]*aria-labelledby="cycle-title"/);
 	});
 
 	test('See it in action is one illustrative chat thread with generic names', () => {
@@ -333,7 +349,7 @@ describe('About page', () => {
 		const external = [...body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter(
 			(m) => /\bhref="http/.test(m[1] ?? '') && !(m[1] ?? '').includes(`href="${SIGN_IN_URL}"`)
 		);
-		assert.ok(external.length >= 6, 'GitHub, install guide and the four components');
+		assert.ok(external.length >= 5, 'install guide and the four components');
 		for (const [, attrs = '', inner = ''] of external) {
 			assert.match(attrs, /\btarget="_blank"/, attrs);
 			assert.match(attrs, /\brel="noopener noreferrer"/, attrs);
