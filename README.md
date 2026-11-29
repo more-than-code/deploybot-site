@@ -66,6 +66,7 @@ AI agents can read [deploybot.dev/llms.txt](https://deploybot.dev/llms.txt) for 
 |---|---|---|---|
 | [bot-agent](https://github.com/more-than-code/bot-agent) | Runs on each host, dials out, deploys catalog entries and reports metrics and health | Go, one static binary; Linux amd64/arm64, systemd | Apache-2.0 |
 | [bot-control-plane](https://github.com/more-than-code/bot-control-plane) | The server side, released as one: the API ([`api/`](https://github.com/more-than-code/bot-control-plane/tree/main/api); users, projects, roles, catalog, deploys, audit; the only part that writes the database), the MCP endpoint for AI agents ([`mcp/`](https://github.com/more-than-code/bot-control-plane/tree/main/mcp)) and the web console ([`console/`](https://github.com/more-than-code/bot-control-plane/tree/main/console)) | Go, PostgreSQL with TimescaleDB; SvelteKit | AGPL-3.0-only |
+| [deploybot-site](https://github.com/more-than-code/deploybot-site) (this repo) | This overview and the public site at [deploybot.dev](https://deploybot.dev/), published by Cloudflare Pages ([docs/site.md](docs/site.md)) | SvelteKit, static HTML and CSS | Apache-2.0 |
 
 Development happens on the `dev` branch of each repo.
 
