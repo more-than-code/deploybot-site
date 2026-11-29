@@ -7,9 +7,9 @@ Spec: umbrella `docs/spec-site-pages.md` (rev 1, approved 2026-11-21); the relea
 `docs/spec-site-release.md`.
 
 The site lived in bot-control-plane's `site/` folder until 2026-11-29. It was copied from the
-console's `(site)` route group, `src/lib/site`, `src/lib/legal` and its static site files. **Until the
-cutover** (below) the console still serves the same pages on `deploybot.dev` through Caddy; the
-console copies go in the next server release after the apex moves.
+console's `(site)` route group, `src/lib/site`, `src/lib/legal` and its static site files. Since the
+cutover (2026-11-29, below) `deploybot.dev` is served only by the `deploybot-landing` Pages project;
+the console's copies of these pages are no longer served there and go in a later server release.
 
 ## How it is built
 
@@ -146,8 +146,8 @@ commit). The push to `main` deploys production.
 
 ## Pages project (created 2026-11-29 in Joe's Cloudflare dashboard)
 
-A direct-upload project cannot be connected to Git later, so the site moves to a new project; the
-old direct-upload project `deploybot-site` holds that name until it is deleted.
+A direct-upload project cannot be connected to Git later, so the site moved to a new project. The
+old direct-upload project `deploybot-site` and its API token were deleted on 2026-11-29.
 
 | Setting | Value |
 |---|---|
