@@ -1,0 +1,25 @@
+# deploybot-site
+
+The Deploybot overview (`README.md`) and the public site at `deploybot.dev` (the SvelteKit static app
+at the repo root). Read `docs/site.md` first; the release path is `docs/spec-site-release.md`.
+
+- Every claim on the site, in `static/llms.txt` and in `README.md` must match what Deploybot does in
+  its latest release (bot-control-plane `CHANGELOG.md` at the release tag). Leave planned work out.
+- No client JavaScript, no colour literals outside the theme tokens, no URL outside our hosts and
+  `github.com/more-than-code/` (the tests and `pnpm guard` enforce it).
+- Theme tokens and brand files stay equal to bot-control-plane's `console/` (`tests/parity.test.ts`).
+- Work on your own branch and open pull requests into `dev`. `dev` builds a preview; `main` is
+  production and moves only by fast-forward from `dev`, by Joe or a release thread on Joe's word.
+- Never put a secret in the Pages variables or in this repo: every build of this public repo can
+  read them. Nobody holds a deploy token.
+
+## Gates
+
+Before you push, with a bot-control-plane checkout next to this repo (or `DEPLOYBOT_CONSOLE_DIR`
+pointing at its `console/`):
+
+```bash
+pnpm install --frozen-lockfile && pnpm check && pnpm test && pnpm build && pnpm guard
+```
+
+CI (`.github/workflows/ci.yml`) runs the same on every pull request and push to `dev` and `main`.

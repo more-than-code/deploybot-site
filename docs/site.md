@@ -1,0 +1,165 @@
+# Deploybot site (`deploybot.dev`)
+
+The public site: the About page (`/`), `/privacy`, `/terms`, a 404 page, `llms.txt`, `robots.txt`,
+`sitemap.xml`, the manifest and the brand files. It is a static site on Cloudflare Pages, built from
+this repository by Pages' own Git integration, separate from the console and from the server release.
+Spec: umbrella `docs/spec-site-pages.md` (rev 1, approved 2026-11-21); the release path is
+`docs/spec-site-release.md`.
+
+The site lived in bot-control-plane's `site/` folder until 2026-11-29. It was copied from the
+console's `(site)` route group, `src/lib/site`, `src/lib/legal` and its static site files. **Until the
+cutover** (below) the console still serves the same pages on `deploybot.dev` through Caddy; the
+console copies go in the next server release after the apex moves.
+
+## How it is built
+
+SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
+`prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
+time and the browser runs no JavaScript. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
+`version.json` files SvelteKit still emits. `build/` then holds only HTML, CSS, images and text files.
+
+- `/` is the About page (`build/index.html`); `/privacy` and `/terms` are `privacy.html` and `terms.html`
+  (Pages serves them without the extension).
+- `src/routes/404/+page.svelte` is emitted as `build/404.html`, listed in `prerender.entries` because
+  nothing links to it. Pages answers every unknown path with it and status 404, keeping the URL.
+- `kit.paths.relative = false`: asset URLs are absolute (`/_app/...`), so `404.html` loads its CSS at any
+  depth (`/a/b/c`).
+- Dark mode follows the system: the Tailwind `dark` variant is `@media (prefers-color-scheme: dark)`
+  and the dark tokens sit in the same media query. No script, no cookie, no theme switch (the apex has
+  only ever run in system mode).
+- Sign in and Get started link to `https://console.deploybot.dev/signin` (`src/lib/site/links.ts`).
+- No page has a robots meta. Preview hosts and a direct `/404` request get `X-Robots-Tag: noindex` from
+  `_headers` instead.
+
+## Commands
+
+Node 22 or newer (`.node-version` pins 22 for Pages) and pnpm 10.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm check          # svelte-check, warnings fail
+pnpm test           # source tests (node --test); needs the console, see parity below
+pnpm build          # vite build + postbuild prune -> build/
+pnpm guard          # tests/guard.build.ts over build/
+pnpm build:diagram  # after editing design/pitch-diagram*.svg
+```
+
+`pnpm dev` and `pnpm preview` use `127.0.0.1:5190`. Local preview does not apply `_redirects` or
+`_headers`; only Pages does.
+
+## Tests
+
+- `about-page`, `seo-site`, `site-pages`, `llms-txt`, `pitch-diagram`, `brand`: the console's site tests,
+  adapted (no hooks or session; absolute sign-in links; `/` is About).
+- `parity`: reads the console from `DEPLOYBOT_CONSOLE_DIR`, or from a `bot-control-plane` checkout next
+  to this repo (`../bot-control-plane/console`), and fails when neither exists. CI clones
+  bot-control-plane's `dev` branch for it. The site's theme tokens (`:root`, the dark block, `@theme inline`, `@layer base` in
+  `src/app.css`) equal `console/src/app.css` (the console's `.dark` block is compared with the site's
+  `prefers-color-scheme` block); the brand files the console keeps after the cutover (lockups,
+  favicons, icons, `apple-touch-icon.png`, listed by name) are byte-equal; `favicon.ico`, `llms.txt`,
+  `robots.txt` and `sitemap.xml` equal the console copies while the console has them (that check goes at
+  the console cleanup, spec §3.4 step 5); the manifest differs only in `start_url` (`/` here). When the console's theme or brand files change,
+  copy them here, or this test fails at the site gates. The console gates do not run it; a console
+  change shows up here at the next site CI run.
+- `colour-literals`: the console's colour rule (same regexes as `console/tests/components-reuse.test.ts`):
+  no `#hex`, `rgb(`, `oklch(` or `color-mix(in oklch` literal and no inline colour style in any `.svelte`
+  file under `src/`, nor in `src/app.css` outside the light and dark token blocks. `src/app.html` (its
+  `theme-color` metas) is the only file not scanned.
+- `guard.build.ts` (`pnpm guard`, needs `build/`): no `.js` file or `<script>`; no robots meta; every URL
+  is on `deploybot.dev`, `console.deploybot.dev`, `mcp.deploybot.dev` or under
+  `github.com/more-than-code/`, apart from links the site already had: `https://www.privacy.org.nz`
+  (Privacy) and the SVG and sitemap XML namespaces; no `api2`/`console2`; no `/tree/dev` or `/blob/dev`
+  links; the sitemap's three URLs; the robots `Sitemap:` line; `llms.txt` starts with `# Deploybot`;
+  `_redirects` and `_headers` exactly as below; `404.html` exists with absolute asset URLs.
+
+## Pages files (`static/_redirects`, `static/_headers`)
+
+`_redirects` (spec §3.2). These URLs are indexed and linked today, so they keep working:
+
+```
+/about           /                                         301
+/signin          https://console.deploybot.dev/signin      301
+/signin/*        https://console.deploybot.dev/signin/:splat   301
+/projects        https://console.deploybot.dev/projects    301
+/projects/*      https://console.deploybot.dev/projects/:splat 301
+```
+
+`_headers`:
+
+```
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/404
+  X-Robots-Tag: noindex
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+```
+
+- The security headers match the console's `hooks.server.ts` for the site pages (`no-referrer`).
+- The noindex rules use Cloudflare's documented host placeholders ("Prevent your pages.dev deployments
+  showing in search results" in the Pages headers docs): `:project.pages.dev` is the project host
+  (`deploybot-landing.pages.dev`) and `:version.:project.pages.dev` every preview and branch alias host.
+  The spec's wording `https://*.deploybot-site.pages.dev/*` is not usable as written: `_headers` allows
+  one splat per rule, and it would miss the bare project host. A placeholder never matches across a
+  `.`, so neither rule can match `deploybot.dev`, and no rule names the apex.
+- `/404`: a direct request for `/404` answers 200 with the 404 page, so it gets noindex. An unknown path
+  is served `404.html` with status 404 and keeps its own URL, which the `/404` rule does not match, so it
+  carries no `X-Robots-Tag` (a 404 is not indexed anyway). `/404.html` needs no rule: Pages answers it with
+  a 308 redirect to `/404`.
+- Pages joins a header matched by two rules with a comma. Only `X-Robots-Tag` on `/404` of a `pages.dev`
+  host matches two rules (`noindex, noindex`, still valid); every other header is set by one rule.
+- Redirects are applied before headers.
+
+## Release path
+
+| Branch | How it moves | What Pages does |
+|---|---|---|
+| `dev` (default) | pull requests only | builds a preview on `dev.<project>.pages.dev` |
+| `main` | fast-forward from `dev`, by Joe or a release thread on Joe's word | builds production (`deploybot.dev`) |
+
+Nobody holds a deploy token. CI (`.github/workflows/ci.yml`, GitHub-hosted runners) runs install,
+check, test, build and guard on every pull request into `dev` or `main` and every push to them, and
+never deploys. Pages runs build and guard too, so a build that fails the guard is never published.
+Pages keeps every deployment: a rollback is "Rollback to this deployment" on an earlier production
+deployment in the Pages dashboard.
+
+To release: check that CI passed on the `dev` commit, then move `main` to it (a fast-forward, no merge
+commit). The push to `main` deploys production.
+
+## Pages project (set by Joe in the Cloudflare dashboard)
+
+A direct-upload project cannot be connected to Git later, so the site moves to a new project; the
+old direct-upload project `deploybot-site` holds that name until it is deleted.
+
+| Setting | Value |
+|---|---|
+| Project | `deploybot-landing`, connected to `more-than-code/deploybot-site` |
+| Production branch | `main` |
+| Preview branches | custom: include `dev` only (pull requests and other branches are not built) |
+| Framework preset | None |
+| Build command | `pnpm build && pnpm guard` (Pages runs `pnpm install` first, detected from `pnpm-lock.yaml`) |
+| Build output directory | `build` |
+| Root directory | `/` |
+| Environment variables (production and preview) | `NODE_VERSION=22`, `PNPM_VERSION=10.28.0` |
+| Custom domain | `deploybot.dev`, at the cutover |
+
+The variables are tool versions only: never put a secret in them, since every build of this public
+repo can read them.
+
+## Cutover
+
+Spec-site-pages §3.4: check the Pages host (pages, redirects, 404, noindex), Joe adds `deploybot.dev`
+as a custom domain of the Pages project, ops runs the apex checks, the Caddy apex block goes after a
+day, and the next server release drops the console's copies. Rollback before the Caddy step: remove
+the custom domain and restore the apex A record to us1. After the cutover, delete the old
+direct-upload project `deploybot-site` and the Cloudflare API token that `deploy.sh` used.
