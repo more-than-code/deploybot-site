@@ -160,7 +160,7 @@ old direct-upload project `deploybot-site` holds that name until it is deleted.
 | Root directory | `/` |
 | Environment variables (production and preview) | `NODE_VERSION=22`, `PNPM_VERSION=10.28.0` |
 | Production address | `https://deploybot-landing.pages.dev` (first build: `main` at `ebc4b21`) |
-| Custom domain | `deploybot.dev`, at the cutover (not added yet) |
+| Custom domain | `deploybot.dev`, active since 2026-11-29 (moved from the old direct-upload project `deploybot-site`; apex CNAME to `deploybot-landing.pages.dev`, proxied) |
 
 The variables are tool versions only: never put a secret in them, since every build of this public
 repo can read them.
@@ -172,3 +172,8 @@ as a custom domain of the Pages project, ops runs the apex checks, the Caddy ape
 day, and the next server release drops the console's copies. Rollback before the Caddy step: remove
 the custom domain and restore the apex A record to us1. After the cutover, delete the old
 direct-upload project `deploybot-site` and the Cloudflare API token that `deploy.sh` used.
+
+Done 2026-11-29 on Joe's word: the apex was already a CNAME to the old direct-upload project
+(`deploybot-site.pages.dev`), not an A record to us1, so the cutover was moving the custom domain
+from `deploybot-site` to `deploybot-landing`. Rollback now: remove `deploybot.dev` from
+`deploybot-landing` and add it back to `deploybot-site` (kept until Joe says to delete it).
