@@ -41,11 +41,11 @@ describe('About page', () => {
 			'hero-title',
 			'value-title',
 			'flow-title',
+			'connect-title',
 			'visual-title',
 			'uses-title',
-			'features-title',
 			'ai-title',
-			'connect-title',
+			'features-title',
 			'source-title',
 			'compare-title',
 			'start-title'
@@ -142,7 +142,7 @@ describe('About page', () => {
 		assert.ok(details.includes('<table') && /<ul[^>]*\bsm:hidden\b/.test(details));
 	});
 
-	test('Get started links go to the console sign-in in the same tab; the hero has one action and a scroll link', () => {
+	test('Get started links go to the console sign-in in the same tab; the hero and the final section also link to the agent guide', () => {
 		assert.equal(SIGN_IN_URL, 'https://console.deploybot.dev/signin');
 		for (const id of ['hero-title', 'start-title']) {
 			const start = anchors(section(id)).filter((a) => a.includes(`href="${SIGN_IN_URL}"`));
@@ -150,11 +150,14 @@ describe('About page', () => {
 			assert.doesNotMatch(start[0] ?? '', /target=/, id);
 		}
 		assert.equal(GITHUB_URL, 'https://github.com/more-than-code/deploybot-site');
-		// GitHub lives in the header (one place per action); the hero adds only a scroll link.
+		// One place per action (Joe 2026-12-05): secondary links (See it in action, GitHub) live in the header; the hero
+		// holds only Get started and the agent guide.
 		const hero = section('hero-title');
 		assert.equal(anchors(hero).some((a) => a.includes(GITHUB_URL)), false, 'no GitHub link in the hero');
-		assert.deepEqual(anchors(hero).map((a) => a.match(/href="([^"]+)"/)?.[1]), [SIGN_IN_URL, '#visual-title']);
-		assert.ok(text(hero).includes('See it in action ↓'));
+		assert.deepEqual(anchors(hero).map((a) => a.match(/href="([^"]+)"/)?.[1]), [SIGN_IN_URL, '#connect-title']);
+		assert.ok(text(hero).includes('Use it with your AI agent'));
+		// Beside the final Get started too (Joe 2026-12-05: the agent guide comes first).
+		assert.ok(anchors(section('start-title')).some((a) => a.includes('href="#connect-title"')));
 		assert.ok(text(hero).includes('Agent for Linux amd64 and arm64 · Open source'));
 		assert.match(hero, /<svg[^>]*role="img"[^>]*aria-labelledby="cycle-title"/);
 	});

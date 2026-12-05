@@ -27,7 +27,7 @@ time and the browser runs no JavaScript. `scripts/postbuild.mjs` deletes the `.j
 - Dark mode follows the system: the Tailwind `dark` variant is `@media (prefers-color-scheme: dark)`
   and the dark tokens sit in the same media query. No script, no cookie, no theme switch (the apex has
   only ever run in system mode).
-- Sign in and Get started link to `https://console.deploybot.dev/signin` (`src/lib/site/links.ts`).
+- Get started (hero and the last section of `/`) and the header's Sign in link to `https://console.deploybot.dev/signin` (`src/lib/site/links.ts`). The header leaves out Sign in on `/`, where it would repeat Get started (Joe, 2026-12-05; `+layout.ts` load gives `home`).
 - No page has a robots meta. Preview hosts and a direct `/404` request get `X-Robots-Tag: noindex` from
   `_headers` instead.
 

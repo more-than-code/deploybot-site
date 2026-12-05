@@ -15,7 +15,7 @@ import TermsPage from '../src/routes/terms/+page.svelte';
 import NotFoundPage from '../src/routes/404/+page.svelte';
 import SiteError from '../src/lib/site/SiteError.svelte';
 import { LAST_UPDATED } from '../src/lib/legal/last-updated.ts';
-import { GITHUB_URL, SIGN_IN_URL, SITE_URL, SUPPORT_EMAIL } from '../src/lib/site/links.ts';
+import { APP_REPO_URL, GITHUB_URL, SIGN_IN_URL, SITE_URL, SUPPORT_EMAIL } from '../src/lib/site/links.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
@@ -184,20 +184,22 @@ describe('site pages', () => {
 		for (const tag of ['<header', '<main', '<footer']) assert.ok(body.includes(tag), tag);
 		assert.ok(body.includes('<p>child</p>'));
 		const links = hrefs(body);
-		for (const href of ['/', SIGN_IN_URL, '/privacy', '/terms', `mailto:${SUPPORT_EMAIL}`]) {
+		for (const href of ['/', SIGN_IN_URL, '/llms.txt', GITHUB_URL, '/privacy', '/terms', `mailto:${SUPPORT_EMAIL}`]) {
 			assert.ok(links.includes(href), href);
 		}
 		assert.ok(body.includes('/brand/lockup-light.svg') && body.includes('/brand/lockup-dark.svg'));
-		// Header: section links, GitHub in a new tab, one Sign in. Footer: the Updated date from git history.
+		// Header: section links, GitHub in a new tab, one Sign in except on the About page (its Get started goes there). Footer: the Updated date from git history.
 		const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
-		for (const href of ['/#uses-title', '/#compare-title', GITHUB_URL, SIGN_IN_URL]) assert.ok(hrefs(header).includes(href), href);
-		const github = header.match(new RegExp(`<a\\b[^>]*href="${GITHUB_URL}"[^>]*>`))?.[0] ?? '';
+		for (const href of ['/#visual-title', '/#uses-title', '/#compare-title', APP_REPO_URL, SIGN_IN_URL]) assert.ok(hrefs(header).includes(href), href);
+		const home = render(SiteLayout, { props: { children: child(), data: { home: true } } }).body;
+		assert.equal(hrefs(home).includes(SIGN_IN_URL), false, 'no Sign in on the About page header');
+		const github = header.match(new RegExp(`<a\\b[^>]*href="${APP_REPO_URL}"[^>]*>`))?.[0] ?? '';
 		assert.match(github, /target="_blank"/);
 		assert.match(github, /rel="noopener noreferrer"/);
 		assert.match(body, /Updated <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]{2} \d{4}<\/time>/);
 	});
 
-	test('Sign in and Get started go to the console by absolute URL, from the one constant', () => {
+	test('Get started goes to the console by absolute URL, from the one constant', () => {
 		// Spec site-pages §3.1: the site and the console are separate hosts, so no relative /signin.
 		assert.equal(SIGN_IN_URL, 'https://console.deploybot.dev/signin');
 		assert.equal(SITE_URL, 'https://deploybot.dev');
