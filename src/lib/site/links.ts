@@ -21,3 +21,9 @@ export const INSTALL_GUIDE_URL = 'https://github.com/more-than-code/bot-agent/bl
 
 /** The public site's origin (the apex). Canonical, og:url and sitemap URLs use it on every host, pages.dev included. */
 export const SITE_URL = 'https://deploybot.dev';
+
+/** The hosted MCP server (llms.txt "Connect an MCP client" names the same URL). */
+export const MCP_URL = 'https://mcp.deploybot.dev/mcp';
+
+/** What a visitor pastes into their agent so it reads the site's guide for agents. */
+export const LLMS_PROMPT = `Read ${SITE_URL}/llms.txt and help me set up Deploybot.`;
