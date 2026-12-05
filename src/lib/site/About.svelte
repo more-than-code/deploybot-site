@@ -7,23 +7,8 @@
 	import ScaleIcon from '@lucide/svelte/icons/scale';
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import WorkflowIcon from '@lucide/svelte/icons/workflow';
-	import BellRingIcon from '@lucide/svelte/icons/bell-ring';
-	import HouseIcon from '@lucide/svelte/icons/house';
 	import KeyRoundIcon from '@lucide/svelte/icons/key-round';
-	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
-	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
-	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
 	import BotIcon from '@lucide/svelte/icons/bot';
-	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
-	import CircleXIcon from '@lucide/svelte/icons/circle-x';
-	import EyeIcon from '@lucide/svelte/icons/eye';
-	import FileTextIcon from '@lucide/svelte/icons/file-text';
-	import NetworkIcon from '@lucide/svelte/icons/network';
-	import PlugIcon from '@lucide/svelte/icons/plug';
-	import RocketIcon from '@lucide/svelte/icons/rocket';
-	import SlidersHorizontalIcon from '@lucide/svelte/icons/sliders-horizontal';
-	import ShieldIcon from '@lucide/svelte/icons/shield';
-	import UsersIcon from '@lucide/svelte/icons/users';
 	import { INSTALL_GUIDE_URL, LLMS_PROMPT, MCP_URL, REPO_URL, SIGN_IN_URL } from './links';
 	import ComponentsDiagram from './ComponentsDiagram.svelte';
 	import HeroCycle from './HeroCycle.svelte';
@@ -124,7 +109,6 @@
 	const features = [
 		{
 			title: 'Safety',
-			icon: ShieldIcon,
 			body: 'Secrets never pass through the AI: when an agent needs a password, token or file, it asks, and you fill it in on a one-time console page.',
 			items: [
 				{ text: 'Catalog', note: 'only approved images and programs run' },
@@ -137,7 +121,6 @@
 		},
 		{
 			title: 'Deploys',
-			icon: RocketIcon,
 			body: 'Deploys wait for health, and you can go back in one step.',
 			items: [
 				{ text: 'Health-gated deploys', note: 'Docker or HTTP/TCP checks' },
@@ -150,7 +133,6 @@
 		},
 		{
 			title: 'Configuration',
-			icon: SlidersHorizontalIcon,
 			body: 'Give each entry what it needs to run; secret values are encrypted at rest.',
 			items: [
 				{ text: 'Env sets', note: 'for containers and programs' },
@@ -162,7 +144,6 @@
 		},
 		{
 			title: 'Networking',
-			icon: NetworkIcon,
 			body: 'Give an entry an HTTPS address on your own domain, and let projects on one host reach each other when the host allows it.',
 			items: [
 				{ text: 'Public addresses', note: 'your own domain over HTTPS, from a per-host edge' },
@@ -172,7 +153,6 @@
 		},
 		{
 			title: 'Visibility',
-			icon: EyeIcon,
 			body: 'See what runs on each host and how it is doing.',
 			items: [
 				{ text: 'Host metrics', note: 'with history' },
@@ -183,7 +163,6 @@
 		},
 		{
 			title: 'Teams',
-			icon: UsersIcon,
 			body: 'An organization owns the hosts; its projects get the access they need.',
 			items: [
 				{ text: 'Organizations', note: 'own the hosts; org admins manage them' },
@@ -196,7 +175,6 @@
 		},
 		{
 			title: 'For AI agents',
-			icon: BotIcon,
 			body: 'Connect any MCP client; it signs in as you.',
 			items: [
 				{ text: 'MCP server with OAuth' },
@@ -207,7 +185,6 @@
 		},
 		{
 			title: 'Upkeep',
-			icon: BellRingIcon,
 			body: 'See what changed and which hosts need an update.',
 			items: [
 				{ text: "What's new page", note: 'in the account menu' },
@@ -250,17 +227,14 @@
 	// Use cases: only what ships today (claims ledger in the PR that added them).
 	const useCases = [
 		{
-			icon: HouseIcon,
 			title: 'A home server you can hand to an agent',
 			body: 'A Raspberry Pi behind your router dials out, so no port is opened. Ask your agent to deploy from your catalog, and give it an HTTPS address on your own domain when you want it public.'
 		},
 		{
-			icon: UsersIcon,
 			title: "A small team's servers, without sharing SSH",
 			body: 'The organization owns the hosts. Each project gets the access it needs, each person their role, and changes are recorded in the audit log.'
 		},
 		{
-			icon: MessageSquareIcon,
 			title: 'Ship a new version from chat',
 			body: 'Ask for the new image tag. Deploybot shows the plan, waits for your yes, deploys, waits for health checks, and rolls back if the new version is unhealthy.'
 		}
@@ -306,7 +280,6 @@
 				<span class="text-status-down basis-full">no SSH key, no cloud token</span>
 			</div>
 			<div class="mt-4 flex items-center gap-2">
-				<KeyRoundIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">No keys for the AI</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -323,7 +296,6 @@
 				</p>
 			</div>
 			<div class="mt-4 flex items-center gap-2">
-				<ListChecksIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Nothing changes until you confirm</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -340,7 +312,6 @@
 				</p>
 			</div>
 			<div class="mt-4 flex items-center gap-2">
-				<RotateCcwIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Bad deploys roll back on their own</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -367,7 +338,6 @@
 	<div class="mt-4 grid gap-4 md:grid-cols-2">
 		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
 			<div class="flex items-center gap-2">
-				<FileTextIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Give your agent llms.txt</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -377,13 +347,12 @@
 			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
 			<p class="mt-auto pt-4">
 				<a class={outlineButton} href="/llms.txt"
-					><FileTextIcon class="text-primary mr-2 size-4" aria-hidden="true" />Read the llms.txt guide</a
+					>Read the llms.txt guide</a
 				>
 			</p>
 		</div>
 		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
 			<div class="flex items-center gap-2">
-				<PlugIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Connect over MCP</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -471,8 +440,7 @@
 	<ul class="mt-4 grid gap-4 md:grid-cols-3" role="list">
 		{#each useCases as useCase (useCase.title)}
 			<li class="rounded-xl border p-5">
-				<useCase.icon class="text-primary size-5" aria-hidden="true" />
-				<h3 class="mt-2 font-semibold">{useCase.title}</h3>
+				<h3 class="font-semibold">{useCase.title}</h3>
 				<p class="text-muted-foreground mt-2 text-sm">{useCase.body}</p>
 			</li>
 		{/each}
@@ -484,7 +452,6 @@
 	<div class="mt-4 grid gap-4 md:grid-cols-2">
 		<div class="rounded-xl border p-5">
 			<div class="flex items-center gap-2">
-				<CircleCheckIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Can</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -495,7 +462,6 @@
 		</div>
 		<div class="rounded-xl border p-5">
 			<div class="flex items-center gap-2">
-				<CircleXIcon class="text-destructive size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Can't</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -517,7 +483,6 @@
 		{#each features as feature (feature.title)}
 			<div class="rounded-xl border p-5">
 				<div class="flex items-center gap-2">
-					<feature.icon class="text-primary size-5 shrink-0" aria-hidden="true" />
 					<h3 class="font-semibold">{feature.title}</h3>
 				</div>
 				<p class="text-muted-foreground mt-2 text-sm">{feature.body}</p>
