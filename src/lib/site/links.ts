@@ -13,8 +13,14 @@ export const SUPPORT_EMAIL = 'support@deploybot.dev';
 export const REPO_URL = (repo: string, dir?: string) =>
 	`https://github.com/more-than-code/${repo}/tree/main${dir ? `/${dir}` : ''}`;
 
-/** The product's front-door repo: its README is the overview, and it holds this site. */
+/** This site's repo (its README is the product overview); linked from the footer as Site source. */
 export const GITHUB_URL = 'https://github.com/more-than-code/deploybot-site';
+
+/**
+ * The header's GitHub link: the main application repo (API, console, MCP server). The host agent's repo,
+ * bot-agent, is in the Open source section beside it (Joe 2026-12-05).
+ */
+export const APP_REPO_URL = 'https://github.com/more-than-code/bot-control-plane';
 
 /** The bot-agent install guide, on main like the repo links. */
 export const INSTALL_GUIDE_URL = 'https://github.com/more-than-code/bot-agent/blob/main/docs/install.md';

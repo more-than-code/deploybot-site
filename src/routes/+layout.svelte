@@ -5,7 +5,7 @@
 	import '../app.css';
 	import type { Snippet } from 'svelte';
 	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
-	import { GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL } from '$lib/site/links';
+	import { APP_REPO_URL, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
 
 	const updatedText = new Date(`${SITE_UPDATED}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -42,7 +42,7 @@
 			<a class={`${navLink} max-sm:hidden`} href="/#visual-title">See it in action</a>
 			<a class={navLink} href="/#uses-title">Use cases</a>
 			<a class={`${navLink} max-sm:hidden`} href="/#compare-title">Compare</a>
-			<a class={navLink} href={GITHUB_URL} rel="noopener noreferrer" target="_blank"
+			<a class={navLink} href={APP_REPO_URL} rel="noopener noreferrer" target="_blank"
 				><GitHubIcon class="size-4" />GitHub<span class="sr-only">{' (opens in a new tab)'}</span></a
 			>
 			{#if !data?.home}
@@ -61,6 +61,9 @@
 			<a class={link} href="/llms.txt">llms.txt (guide for AI agents)</a>
 			<a class={link} href="/privacy">Privacy</a>
 			<a class={link} href="/terms">Terms</a>
+			<a class={link} href={GITHUB_URL} rel="noopener noreferrer" target="_blank"
+				>Site source<span class="sr-only">{' (opens in a new tab)'}</span></a
+			>
 			<a class={link} href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>
 		</nav>
 		<p class="mt-3">Updated <time datetime={SITE_UPDATED}>{updatedText}</time></p>
