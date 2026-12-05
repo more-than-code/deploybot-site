@@ -36,6 +36,7 @@
 			<img src="/brand/lockup-dark.svg" alt="" class="hidden h-6 w-auto dark:block" />
 		</a>
 		<nav class="flex items-center gap-x-5 text-sm" aria-label="Main">
+			<a class={`${navLink} max-sm:hidden`} href="/#visual-title">See it in action</a>
 			<a class={`${navLink} max-sm:hidden`} href="/#uses-title">Use cases</a>
 			<a class={`${navLink} max-sm:hidden`} href="/#compare-title">Compare</a>
 			<a class={`${navLink} max-sm:hidden`} href={GITHUB_URL} rel="noopener noreferrer" target="_blank"

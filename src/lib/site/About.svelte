@@ -271,12 +271,11 @@
 			Let any AI agent that speaks MCP run your own servers, without handing it SSH keys or a cloud token. It
 			can only deploy what your catalog allows, as you, after a confirm step.
 		</p>
-		<div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+		<div class="mt-8 flex flex-wrap items-center gap-3">
 			<a class={primaryButton} href={SIGN_IN_URL}>Get started</a>
 			<a class={outlineButton} href="#connect-title"
 				><BotIcon class="text-primary mr-2 size-4" aria-hidden="true" />Use it with your AI agent</a
 			>
-			<a class={linkClass + ' text-sm font-medium'} href="#visual-title">See it in action ↓</a>
 		</div>
 		<p class="text-muted-foreground mt-3 text-sm">Agent for Linux amd64 and arm64 · Open source</p>
 	</div>

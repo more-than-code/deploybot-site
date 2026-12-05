@@ -190,7 +190,7 @@ describe('site pages', () => {
 		assert.ok(body.includes('/brand/lockup-light.svg') && body.includes('/brand/lockup-dark.svg'));
 		// Header: section links, GitHub in a new tab, one Sign in. Footer: the Updated date from git history.
 		const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
-		for (const href of ['/#uses-title', '/#compare-title', GITHUB_URL, SIGN_IN_URL]) assert.ok(hrefs(header).includes(href), href);
+		for (const href of ['/#visual-title', '/#uses-title', '/#compare-title', GITHUB_URL, SIGN_IN_URL]) assert.ok(hrefs(header).includes(href), href);
 		const github = header.match(new RegExp(`<a\\b[^>]*href="${GITHUB_URL}"[^>]*>`))?.[0] ?? '';
 		assert.match(github, /target="_blank"/);
 		assert.match(github, /rel="noopener noreferrer"/);
