@@ -25,7 +25,8 @@ for byte what `site/` built, apart from the GitHub link.
 - **D1 Git integration, not a token in GitHub.** It is what both sibling sites use, needs no secret
   in GitHub or on a machine, and gives a preview of `dev` for free. A GitHub Actions upload with a
   `site` environment secret would also work, but keeps a long-lived token.
-- **D2 Branches.** `dev` stays the default branch and takes pull requests (project rule). `main` is
+- **D2 Branches.** _Superseded 2026-12-05 (Joe): `dev` is gone; pull requests go into `main`, which is
+  the default branch and production (docs/site.md, Release path)._ Original: `dev` stays the default branch and takes pull requests (project rule). `main` is
   created from `dev` and is production; it moves only by fast-forward from `dev`, by Joe or a release
   thread on Joe's word. Same as Skill Forge.
 - **D3 Previews.** Pages builds `dev` only; PR branches are not built, so no unreviewed branch gets a

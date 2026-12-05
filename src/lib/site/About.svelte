@@ -9,12 +9,14 @@
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import CircleXIcon from '@lucide/svelte/icons/circle-x';
 	import EyeIcon from '@lucide/svelte/icons/eye';
+	import FileTextIcon from '@lucide/svelte/icons/file-text';
 	import NetworkIcon from '@lucide/svelte/icons/network';
+	import PlugIcon from '@lucide/svelte/icons/plug';
 	import RocketIcon from '@lucide/svelte/icons/rocket';
 	import SlidersHorizontalIcon from '@lucide/svelte/icons/sliders-horizontal';
 	import ShieldIcon from '@lucide/svelte/icons/shield';
 	import UsersIcon from '@lucide/svelte/icons/users';
-	import { INSTALL_GUIDE_URL, REPO_URL, SIGN_IN_URL } from './links';
+	import { INSTALL_GUIDE_URL, LLMS_PROMPT, MCP_URL, REPO_URL, SIGN_IN_URL } from './links';
 	import ComponentsDiagram from './ComponentsDiagram.svelte';
 	import HeroCycle from './HeroCycle.svelte';
 	import PitchDiagram from './PitchDiagram.svelte';
@@ -23,6 +25,8 @@
 	const primaryButton = `bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium ${focus}`;
 	const outlineButton = `bg-background hover:bg-muted inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium ${focus}`;
 	const linkClass = `text-primary underline-offset-4 hover:underline ${focus}`;
+	// Commands to copy: no script on the site, so a click selects the whole line (select-all) instead of a copy button.
+	const codeBlock = 'bg-muted mt-2 rounded-lg border px-3 py-2 font-mono text-xs break-words whitespace-pre-wrap select-all';
 
 	// See it in action (spec-about-page §14, rev 7): one illustrative chat thread, with a console capture beside it.
 	// It follows Deploybot's real dev replies with generic names. The thread's names (my-website, my-raspberry-pi)
@@ -471,6 +475,48 @@
 	<p class="mt-4 text-sm">
 		<a class={linkClass} href="/llms.txt">Read the full list for AI agents</a>
 	</p>
+</section>
+
+<section class="py-8" aria-labelledby="connect-title">
+	<h2 id="connect-title" class="text-2xl font-semibold tracking-tight">Use it with your AI agent</h2>
+	<p class="text-muted-foreground mt-2">Two ways in: give your agent the guide, then connect it over MCP.</p>
+	<div class="mt-4 grid gap-4 md:grid-cols-2">
+		<div class="flex min-w-0 flex-col rounded-xl border p-5">
+			<div class="flex items-center gap-2">
+				<FileTextIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
+				<h3 class="font-semibold">Give your agent llms.txt</h3>
+			</div>
+			<p class="text-muted-foreground mt-2 text-sm">
+				A plain-text guide written for AI agents: what Deploybot is, its safety rules, its MCP tools and how to add a
+				host. Paste this into your agent's chat:
+			</p>
+			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
+			<p class="mt-auto pt-4 text-sm">
+				<a class={linkClass} href="/llms.txt">Open llms.txt</a>
+			</p>
+		</div>
+		<div class="flex min-w-0 flex-col rounded-xl border p-5">
+			<div class="flex items-center gap-2">
+				<PlugIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
+				<h3 class="font-semibold">Connect over MCP</h3>
+			</div>
+			<p class="text-muted-foreground mt-2 text-sm">
+				Your agent signs in as you, with Google, in your browser, and gets your project role, no more.
+			</p>
+			<p class="mt-3 text-sm font-medium">MCP server URL</p>
+			<pre class={codeBlock}><code>{MCP_URL}</code></pre>
+			<p class="text-muted-foreground mt-3 text-sm">
+				Add it as a remote MCP server (Streamable HTTP) in your agent's settings; any client with OAuth sign-in works.
+				For clients without a browser, sign in with <code class="font-mono">deploybot login</code>. llms.txt and the setup
+				guide have an example command.
+			</p>
+			<p class="mt-auto pt-4 text-sm">
+				<a class={linkClass} href={REPO_URL('bot-control-plane', 'mcp')} rel="noopener noreferrer" target="_blank"
+					>MCP setup and tool reference<span class="sr-only">{' (opens in a new tab)'}</span></a
+				>
+			</p>
+		</div>
+	</div>
 </section>
 
 <section class="py-8" aria-labelledby="source-title">

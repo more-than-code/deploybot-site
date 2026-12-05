@@ -7,9 +7,9 @@ Spec: umbrella `docs/spec-site-pages.md` (rev 1, approved 2026-11-21); the relea
 `docs/spec-site-release.md`.
 
 The site lived in bot-control-plane's `site/` folder until 2026-11-29. It was copied from the
-console's `(site)` route group, `src/lib/site`, `src/lib/legal` and its static site files. **Until the
-cutover** (below) the console still serves the same pages on `deploybot.dev` through Caddy; the
-console copies go in the next server release after the apex moves.
+console's `(site)` route group, `src/lib/site`, `src/lib/legal` and its static site files. Since the
+cutover (2026-11-29, below) `deploybot.dev` is served only by the `deploybot-landing` Pages project;
+the console's copies of these pages are no longer served there and go in a later server release.
 
 ## How it is built
 
@@ -131,36 +131,37 @@ no date. A shallow clone (as some hosts make) gives the date of the checked-out 
 
 | Branch | How it moves | What Pages does |
 |---|---|---|
-| `dev` (default) | pull requests only | builds a preview on `dev.<project>.pages.dev` |
+| `main` (default) | pull requests only, merged after review | builds production (`deploybot.dev`) |
 | `claude/*` (agent work branches) | pushes from agent sessions | builds a preview per branch, so Joe can see each round from his phone before a merge (Joe, 2026-11-29). Preview URLs are public to anyone with the link |
-| `main` | fast-forward from `dev`, by Joe or a release thread on Joe's word | builds production (`deploybot.dev`) |
+
+There is no `dev` branch: the site is static files, so a merge into `main` is the release (Joe,
+2026-12-05; `dev` was folded into `main` and deleted).
 
 Nobody holds a deploy token. CI (`.github/workflows/ci.yml`, GitHub-hosted runners) runs install,
-check, test, build and guard on every pull request into `dev` or `main` and every push to them, and
+check, test, build and guard on every pull request into `main` and every push to it, and
 never deploys. Pages runs build and guard too, so a build that fails the guard is never published.
 Pages keeps every deployment: a rollback is "Rollback to this deployment" on an earlier production
 deployment in the Pages dashboard.
 
-To release: check that CI passed on the `dev` commit, then move `main` to it (a fast-forward, no merge
-commit). The push to `main` deploys production.
+To release: merge a reviewed pull request whose CI passed into `main`. The merge deploys production.
 
 ## Pages project (created 2026-11-29 in Joe's Cloudflare dashboard)
 
-A direct-upload project cannot be connected to Git later, so the site moves to a new project; the
-old direct-upload project `deploybot-site` holds that name until it is deleted.
+A direct-upload project cannot be connected to Git later, so the site moved to a new project. The
+old direct-upload project `deploybot-site` and its API token were deleted on 2026-11-29.
 
 | Setting | Value |
 |---|---|
 | Project | `deploybot-landing`, connected to `more-than-code/deploybot-site` |
 | Production branch | `main` |
-| Preview branches | custom: include `dev` and `claude/*` (other branches are not built) |
+| Preview branches | custom: include `claude/*` (other branches are not built) |
 | Framework preset | None |
 | Build command | `pnpm build && pnpm guard` (Pages runs `pnpm install` first, detected from `pnpm-lock.yaml`) |
 | Build output directory | `build` |
 | Root directory | `/` |
 | Environment variables (production and preview) | `NODE_VERSION=22`, `PNPM_VERSION=10.28.0` |
 | Production address | `https://deploybot-landing.pages.dev` (first build: `main` at `ebc4b21`) |
-| Custom domain | `deploybot.dev`, at the cutover (not added yet) |
+| Custom domain | `deploybot.dev`, active since 2026-11-29 (moved from the old direct-upload project `deploybot-site`; apex CNAME to `deploybot-landing.pages.dev`, proxied) |
 
 The variables are tool versions only: never put a secret in them, since every build of this public
 repo can read them.
@@ -172,3 +173,9 @@ as a custom domain of the Pages project, ops runs the apex checks, the Caddy ape
 day, and the next server release drops the console's copies. Rollback before the Caddy step: remove
 the custom domain and restore the apex A record to us1. After the cutover, delete the old
 direct-upload project `deploybot-site` and the Cloudflare API token that `deploy.sh` used.
+
+Done 2026-11-29 on Joe's word: the apex was already a CNAME to the old direct-upload project
+(`deploybot-site.pages.dev`), not an A record to us1, so the cutover was moving the custom domain
+from `deploybot-site` to `deploybot-landing`. Joe then had the old project `deploybot-site` and
+its API token (`deploybot-site Pages deploy`) deleted the same day. Rollback now: in
+`deploybot-landing`, roll production back to an earlier deployment, or move `main` back.
