@@ -53,6 +53,7 @@
 	</main>
 	<footer class="text-muted-foreground border-t py-6 text-sm">
 		<nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Site">
+			<a class={link} href="/llms.txt">llms.txt (guide for AI agents)</a>
 			<a class={link} href="/privacy">Privacy</a>
 			<a class={link} href="/terms">Terms</a>
 			<a class={link} href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>

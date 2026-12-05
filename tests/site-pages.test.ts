@@ -184,7 +184,7 @@ describe('site pages', () => {
 		for (const tag of ['<header', '<main', '<footer']) assert.ok(body.includes(tag), tag);
 		assert.ok(body.includes('<p>child</p>'));
 		const links = hrefs(body);
-		for (const href of ['/', SIGN_IN_URL, '/privacy', '/terms', `mailto:${SUPPORT_EMAIL}`]) {
+		for (const href of ['/', SIGN_IN_URL, '/llms.txt', '/privacy', '/terms', `mailto:${SUPPORT_EMAIL}`]) {
 			assert.ok(links.includes(href), href);
 		}
 		assert.ok(body.includes('/brand/lockup-light.svg') && body.includes('/brand/lockup-dark.svg'));

@@ -299,8 +299,10 @@
 				host. Paste this into your agent's chat:
 			</p>
 			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
-			<p class="mt-auto pt-4 text-sm">
-				<a class={linkClass} href="/llms.txt">Open llms.txt</a>
+			<p class="mt-auto pt-4">
+				<a class={outlineButton} href="/llms.txt"
+					><FileTextIcon class="text-primary mr-2 size-4" aria-hidden="true" />Read the llms.txt guide</a
+				>
 			</p>
 		</div>
 		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
