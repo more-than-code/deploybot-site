@@ -273,11 +273,58 @@
 		</p>
 		<div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
 			<a class={primaryButton} href={SIGN_IN_URL}>Get started</a>
+			<a class={outlineButton} href="#connect-title"
+				><BotIcon class="text-primary mr-2 size-4" aria-hidden="true" />Use it with your AI agent</a
+			>
 			<a class={linkClass + ' text-sm font-medium'} href="#visual-title">See it in action ↓</a>
 		</div>
 		<p class="text-muted-foreground mt-3 text-sm">Agent for Linux amd64 and arm64 · Open source</p>
 	</div>
 	<HeroCycle />
+</section>
+
+<!-- Joe 2026-12-05: the agent guide is the main way in, so it sits right after the hero, highlighted, and the
+     header and both Get started buttons link to it. -->
+<section class="bg-primary/5 border-primary/40 my-8 scroll-mt-4 rounded-2xl border p-5 sm:p-8" aria-labelledby="connect-title">
+	<h2 id="connect-title" class="text-2xl font-semibold tracking-tight">Use it with your AI agent</h2>
+	<p class="text-muted-foreground mt-2">The quickest way to start: give your agent the guide, then connect it over MCP.</p>
+	<div class="mt-4 grid gap-4 md:grid-cols-2">
+		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
+			<div class="flex items-center gap-2">
+				<FileTextIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
+				<h3 class="font-semibold">Give your agent llms.txt</h3>
+			</div>
+			<p class="text-muted-foreground mt-2 text-sm">
+				A plain-text guide written for AI agents: what Deploybot is, its safety rules, its MCP tools and how to add a
+				host. Paste this into your agent's chat:
+			</p>
+			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
+			<p class="mt-auto pt-4 text-sm">
+				<a class={linkClass} href="/llms.txt">Open llms.txt</a>
+			</p>
+		</div>
+		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
+			<div class="flex items-center gap-2">
+				<PlugIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
+				<h3 class="font-semibold">Connect over MCP</h3>
+			</div>
+			<p class="text-muted-foreground mt-2 text-sm">
+				Your agent signs in as you, with Google, in your browser, and gets your project role, no more.
+			</p>
+			<p class="mt-3 text-sm font-medium">MCP server URL</p>
+			<pre class={codeBlock}><code>{MCP_URL}</code></pre>
+			<p class="text-muted-foreground mt-3 text-sm">
+				Add it as a remote MCP server (Streamable HTTP) in your agent's settings; any client with OAuth sign-in works.
+				For clients without a browser, sign in with <code class="font-mono">deploybot login</code>. llms.txt and the setup
+				guide have an example command.
+			</p>
+			<p class="mt-auto pt-4 text-sm">
+				<a class={linkClass} href={REPO_URL('bot-control-plane', 'mcp')} rel="noopener noreferrer" target="_blank"
+					>MCP setup and tool reference<span class="sr-only">{' (opens in a new tab)'}</span></a
+				>
+			</p>
+		</div>
+	</div>
 </section>
 
 <section class="py-8" aria-labelledby="value-title">
@@ -420,34 +467,6 @@
 	</ul>
 </section>
 
-<section class="py-8" aria-labelledby="features-title">
-	<h2 id="features-title" class="text-2xl font-semibold tracking-tight">What you get</h2>
-	<p class="text-muted-foreground mt-2">Safety, deploys, configuration, networking, visibility, teams, tools for AI agents and upkeep.</p>
-	<details class="group mt-4">
-		<summary class={`${linkClass} cursor-pointer text-sm font-medium`}>Show all features</summary>
-	<div class="mt-4 grid gap-4 md:grid-cols-2">
-		{#each features as feature (feature.title)}
-			<div class="rounded-xl border p-5">
-				<div class="flex items-center gap-2">
-					<feature.icon class="text-primary size-5 shrink-0" aria-hidden="true" />
-					<h3 class="font-semibold">{feature.title}</h3>
-				</div>
-				<p class="text-muted-foreground mt-2 text-sm">{feature.body}</p>
-				<ul class="mt-3 list-disc space-y-1 pl-5 text-sm marker:text-primary">
-					{#each feature.items as item (item.text)}
-						<li>
-							<span class="font-medium">{item.text}</span>{#if item.note}<span class="text-muted-foreground"
-									>{` (${item.note})`}</span
-								>{/if}
-						</li>
-					{/each}
-				</ul>
-			</div>
-		{/each}
-	</div>
-	</details>
-</section>
-
 <section class="py-8" aria-labelledby="ai-title">
 	<h2 id="ai-title" class="text-2xl font-semibold tracking-tight">What the AI can and can't do</h2>
 	<div class="mt-4 grid gap-4 md:grid-cols-2">
@@ -477,46 +496,32 @@
 	</p>
 </section>
 
-<section class="py-8" aria-labelledby="connect-title">
-	<h2 id="connect-title" class="text-2xl font-semibold tracking-tight">Use it with your AI agent</h2>
-	<p class="text-muted-foreground mt-2">Two ways in: give your agent the guide, then connect it over MCP.</p>
+<section class="py-8" aria-labelledby="features-title">
+	<h2 id="features-title" class="text-2xl font-semibold tracking-tight">What you get</h2>
+	<p class="text-muted-foreground mt-2">Safety, deploys, configuration, networking, visibility, teams, tools for AI agents and upkeep.</p>
+	<details class="group mt-4">
+		<summary class={`${linkClass} cursor-pointer text-sm font-medium`}>Show all features</summary>
 	<div class="mt-4 grid gap-4 md:grid-cols-2">
-		<div class="flex min-w-0 flex-col rounded-xl border p-5">
-			<div class="flex items-center gap-2">
-				<FileTextIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
-				<h3 class="font-semibold">Give your agent llms.txt</h3>
+		{#each features as feature (feature.title)}
+			<div class="rounded-xl border p-5">
+				<div class="flex items-center gap-2">
+					<feature.icon class="text-primary size-5 shrink-0" aria-hidden="true" />
+					<h3 class="font-semibold">{feature.title}</h3>
+				</div>
+				<p class="text-muted-foreground mt-2 text-sm">{feature.body}</p>
+				<ul class="mt-3 list-disc space-y-1 pl-5 text-sm marker:text-primary">
+					{#each feature.items as item (item.text)}
+						<li>
+							<span class="font-medium">{item.text}</span>{#if item.note}<span class="text-muted-foreground"
+									>{` (${item.note})`}</span
+								>{/if}
+						</li>
+					{/each}
+				</ul>
 			</div>
-			<p class="text-muted-foreground mt-2 text-sm">
-				A plain-text guide written for AI agents: what Deploybot is, its safety rules, its MCP tools and how to add a
-				host. Paste this into your agent's chat:
-			</p>
-			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
-			<p class="mt-auto pt-4 text-sm">
-				<a class={linkClass} href="/llms.txt">Open llms.txt</a>
-			</p>
-		</div>
-		<div class="flex min-w-0 flex-col rounded-xl border p-5">
-			<div class="flex items-center gap-2">
-				<PlugIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
-				<h3 class="font-semibold">Connect over MCP</h3>
-			</div>
-			<p class="text-muted-foreground mt-2 text-sm">
-				Your agent signs in as you, with Google, in your browser, and gets your project role, no more.
-			</p>
-			<p class="mt-3 text-sm font-medium">MCP server URL</p>
-			<pre class={codeBlock}><code>{MCP_URL}</code></pre>
-			<p class="text-muted-foreground mt-3 text-sm">
-				Add it as a remote MCP server (Streamable HTTP) in your agent's settings; any client with OAuth sign-in works.
-				For clients without a browser, sign in with <code class="font-mono">deploybot login</code>. llms.txt and the setup
-				guide have an example command.
-			</p>
-			<p class="mt-auto pt-4 text-sm">
-				<a class={linkClass} href={REPO_URL('bot-control-plane', 'mcp')} rel="noopener noreferrer" target="_blank"
-					>MCP setup and tool reference<span class="sr-only">{' (opens in a new tab)'}</span></a
-				>
-			</p>
-		</div>
+		{/each}
 	</div>
+	</details>
 </section>
 
 <section class="py-8" aria-labelledby="source-title">
@@ -652,5 +657,10 @@
 			</li>
 		{/each}
 	</ol>
-	<a class={`${primaryButton} mt-6`} href={SIGN_IN_URL}>Get started</a>
+	<div class="mt-6 flex flex-wrap items-center gap-3">
+		<a class={primaryButton} href={SIGN_IN_URL}>Get started</a>
+		<a class={outlineButton} href="#connect-title"
+			><BotIcon class="text-primary mr-2 size-4" aria-hidden="true" />Use it with your AI agent</a
+		>
+	</div>
 </section>
