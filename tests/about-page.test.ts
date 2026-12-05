@@ -6,7 +6,7 @@ import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { render } from 'svelte/server';
 import AboutPage from '../src/routes/+page.svelte';
-import { GITHUB_URL, INSTALL_GUIDE_URL, SIGN_IN_URL } from '../src/lib/site/links.ts';
+import { GITHUB_URL, INSTALL_GUIDE_URL, LLMS_PROMPT, MCP_URL, SIGN_IN_URL } from '../src/lib/site/links.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const body = render(AboutPage).body.replace(/<!--[\s\S]*?-->/g, '');
@@ -45,6 +45,7 @@ describe('About page', () => {
 			'uses-title',
 			'features-title',
 			'ai-title',
+			'connect-title',
 			'source-title',
 			'compare-title',
 			'start-title'
@@ -318,6 +319,21 @@ describe('About page', () => {
 			)
 		);
 		assert.ok(text(ai).includes('Open a shell, see secret values, edit hosts, or act beyond your role.'));
+	});
+
+	test('Use it with your AI agent gives the llms.txt prompt and the MCP server URL, the same as llms.txt', () => {
+		const connect = section('connect-title');
+		const words = text(connect);
+		assert.equal(MCP_URL, 'https://mcp.deploybot.dev/mcp');
+		assert.equal(LLMS_PROMPT, 'Read https://deploybot.dev/llms.txt and help me set up Deploybot.');
+		for (const line of [LLMS_PROMPT, MCP_URL, 'deploybot login']) {
+			assert.ok(words.includes(line), line);
+		}
+		assert.ok(anchors(connect).some((a) => a.includes('href="/llms.txt"')));
+		assert.ok(anchors(connect).some((a) => a.includes('href="https://github.com/more-than-code/bot-control-plane/tree/main/mcp"')));
+		const llms = readFileSync(join(root, 'static/llms.txt'), 'utf8');
+		assert.ok(llms.includes(`MCP server at ${MCP_URL}`), 'llms.txt names the same MCP server');
+		assert.ok(llms.includes(`--transport http deploybot ${MCP_URL}`), 'llms.txt gives the client command the page points to');
 	});
 
 	test('the components diagram sits only in Open source, before the table, with accessible names and no colour literals', () => {
