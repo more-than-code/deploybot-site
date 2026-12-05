@@ -302,7 +302,7 @@ describe('About page', () => {
 			['Configuration', ['Env sets', 'Entry secrets (generate, show once)', 'Managed files', 'Registry logins', 'Readiness check']],
 			['Networking', ['Public addresses', 'Route options', 'Shared networks']],
 			['Visibility', ['Host metrics', 'Processes and services', 'Health history', 'Live logs (redacted, capped']],
-			['Teams', ['Organizations', 'Project roles', 'Per-entry rights', 'Host access per project', 'Invite links', 'Join tokens']],
+			['Teams', ['Organizations', 'Project roles', 'Per-entry rights', 'Host access per project', 'Invite links', 'Host approval']],
 			['For AI agents', ['MCP server with OAuth', 'deploybot login', 'llms.txt', 'whats_new']],
 			['Upkeep', ["What's new page", 'Agent update notice']]
 		];

@@ -180,7 +180,7 @@
 				{ text: 'Per-entry rights', note: 'run, stop, restart or deploy' },
 				{ text: 'Host access per project', note: 'metrics or deploy' },
 				{ text: 'Invite links', note: 'expire, single-use by default' },
-				{ text: 'Join tokens', note: 'one-time, for adding hosts' }
+				{ text: 'Host approval', note: 'approve a new host from a link' }
 			]
 		},
 		{
