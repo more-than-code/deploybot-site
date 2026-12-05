@@ -188,16 +188,18 @@ describe('site pages', () => {
 			assert.ok(links.includes(href), href);
 		}
 		assert.ok(body.includes('/brand/lockup-light.svg') && body.includes('/brand/lockup-dark.svg'));
-		// Header: section links, GitHub in a new tab, one Sign in. Footer: the Updated date from git history.
+		// Header: section links, GitHub in a new tab, one Sign in except on the About page (its Get started goes there). Footer: the Updated date from git history.
 		const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
 		for (const href of ['/#visual-title', '/#uses-title', '/#compare-title', GITHUB_URL, SIGN_IN_URL]) assert.ok(hrefs(header).includes(href), href);
+		const home = render(SiteLayout, { props: { children: child(), data: { home: true } } }).body;
+		assert.equal(hrefs(home).includes(SIGN_IN_URL), false, 'no Sign in on the About page header');
 		const github = header.match(new RegExp(`<a\\b[^>]*href="${GITHUB_URL}"[^>]*>`))?.[0] ?? '';
 		assert.match(github, /target="_blank"/);
 		assert.match(github, /rel="noopener noreferrer"/);
 		assert.match(body, /Updated <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]{2} \d{4}<\/time>/);
 	});
 
-	test('Sign in and Get started go to the console by absolute URL, from the one constant', () => {
+	test('Get started goes to the console by absolute URL, from the one constant', () => {
 		// Spec site-pages §3.1: the site and the console are separate hosts, so no relative /signin.
 		assert.equal(SIGN_IN_URL, 'https://console.deploybot.dev/signin');
 		assert.equal(SITE_URL, 'https://deploybot.dev');

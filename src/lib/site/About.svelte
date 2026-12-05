@@ -1,4 +1,12 @@
 <script lang="ts">
+	import CirclePlayIcon from '@lucide/svelte/icons/circle-play';
+	import CodeXmlIcon from '@lucide/svelte/icons/code-xml';
+	import FlagIcon from '@lucide/svelte/icons/flag';
+	import LightbulbIcon from '@lucide/svelte/icons/lightbulb';
+	import PackageIcon from '@lucide/svelte/icons/package';
+	import ScaleIcon from '@lucide/svelte/icons/scale';
+	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
+	import WorkflowIcon from '@lucide/svelte/icons/workflow';
 	import BellRingIcon from '@lucide/svelte/icons/bell-ring';
 	import HouseIcon from '@lucide/svelte/icons/house';
 	import KeyRoundIcon from '@lucide/svelte/icons/key-round';
@@ -24,6 +32,9 @@
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 	const primaryButton = `bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium ${focus}`;
 	const outlineButton = `bg-background hover:bg-muted inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium ${focus}`;
+	// Each section heading has its own icon; the header links to a section use the same one (Joe 2026-12-05).
+	const sectionTitle = 'flex items-start gap-2.5 text-2xl font-semibold tracking-tight';
+	const sectionIcon = 'text-primary mt-1 size-6 shrink-0';
 	const linkClass = `text-primary underline-offset-4 hover:underline ${focus}`;
 	// Commands to copy: no script on the site, so a click selects the whole line (select-all) instead of a copy button.
 	const codeBlock = 'bg-muted mt-2 rounded-lg border px-3 py-2 font-mono text-xs break-words whitespace-pre-wrap select-all';
@@ -283,7 +294,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="value-title">
-	<h2 id="value-title" class="text-2xl font-semibold tracking-tight">Hand AI the work, not the keys</h2>
+	<h2 id="value-title" class={sectionTitle}><KeyRoundIcon class={sectionIcon} aria-hidden="true" />Hand AI the work, not the keys</h2>
 	<div class="mt-4 grid gap-4 md:grid-cols-3">
 		<div class="rounded-xl border p-5">
 			<div class="bg-muted flex flex-wrap items-center gap-2 rounded-lg p-3 text-xs" aria-hidden="true">
@@ -342,7 +353,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="flow-title">
-	<h2 id="flow-title" class="text-2xl font-semibold tracking-tight">From your AI agent to your servers</h2>
+	<h2 id="flow-title" class={sectionTitle}><WorkflowIcon class={sectionIcon} aria-hidden="true" />From your AI agent to your servers</h2>
 	<div class="mt-4">
 		<PitchDiagram />
 	</div>
@@ -351,7 +362,7 @@
 <!-- Joe 2026-12-05: the agent guide is the main way in, so the header and both Get started buttons link to it;
      it sits after the overview (value and flow), highlighted. -->
 <section class="bg-primary/5 border-primary/40 my-8 scroll-mt-4 rounded-2xl border p-5 sm:p-8" aria-labelledby="connect-title">
-	<h2 id="connect-title" class="text-2xl font-semibold tracking-tight">Use it with your AI agent</h2>
+	<h2 id="connect-title" class={sectionTitle}><BotIcon class={sectionIcon} aria-hidden="true" />Use it with your AI agent</h2>
 	<p class="text-muted-foreground mt-2">The quickest way to start: give your agent the guide, then connect it over MCP.</p>
 	<div class="mt-4 grid gap-4 md:grid-cols-2">
 		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
@@ -395,7 +406,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="visual-title">
-	<h2 id="visual-title" class="text-2xl font-semibold tracking-tight">See it in action</h2>
+	<h2 id="visual-title" class={sectionTitle}><CirclePlayIcon class={sectionIcon} aria-hidden="true" />See it in action</h2>
 	<!-- From lg both figures span two shared rows (subgrid): the frames share row 1, whose height the chat
 	     sets, and the captions start together in row 2. -->
 	<div class="mt-4 grid gap-6 lg:grid-cols-2 lg:grid-rows-[1fr_auto] lg:gap-y-2">
@@ -456,7 +467,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="uses-title">
-	<h2 id="uses-title" class="text-2xl font-semibold tracking-tight">Use cases</h2>
+	<h2 id="uses-title" class={sectionTitle}><LightbulbIcon class={sectionIcon} aria-hidden="true" />Use cases</h2>
 	<ul class="mt-4 grid gap-4 md:grid-cols-3" role="list">
 		{#each useCases as useCase (useCase.title)}
 			<li class="rounded-xl border p-5">
@@ -469,7 +480,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="ai-title">
-	<h2 id="ai-title" class="text-2xl font-semibold tracking-tight">What the AI can and can't do</h2>
+	<h2 id="ai-title" class={sectionTitle}><ShieldCheckIcon class={sectionIcon} aria-hidden="true" />What the AI can and can't do</h2>
 	<div class="mt-4 grid gap-4 md:grid-cols-2">
 		<div class="rounded-xl border p-5">
 			<div class="flex items-center gap-2">
@@ -498,7 +509,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="features-title">
-	<h2 id="features-title" class="text-2xl font-semibold tracking-tight">What you get</h2>
+	<h2 id="features-title" class={sectionTitle}><PackageIcon class={sectionIcon} aria-hidden="true" />What you get</h2>
 	<p class="text-muted-foreground mt-2">Safety, deploys, configuration, networking, visibility, teams, tools for AI agents and upkeep.</p>
 	<details class="group mt-4">
 		<summary class={`${linkClass} cursor-pointer text-sm font-medium`}>Show all features</summary>
@@ -526,7 +537,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="source-title">
-	<h2 id="source-title" class="text-2xl font-semibold tracking-tight">Open source</h2>
+	<h2 id="source-title" class={sectionTitle}><CodeXmlIcon class={sectionIcon} aria-hidden="true" />Open source</h2>
 	<p class="text-muted-foreground mt-2">Use Deploybot hosted, or run all of it yourself from these two repos.</p>
 	<figure class="mt-4">
 		<ComponentsDiagram />
@@ -576,7 +587,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="compare-title">
-	<h2 id="compare-title" class="text-2xl font-semibold tracking-tight">Three ways to let AI run your servers</h2>
+	<h2 id="compare-title" class={sectionTitle}><ScaleIcon class={sectionIcon} aria-hidden="true" />Three ways to let AI run your servers</h2>
 	<ul class="mt-4 grid gap-4 sm:grid-cols-3" role="list">
 		{#each approaches as approach (approach.name)}
 			<li class={['rounded-xl border p-4', approach.highlight && 'bg-primary/5 border-primary border-t-2']}>
@@ -641,7 +652,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="start-title">
-	<h2 id="start-title" class="text-2xl font-semibold tracking-tight">Get started</h2>
+	<h2 id="start-title" class={sectionTitle}><FlagIcon class={sectionIcon} aria-hidden="true" />Get started</h2>
 	<ol class="mt-4 grid gap-4 sm:grid-cols-3">
 		{#each startSteps as step, index (step.title)}
 			<li class="rounded-xl border p-5">

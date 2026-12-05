@@ -1,7 +1,14 @@
 <script lang="ts">
-	// The site layout: header with the lockup, section links, GitHub and Sign in; footer with the legal links
+	// The site layout: header with the lockup, section links, GitHub and Sign in (not on the About page, whose
+	// Get started goes to the same console page, Joe 2026-12-05); footer with the legal links
 	// and the date the site's content last changed (from git history, scripts/site-updated.mjs).
 	import '../app.css';
+	import type { Snippet } from 'svelte';
+	import CirclePlayIcon from '@lucide/svelte/icons/circle-play';
+	import LightbulbIcon from '@lucide/svelte/icons/lightbulb';
+	import LogInIcon from '@lucide/svelte/icons/log-in';
+	import ScaleIcon from '@lucide/svelte/icons/scale';
+	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
 	import { GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
 
@@ -12,11 +19,11 @@
 		timeZone: 'UTC'
 	});
 
-	let { children } = $props();
+	let { children, data }: { children: Snippet; data?: { home?: boolean } } = $props();
 
 	// Same link style as the app-shell footer and the sign-in line.
 	const navLink =
-		'text-muted-foreground hover:text-foreground rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+		'text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 	const link =
 		'rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 </script>
@@ -35,17 +42,25 @@
 			<img src="/brand/lockup-light.svg" alt="" class="h-6 w-auto dark:hidden" />
 			<img src="/brand/lockup-dark.svg" alt="" class="hidden h-6 w-auto dark:block" />
 		</a>
-		<nav class="flex items-center gap-x-5 text-sm" aria-label="Main">
-			<a class={`${navLink} max-sm:hidden`} href="/#visual-title">See it in action</a>
-			<a class={`${navLink} max-sm:hidden`} href="/#uses-title">Use cases</a>
-			<a class={`${navLink} max-sm:hidden`} href="/#compare-title">Compare</a>
-			<a class={`${navLink} max-sm:hidden`} href={GITHUB_URL} rel="noopener noreferrer" target="_blank"
-				>GitHub<span class="sr-only">{' (opens in a new tab)'}</span></a
+		<nav class="flex items-center gap-x-4 text-sm sm:gap-x-5" aria-label="Main">
+			<a class={`${navLink} max-sm:hidden`} href="/#visual-title"
+				><CirclePlayIcon class="size-4" aria-hidden="true" />See it in action</a
 			>
-			<a
-				class="bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-9 shrink-0 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-				href={SIGN_IN_URL}>Sign in</a
+			<a class={navLink} href="/#uses-title"
+				><LightbulbIcon class="size-4" aria-hidden="true" />Use cases</a
 			>
+			<a class={`${navLink} max-sm:hidden`} href="/#compare-title"
+				><ScaleIcon class="size-4" aria-hidden="true" />Compare</a
+			>
+			<a class={navLink} href={GITHUB_URL} rel="noopener noreferrer" target="_blank"
+				><GitHubIcon class="size-4" />GitHub<span class="sr-only">{' (opens in a new tab)'}</span></a
+			>
+			{#if !data?.home}
+				<a
+					class="bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-9 shrink-0 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+					href={SIGN_IN_URL}><LogInIcon class="mr-1.5 size-4" aria-hidden="true" />Sign in</a
+				>
+			{/if}
 		</nav>
 	</header>
 	<main id="content" class="min-w-0 flex-1 pb-12">
