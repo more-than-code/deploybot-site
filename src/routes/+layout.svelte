@@ -4,10 +4,6 @@
 	// and the date the site's content last changed (from git history, scripts/site-updated.mjs).
 	import '../app.css';
 	import type { Snippet } from 'svelte';
-	import CirclePlayIcon from '@lucide/svelte/icons/circle-play';
-	import LightbulbIcon from '@lucide/svelte/icons/lightbulb';
-	import LogInIcon from '@lucide/svelte/icons/log-in';
-	import ScaleIcon from '@lucide/svelte/icons/scale';
 	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
 	import { GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
@@ -43,22 +39,16 @@
 			<img src="/brand/lockup-dark.svg" alt="" class="hidden h-6 w-auto dark:block" />
 		</a>
 		<nav class="flex items-center gap-x-4 text-sm sm:gap-x-5" aria-label="Main">
-			<a class={`${navLink} max-sm:hidden`} href="/#visual-title"
-				><CirclePlayIcon class="size-4" aria-hidden="true" />See it in action</a
-			>
-			<a class={navLink} href="/#uses-title"
-				><LightbulbIcon class="size-4" aria-hidden="true" />Use cases</a
-			>
-			<a class={`${navLink} max-sm:hidden`} href="/#compare-title"
-				><ScaleIcon class="size-4" aria-hidden="true" />Compare</a
-			>
+			<a class={`${navLink} max-sm:hidden`} href="/#visual-title">See it in action</a>
+			<a class={navLink} href="/#uses-title">Use cases</a>
+			<a class={`${navLink} max-sm:hidden`} href="/#compare-title">Compare</a>
 			<a class={navLink} href={GITHUB_URL} rel="noopener noreferrer" target="_blank"
 				><GitHubIcon class="size-4" />GitHub<span class="sr-only">{' (opens in a new tab)'}</span></a
 			>
 			{#if !data?.home}
 				<a
 					class="bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-9 shrink-0 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-					href={SIGN_IN_URL}><LogInIcon class="mr-1.5 size-4" aria-hidden="true" />Sign in</a
+					href={SIGN_IN_URL}>Sign in</a
 				>
 			{/if}
 		</nav>

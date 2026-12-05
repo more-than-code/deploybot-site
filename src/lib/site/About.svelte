@@ -1,14 +1,21 @@
 <script lang="ts">
-	import CirclePlayIcon from '@lucide/svelte/icons/circle-play';
-	import CodeXmlIcon from '@lucide/svelte/icons/code-xml';
-	import FlagIcon from '@lucide/svelte/icons/flag';
-	import LightbulbIcon from '@lucide/svelte/icons/lightbulb';
-	import PackageIcon from '@lucide/svelte/icons/package';
-	import ScaleIcon from '@lucide/svelte/icons/scale';
-	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
-	import WorkflowIcon from '@lucide/svelte/icons/workflow';
+	import BellRingIcon from '@lucide/svelte/icons/bell-ring';
+	import HouseIcon from '@lucide/svelte/icons/house';
 	import KeyRoundIcon from '@lucide/svelte/icons/key-round';
+	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
+	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
+	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
 	import BotIcon from '@lucide/svelte/icons/bot';
+	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
+	import CircleXIcon from '@lucide/svelte/icons/circle-x';
+	import EyeIcon from '@lucide/svelte/icons/eye';
+	import FileTextIcon from '@lucide/svelte/icons/file-text';
+	import NetworkIcon from '@lucide/svelte/icons/network';
+	import PlugIcon from '@lucide/svelte/icons/plug';
+	import RocketIcon from '@lucide/svelte/icons/rocket';
+	import SlidersHorizontalIcon from '@lucide/svelte/icons/sliders-horizontal';
+	import ShieldIcon from '@lucide/svelte/icons/shield';
+	import UsersIcon from '@lucide/svelte/icons/users';
 	import { INSTALL_GUIDE_URL, LLMS_PROMPT, MCP_URL, REPO_URL, SIGN_IN_URL } from './links';
 	import ComponentsDiagram from './ComponentsDiagram.svelte';
 	import HeroCycle from './HeroCycle.svelte';
@@ -17,9 +24,6 @@
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 	const primaryButton = `bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium ${focus}`;
 	const outlineButton = `bg-background hover:bg-muted inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium ${focus}`;
-	// Each section heading has its own icon; the header links to a section use the same one (Joe 2026-12-05).
-	const sectionTitle = 'flex items-start gap-2.5 text-2xl font-semibold tracking-tight';
-	const sectionIcon = 'text-primary mt-1 size-6 shrink-0';
 	const linkClass = `text-primary underline-offset-4 hover:underline ${focus}`;
 	// Commands to copy: no script on the site, so a click selects the whole line (select-all) instead of a copy button.
 	const codeBlock = 'bg-muted mt-2 rounded-lg border px-3 py-2 font-mono text-xs break-words whitespace-pre-wrap select-all';
@@ -109,6 +113,7 @@
 	const features = [
 		{
 			title: 'Safety',
+			icon: ShieldIcon,
 			body: 'Secrets never pass through the AI: when an agent needs a password, token or file, it asks, and you fill it in on a one-time console page.',
 			items: [
 				{ text: 'Catalog', note: 'only approved images and programs run' },
@@ -121,6 +126,7 @@
 		},
 		{
 			title: 'Deploys',
+			icon: RocketIcon,
 			body: 'Deploys wait for health, and you can go back in one step.',
 			items: [
 				{ text: 'Health-gated deploys', note: 'Docker or HTTP/TCP checks' },
@@ -133,6 +139,7 @@
 		},
 		{
 			title: 'Configuration',
+			icon: SlidersHorizontalIcon,
 			body: 'Give each entry what it needs to run; secret values are encrypted at rest.',
 			items: [
 				{ text: 'Env sets', note: 'for containers and programs' },
@@ -144,6 +151,7 @@
 		},
 		{
 			title: 'Networking',
+			icon: NetworkIcon,
 			body: 'Give an entry an HTTPS address on your own domain, and let projects on one host reach each other when the host allows it.',
 			items: [
 				{ text: 'Public addresses', note: 'your own domain over HTTPS, from a per-host edge' },
@@ -153,6 +161,7 @@
 		},
 		{
 			title: 'Visibility',
+			icon: EyeIcon,
 			body: 'See what runs on each host and how it is doing.',
 			items: [
 				{ text: 'Host metrics', note: 'with history' },
@@ -163,6 +172,7 @@
 		},
 		{
 			title: 'Teams',
+			icon: UsersIcon,
 			body: 'An organization owns the hosts; its projects get the access they need.',
 			items: [
 				{ text: 'Organizations', note: 'own the hosts; org admins manage them' },
@@ -175,6 +185,7 @@
 		},
 		{
 			title: 'For AI agents',
+			icon: BotIcon,
 			body: 'Connect any MCP client; it signs in as you.',
 			items: [
 				{ text: 'MCP server with OAuth' },
@@ -185,6 +196,7 @@
 		},
 		{
 			title: 'Upkeep',
+			icon: BellRingIcon,
 			body: 'See what changed and which hosts need an update.',
 			items: [
 				{ text: "What's new page", note: 'in the account menu' },
@@ -227,14 +239,17 @@
 	// Use cases: only what ships today (claims ledger in the PR that added them).
 	const useCases = [
 		{
+			icon: HouseIcon,
 			title: 'A home server you can hand to an agent',
 			body: 'A Raspberry Pi behind your router dials out, so no port is opened. Ask your agent to deploy from your catalog, and give it an HTTPS address on your own domain when you want it public.'
 		},
 		{
+			icon: UsersIcon,
 			title: "A small team's servers, without sharing SSH",
 			body: 'The organization owns the hosts. Each project gets the access it needs, each person their role, and changes are recorded in the audit log.'
 		},
 		{
+			icon: MessageSquareIcon,
 			title: 'Ship a new version from chat',
 			body: 'Ask for the new image tag. Deploybot shows the plan, waits for your yes, deploys, waits for health checks, and rolls back if the new version is unhealthy.'
 		}
@@ -268,7 +283,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="value-title">
-	<h2 id="value-title" class={sectionTitle}><KeyRoundIcon class={sectionIcon} aria-hidden="true" />Hand AI the work, not the keys</h2>
+	<h2 id="value-title" class="text-2xl font-semibold tracking-tight">Hand AI the work, not the keys</h2>
 	<div class="mt-4 grid gap-4 md:grid-cols-3">
 		<div class="rounded-xl border p-5">
 			<div class="bg-muted flex flex-wrap items-center gap-2 rounded-lg p-3 text-xs" aria-hidden="true">
@@ -280,6 +295,7 @@
 				<span class="text-status-down basis-full">no SSH key, no cloud token</span>
 			</div>
 			<div class="mt-4 flex items-center gap-2">
+				<KeyRoundIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">No keys for the AI</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -296,6 +312,7 @@
 				</p>
 			</div>
 			<div class="mt-4 flex items-center gap-2">
+				<ListChecksIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Nothing changes until you confirm</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -312,6 +329,7 @@
 				</p>
 			</div>
 			<div class="mt-4 flex items-center gap-2">
+				<RotateCcwIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Bad deploys roll back on their own</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -324,7 +342,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="flow-title">
-	<h2 id="flow-title" class={sectionTitle}><WorkflowIcon class={sectionIcon} aria-hidden="true" />From your AI agent to your servers</h2>
+	<h2 id="flow-title" class="text-2xl font-semibold tracking-tight">From your AI agent to your servers</h2>
 	<div class="mt-4">
 		<PitchDiagram />
 	</div>
@@ -333,11 +351,12 @@
 <!-- Joe 2026-12-05: the agent guide is the main way in, so the header and both Get started buttons link to it;
      it sits after the overview (value and flow), highlighted. -->
 <section class="bg-primary/5 border-primary/40 my-8 scroll-mt-4 rounded-2xl border p-5 sm:p-8" aria-labelledby="connect-title">
-	<h2 id="connect-title" class={sectionTitle}><BotIcon class={sectionIcon} aria-hidden="true" />Use it with your AI agent</h2>
+	<h2 id="connect-title" class="text-2xl font-semibold tracking-tight">Use it with your AI agent</h2>
 	<p class="text-muted-foreground mt-2">The quickest way to start: give your agent the guide, then connect it over MCP.</p>
 	<div class="mt-4 grid gap-4 md:grid-cols-2">
 		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
 			<div class="flex items-center gap-2">
+				<FileTextIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Give your agent llms.txt</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -347,12 +366,13 @@
 			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
 			<p class="mt-auto pt-4">
 				<a class={outlineButton} href="/llms.txt"
-					>Read the llms.txt guide</a
+					><FileTextIcon class="text-primary mr-2 size-4" aria-hidden="true" />Read the llms.txt guide</a
 				>
 			</p>
 		</div>
 		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
 			<div class="flex items-center gap-2">
+				<PlugIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Connect over MCP</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -375,7 +395,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="visual-title">
-	<h2 id="visual-title" class={sectionTitle}><CirclePlayIcon class={sectionIcon} aria-hidden="true" />See it in action</h2>
+	<h2 id="visual-title" class="text-2xl font-semibold tracking-tight">See it in action</h2>
 	<!-- From lg both figures span two shared rows (subgrid): the frames share row 1, whose height the chat
 	     sets, and the captions start together in row 2. -->
 	<div class="mt-4 grid gap-6 lg:grid-cols-2 lg:grid-rows-[1fr_auto] lg:gap-y-2">
@@ -436,11 +456,12 @@
 </section>
 
 <section class="py-8" aria-labelledby="uses-title">
-	<h2 id="uses-title" class={sectionTitle}><LightbulbIcon class={sectionIcon} aria-hidden="true" />Use cases</h2>
+	<h2 id="uses-title" class="text-2xl font-semibold tracking-tight">Use cases</h2>
 	<ul class="mt-4 grid gap-4 md:grid-cols-3" role="list">
 		{#each useCases as useCase (useCase.title)}
 			<li class="rounded-xl border p-5">
-				<h3 class="font-semibold">{useCase.title}</h3>
+				<useCase.icon class="text-primary size-5" aria-hidden="true" />
+				<h3 class="mt-2 font-semibold">{useCase.title}</h3>
 				<p class="text-muted-foreground mt-2 text-sm">{useCase.body}</p>
 			</li>
 		{/each}
@@ -448,10 +469,11 @@
 </section>
 
 <section class="py-8" aria-labelledby="ai-title">
-	<h2 id="ai-title" class={sectionTitle}><ShieldCheckIcon class={sectionIcon} aria-hidden="true" />What the AI can and can't do</h2>
+	<h2 id="ai-title" class="text-2xl font-semibold tracking-tight">What the AI can and can't do</h2>
 	<div class="mt-4 grid gap-4 md:grid-cols-2">
 		<div class="rounded-xl border p-5">
 			<div class="flex items-center gap-2">
+				<CircleCheckIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Can</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -462,6 +484,7 @@
 		</div>
 		<div class="rounded-xl border p-5">
 			<div class="flex items-center gap-2">
+				<CircleXIcon class="text-destructive size-5 shrink-0" aria-hidden="true" />
 				<h3 class="font-semibold">Can't</h3>
 			</div>
 			<p class="text-muted-foreground mt-2 text-sm">
@@ -475,7 +498,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="features-title">
-	<h2 id="features-title" class={sectionTitle}><PackageIcon class={sectionIcon} aria-hidden="true" />What you get</h2>
+	<h2 id="features-title" class="text-2xl font-semibold tracking-tight">What you get</h2>
 	<p class="text-muted-foreground mt-2">Safety, deploys, configuration, networking, visibility, teams, tools for AI agents and upkeep.</p>
 	<details class="group mt-4">
 		<summary class={`${linkClass} cursor-pointer text-sm font-medium`}>Show all features</summary>
@@ -483,6 +506,7 @@
 		{#each features as feature (feature.title)}
 			<div class="rounded-xl border p-5">
 				<div class="flex items-center gap-2">
+					<feature.icon class="text-primary size-5 shrink-0" aria-hidden="true" />
 					<h3 class="font-semibold">{feature.title}</h3>
 				</div>
 				<p class="text-muted-foreground mt-2 text-sm">{feature.body}</p>
@@ -502,7 +526,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="source-title">
-	<h2 id="source-title" class={sectionTitle}><CodeXmlIcon class={sectionIcon} aria-hidden="true" />Open source</h2>
+	<h2 id="source-title" class="text-2xl font-semibold tracking-tight">Open source</h2>
 	<p class="text-muted-foreground mt-2">Use Deploybot hosted, or run all of it yourself from these two repos.</p>
 	<figure class="mt-4">
 		<ComponentsDiagram />
@@ -552,7 +576,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="compare-title">
-	<h2 id="compare-title" class={sectionTitle}><ScaleIcon class={sectionIcon} aria-hidden="true" />Three ways to let AI run your servers</h2>
+	<h2 id="compare-title" class="text-2xl font-semibold tracking-tight">Three ways to let AI run your servers</h2>
 	<ul class="mt-4 grid gap-4 sm:grid-cols-3" role="list">
 		{#each approaches as approach (approach.name)}
 			<li class={['rounded-xl border p-4', approach.highlight && 'bg-primary/5 border-primary border-t-2']}>
@@ -617,7 +641,7 @@
 </section>
 
 <section class="py-8" aria-labelledby="start-title">
-	<h2 id="start-title" class={sectionTitle}><FlagIcon class={sectionIcon} aria-hidden="true" />Get started</h2>
+	<h2 id="start-title" class="text-2xl font-semibold tracking-tight">Get started</h2>
 	<ol class="mt-4 grid gap-4 sm:grid-cols-3">
 		{#each startSteps as step, index (step.title)}
 			<li class="rounded-xl border p-5">
