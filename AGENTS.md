@@ -8,8 +8,9 @@ at the repo root). Read `docs/site.md` first; the release path is `docs/spec-sit
 - No client JavaScript, no colour literals outside the theme tokens, no URL outside our hosts and
   `github.com/more-than-code/` (the tests and `pnpm guard` enforce it).
 - Theme tokens and brand files stay equal to bot-control-plane's `console/` (`tests/parity.test.ts`).
-- Work on your own branch and open pull requests into `dev`. `dev` builds a preview; `main` is
-  production and moves only by fast-forward from `dev`, by Joe or a release thread on Joe's word.
+- Work on your own branch and open pull requests into `main`, the only long-lived branch (no `dev`
+  here, Joe 2026-12-05). Merging into `main` deploys production; each `claude/*` branch builds a
+  preview first.
 - Never put a secret in the Pages variables or in this repo: every build of this public repo can
   read them. Nobody holds a deploy token.
 
@@ -22,4 +23,4 @@ pointing at its `console/`):
 pnpm install --frozen-lockfile && pnpm check && pnpm test && pnpm build && pnpm guard
 ```
 
-CI (`.github/workflows/ci.yml`) runs the same on every pull request and push to `dev` and `main`.
+CI (`.github/workflows/ci.yml`) runs the same on every pull request into `main` and every push to it.

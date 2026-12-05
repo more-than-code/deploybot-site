@@ -1,14 +1,14 @@
-# Site gates (docs/site.md): install, check, test, build and guard, on every pull request into dev
-# or main and every push to dev or main. This workflow never deploys and holds no token:
-# Cloudflare Pages builds and publishes from its own Git integration (main is production, dev a
-# preview), and runs build and guard itself, so a build that fails the guard is never published.
+# Site gates (docs/site.md): install, check, test, build and guard, on every pull request into main
+# and every push to main. This workflow never deploys and holds no token: Cloudflare Pages builds
+# and publishes from its own Git integration (main is production, claude/* branches previews), and
+# runs build and guard itself, so a build that fails the guard is never published.
 name: ci
 
 on:
   push:
-    branches: [dev, main]
+    branches: [main]
   pull_request:
-    branches: [dev, main]
+    branches: [main]
   workflow_dispatch:
 
 permissions: {}

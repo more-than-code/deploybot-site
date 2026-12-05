@@ -131,18 +131,19 @@ no date. A shallow clone (as some hosts make) gives the date of the checked-out 
 
 | Branch | How it moves | What Pages does |
 |---|---|---|
-| `dev` (default) | pull requests only | builds a preview on `dev.<project>.pages.dev` |
+| `main` (default) | pull requests only, merged after review | builds production (`deploybot.dev`) |
 | `claude/*` (agent work branches) | pushes from agent sessions | builds a preview per branch, so Joe can see each round from his phone before a merge (Joe, 2026-11-29). Preview URLs are public to anyone with the link |
-| `main` | fast-forward from `dev`, by Joe or a release thread on Joe's word | builds production (`deploybot.dev`) |
+
+There is no `dev` branch: the site is static files, so a merge into `main` is the release (Joe,
+2026-12-05; `dev` was folded into `main` and deleted).
 
 Nobody holds a deploy token. CI (`.github/workflows/ci.yml`, GitHub-hosted runners) runs install,
-check, test, build and guard on every pull request into `dev` or `main` and every push to them, and
+check, test, build and guard on every pull request into `main` and every push to it, and
 never deploys. Pages runs build and guard too, so a build that fails the guard is never published.
 Pages keeps every deployment: a rollback is "Rollback to this deployment" on an earlier production
 deployment in the Pages dashboard.
 
-To release: check that CI passed on the `dev` commit, then move `main` to it (a fast-forward, no merge
-commit). The push to `main` deploys production.
+To release: merge a reviewed pull request whose CI passed into `main`. The merge deploys production.
 
 ## Pages project (created 2026-11-29 in Joe's Cloudflare dashboard)
 
@@ -153,7 +154,7 @@ old direct-upload project `deploybot-site` and its API token were deleted on 202
 |---|---|
 | Project | `deploybot-landing`, connected to `more-than-code/deploybot-site` |
 | Production branch | `main` |
-| Preview branches | custom: include `dev` and `claude/*` (other branches are not built) |
+| Preview branches | custom: include `claude/*` (other branches are not built) |
 | Framework preset | None |
 | Build command | `pnpm build && pnpm guard` (Pages runs `pnpm install` first, detected from `pnpm-lock.yaml`) |
 | Build output directory | `build` |
