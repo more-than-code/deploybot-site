@@ -283,52 +283,6 @@
 	<HeroCycle />
 </section>
 
-<!-- Joe 2026-12-05: the agent guide is the main way in, so it sits right after the hero, highlighted, and the
-     header and both Get started buttons link to it. -->
-<section class="bg-primary/5 border-primary/40 my-8 scroll-mt-4 rounded-2xl border p-5 sm:p-8" aria-labelledby="connect-title">
-	<h2 id="connect-title" class="text-2xl font-semibold tracking-tight">Use it with your AI agent</h2>
-	<p class="text-muted-foreground mt-2">The quickest way to start: give your agent the guide, then connect it over MCP.</p>
-	<div class="mt-4 grid gap-4 md:grid-cols-2">
-		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
-			<div class="flex items-center gap-2">
-				<FileTextIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
-				<h3 class="font-semibold">Give your agent llms.txt</h3>
-			</div>
-			<p class="text-muted-foreground mt-2 text-sm">
-				A plain-text guide written for AI agents: what Deploybot is, its safety rules, its MCP tools and how to add a
-				host. Paste this into your agent's chat:
-			</p>
-			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
-			<p class="mt-auto pt-4">
-				<a class={outlineButton} href="/llms.txt"
-					><FileTextIcon class="text-primary mr-2 size-4" aria-hidden="true" />Read the llms.txt guide</a
-				>
-			</p>
-		</div>
-		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
-			<div class="flex items-center gap-2">
-				<PlugIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
-				<h3 class="font-semibold">Connect over MCP</h3>
-			</div>
-			<p class="text-muted-foreground mt-2 text-sm">
-				Your agent signs in as you, with Google, in your browser, and gets your project role, no more.
-			</p>
-			<p class="mt-3 text-sm font-medium">MCP server URL</p>
-			<pre class={codeBlock}><code>{MCP_URL}</code></pre>
-			<p class="text-muted-foreground mt-3 text-sm">
-				Add it as a remote MCP server (Streamable HTTP) in your agent's settings; any client with OAuth sign-in works.
-				For clients without a browser, sign in with <code class="font-mono">deploybot login</code>. llms.txt and the setup
-				guide have an example command.
-			</p>
-			<p class="mt-auto pt-4 text-sm">
-				<a class={linkClass} href={REPO_URL('bot-control-plane', 'mcp')} rel="noopener noreferrer" target="_blank"
-					>MCP setup and tool reference<span class="sr-only">{' (opens in a new tab)'}</span></a
-				>
-			</p>
-		</div>
-	</div>
-</section>
-
 <section class="py-8" aria-labelledby="value-title">
 	<h2 id="value-title" class="text-2xl font-semibold tracking-tight">Hand AI the work, not the keys</h2>
 	<div class="mt-4 grid gap-4 md:grid-cols-3">
@@ -392,6 +346,52 @@
 	<h2 id="flow-title" class="text-2xl font-semibold tracking-tight">From your AI agent to your servers</h2>
 	<div class="mt-4">
 		<PitchDiagram />
+	</div>
+</section>
+
+<!-- Joe 2026-12-05: the agent guide is the main way in, so the header and both Get started buttons link to it;
+     it sits after the overview (value and flow), highlighted. -->
+<section class="bg-primary/5 border-primary/40 my-8 scroll-mt-4 rounded-2xl border p-5 sm:p-8" aria-labelledby="connect-title">
+	<h2 id="connect-title" class="text-2xl font-semibold tracking-tight">Use it with your AI agent</h2>
+	<p class="text-muted-foreground mt-2">The quickest way to start: give your agent the guide, then connect it over MCP.</p>
+	<div class="mt-4 grid gap-4 md:grid-cols-2">
+		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
+			<div class="flex items-center gap-2">
+				<FileTextIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
+				<h3 class="font-semibold">Give your agent llms.txt</h3>
+			</div>
+			<p class="text-muted-foreground mt-2 text-sm">
+				A plain-text guide written for AI agents: what Deploybot is, its safety rules, its MCP tools and how to add a
+				host. Paste this into your agent's chat:
+			</p>
+			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
+			<p class="mt-auto pt-4">
+				<a class={outlineButton} href="/llms.txt"
+					><FileTextIcon class="text-primary mr-2 size-4" aria-hidden="true" />Read the llms.txt guide</a
+				>
+			</p>
+		</div>
+		<div class="bg-background flex min-w-0 flex-col rounded-xl border p-5">
+			<div class="flex items-center gap-2">
+				<PlugIcon class="text-primary size-5 shrink-0" aria-hidden="true" />
+				<h3 class="font-semibold">Connect over MCP</h3>
+			</div>
+			<p class="text-muted-foreground mt-2 text-sm">
+				Your agent signs in as you, with Google, in your browser, and gets your project role, no more.
+			</p>
+			<p class="mt-3 text-sm font-medium">MCP server URL</p>
+			<pre class={codeBlock}><code>{MCP_URL}</code></pre>
+			<p class="text-muted-foreground mt-3 text-sm">
+				Add it as a remote MCP server (Streamable HTTP) in your agent's settings; any client with OAuth sign-in works.
+				For clients without a browser, sign in with <code class="font-mono">deploybot login</code>. llms.txt and the setup
+				guide have an example command.
+			</p>
+			<p class="mt-auto pt-4 text-sm">
+				<a class={linkClass} href={REPO_URL('bot-control-plane', 'mcp')} rel="noopener noreferrer" target="_blank"
+					>MCP setup and tool reference<span class="sr-only">{' (opens in a new tab)'}</span></a
+				>
+			</p>
+		</div>
 	</div>
 </section>
 

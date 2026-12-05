@@ -39,9 +39,9 @@ describe('About page', () => {
 		const sections = [...body.matchAll(/<section\b[^>]*aria-labelledby="([^"]+)"/g)].map((m) => m[1]);
 		assert.deepEqual(sections, [
 			'hero-title',
-			'connect-title',
 			'value-title',
 			'flow-title',
+			'connect-title',
 			'visual-title',
 			'uses-title',
 			'ai-title',
