@@ -274,7 +274,7 @@
 		<div class="mt-8 flex flex-wrap items-center gap-3">
 			<a class={primaryButton} href={SIGN_IN_URL}>Get started</a>
 			<a class={outlineButton} href="#connect-title"
-				><BotIcon class="text-primary mr-2 size-4" aria-hidden="true" />Use it with your AI agent</a
+				>Use it with your AI agent</a
 			>
 		</div>
 		<p class="text-muted-foreground mt-3 text-sm">Agent for Linux amd64 and arm64 · Open source</p>
@@ -661,7 +661,7 @@
 	<div class="mt-6 flex flex-wrap items-center gap-3">
 		<a class={primaryButton} href={SIGN_IN_URL}>Get started</a>
 		<a class={outlineButton} href="#connect-title"
-			><BotIcon class="text-primary mr-2 size-4" aria-hidden="true" />Use it with your AI agent</a
+			>Use it with your AI agent</a
 		>
 	</div>
 </section>
