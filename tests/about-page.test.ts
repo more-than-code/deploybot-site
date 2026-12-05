@@ -159,7 +159,28 @@ describe('About page', () => {
 		// Beside the final Get started too (Joe 2026-12-05: the agent guide comes first).
 		assert.ok(anchors(section('start-title')).some((a) => a.includes('href="#connect-title"')));
 		assert.ok(text(hero).includes('Agent for Linux amd64 and arm64 · Open source'));
-		assert.match(hero, /<svg[^>]*role="img"[^>]*aria-labelledby="cycle-title"/);
+		assert.match(hero, /<svg[^>]*role="group"[^>]*aria-labelledby="cycle-title"/);
+	});
+
+	test('each hero loop stage is focusable and points to its own detail; the centre text shows by default', () => {
+		const hero = section('hero-title');
+		const steps = [...hero.matchAll(/<g\b[^>]*class="step step-(\w+)[^"]*"[^>]*>/g)];
+		assert.deepEqual(
+			steps.map((m) => m[1]),
+			['ask', 'plan', 'confirm', 'deploy', 'check']
+		);
+		for (const [tag, id] of steps) {
+			assert.match(tag, /tabindex="0"/, id);
+			assert.match(tag, new RegExp(`aria-describedby="cycle-detail-${id}"`), id);
+			const detail = hero.match(new RegExp(`<p id="cycle-detail-${id}"[^>]*>([\\s\\S]*?)</p>`))?.[1] ?? '';
+			assert.ok(text(detail).length > 60, `${id} has a detail`);
+		}
+		// With no stage picked the panel shows only the hint, not a repeat of the ring's centre (Joe 2026-12-05).
+		assert.match(hero, /<figcaption[^>]*>\s*<p class="detail detail-hub[^"]*">\s*A deploy from your AI agent goes round this loop\. Point at or tap a step to see what happens\.\s*<\/p>/);
+		assert.equal(hero.match(/<figcaption\b/g)?.length, 1);
+		// Claims the panel makes, as the release says them (llms.txt).
+		assert.ok(hero.includes('<code class="font-mono text-[0.9em]">deploy_entry</code>'));
+		assert.ok(hero.includes('<code class="font-mono text-[0.9em]">confirm</code>'));
 	});
 
 	test('See it in action is one illustrative chat thread with generic names', () => {
