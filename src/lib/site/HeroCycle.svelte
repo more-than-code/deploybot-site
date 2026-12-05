@@ -2,7 +2,7 @@
 	// The hero's cycle: how one change goes from an AI agent's request to a healthy service. Five stages
 	// round a ring, each with its own hue from the theme's chart tokens (cool to warm, green at the end for
 	// "healthy"). Pointing at, tapping or focusing a stage lifts it with a glow in its own hue and shows what
-	// happens there in the panel under the ring; with nothing picked the panel explains the centre. CSS only
+	// happens there in the panel under the ring; with nothing picked the panel holds only the hint. CSS only
 	// (:hover, :focus and :has): the site ships no client JavaScript. Every sentence must match the latest
 	// release (bot-control-plane CHANGELOG.md, static/llms.txt).
 	type Part = string | { code: string };
@@ -58,9 +58,6 @@
 				'The deploy waits for Docker health or your HTTP or TCP checks. If the new container is unhealthy, the previous one comes back, and the deploy’s log is kept so you can see why.'
 			]
 		}
-	];
-	const hub: Part[] = [
-		'Your MCP client works with your role in each project, and no more. The AI never holds an SSH key, a cloud token or your secret values.'
 	];
 
 	const C = 200;
@@ -127,10 +124,9 @@
 			<text class="back" x={C} y={C + 47} text-anchor="middle" font-size="11" font-weight="600">Rolled back.</text>
 		</g>
 	</svg>
-	<div class="details bg-card mt-3 rounded-xl border text-sm">
-		<p class="detail detail-hub">
-			<span class="font-semibold">Acts as you.</span>
-			{@render text(hub)}
+	<figcaption class="details bg-card mt-3 rounded-xl border text-sm">
+		<p class="detail detail-hub text-muted-foreground self-center text-center">
+			A deploy from your AI agent goes round this loop. Point at or tap a step to see what happens.
 		</p>
 		{#each stages as s (s.id)}
 			<p id={`cycle-detail-${s.id}`} class={`detail detail-${s.id}`}>
@@ -139,9 +135,6 @@
 				{@render text(s.detail)}
 			</p>
 		{/each}
-	</div>
-	<figcaption class="text-muted-foreground mt-2 text-center text-sm">
-		A deploy from your AI agent goes round this loop. Point at or tap a step to see what happens.
 	</figcaption>
 </figure>
 

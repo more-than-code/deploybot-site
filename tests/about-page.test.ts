@@ -175,7 +175,9 @@ describe('About page', () => {
 			const detail = hero.match(new RegExp(`<p id="cycle-detail-${id}"[^>]*>([\\s\\S]*?)</p>`))?.[1] ?? '';
 			assert.ok(text(detail).length > 60, `${id} has a detail`);
 		}
-		assert.ok(text(hero).includes('Acts as you. Your MCP client works with your role in each project'));
+		// With no stage picked the panel shows only the hint, not a repeat of the ring's centre (Joe 2026-12-05).
+		assert.match(hero, /<figcaption[^>]*>\s*<p class="detail detail-hub[^"]*">\s*A deploy from your AI agent goes round this loop\. Point at or tap a step to see what happens\.\s*<\/p>/);
+		assert.equal(hero.match(/<figcaption\b/g)?.length, 1);
 		// Claims the panel makes, as the release says them (llms.txt).
 		assert.ok(hero.includes('<code class="font-mono text-[0.9em]">deploy_entry</code>'));
 		assert.ok(hero.includes('<code class="font-mono text-[0.9em]">confirm</code>'));
