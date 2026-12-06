@@ -68,6 +68,14 @@ test('llms.txt explains public addresses: domains and the edge switch are consol
 	assert.ok(LLMS.includes('catalog, env-set and route edits'));
 });
 
+test('llms.txt links the Defect Drainer worker guide and says host config files are console-only', () => {
+	const part = LLMS.slice(LLMS.indexOf('## Guides'), LLMS.indexOf('## Features'));
+	assert.ok(part.startsWith('## Guides\n'));
+	assert.ok(part.includes('(https://deploybot.dev/guides/defect-drainer-worker)'));
+	assert.ok(part.includes('not a catalog entry'));
+	assert.ok(part.includes('There is no MCP tool for host config files.'));
+});
+
 test('llms.txt explains the components in text', () => {
 	assert.ok(
 		LLMS.includes(

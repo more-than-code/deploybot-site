@@ -10,12 +10,22 @@ import { createRawSnippet } from 'svelte';
 import { render } from 'svelte/server';
 import SiteLayout from '../src/routes/+layout.svelte';
 import AboutPage from '../src/routes/+page.svelte';
+import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
 import NotFoundPage from '../src/routes/404/+page.svelte';
 import SiteError from '../src/lib/site/SiteError.svelte';
 import { LAST_UPDATED } from '../src/lib/legal/last-updated.ts';
-import { APP_REPO_URL, GITHUB_URL, SIGN_IN_URL, SITE_URL, SUPPORT_EMAIL } from '../src/lib/site/links.ts';
+import {
+	APP_REPO_URL,
+	DD_WORKER_GUIDE_PATH,
+	DD_WORKER_SETUP_URL,
+	GITHUB_URL,
+	HOST_FILES_GUIDE_URL,
+	SIGN_IN_URL,
+	SITE_URL,
+	SUPPORT_EMAIL
+} from '../src/lib/site/links.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
@@ -59,12 +69,13 @@ function text(html: string): string {
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, /privacy, /terms and /404, one layout, no endpoints or server loads', () => {
+	test('the route tree: /, the worker guide, /privacy, /terms and /404, one layout, no endpoints or server loads', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.svelte',
 			'src/routes/+layout.ts',
 			'src/routes/+page.svelte',
 			'src/routes/404/+page.svelte',
+			'src/routes/guides/defect-drainer-worker/+page.svelte',
 			'src/routes/privacy/+page.svelte',
 			'src/routes/terms/+page.svelte'
 		]);
@@ -113,8 +124,28 @@ describe('site pages', () => {
 
 	test('page titles are exact', () => {
 		assert.equal(title(render(AboutPage).head), 'Deploybot: Let AI run your servers, without the keys');
+		assert.equal(title(render(GuidePage).head), 'Run a Defect Drainer worker on a Deploybot host · Deploybot');
 		assert.equal(title(render(PrivacyPage).head), 'Privacy Policy · Deploybot');
 		assert.equal(title(render(TermsPage).head), 'Terms of Service · Deploybot');
+	});
+
+	test('the worker guide: a host service, not a catalog entry; the runner.toml lines; links to both install guides', () => {
+		const body = render(GuidePage).body;
+		assert.equal(body.match(/<h1\b/g)?.length, 1);
+		assert.match(body, /<h1\b[^>]*>Run a Defect Drainer worker on a Deploybot host<\/h1>/);
+		const words = text(body);
+		assert.ok(words.includes('Why it is not a catalog entry'));
+		assert.ok(words.includes('Deploybot does not install or upgrade the worker.'));
+		// The eight host_file keys of the bot-agent install guide, for the worker's two files.
+		for (const key of ['host_files', 'host_file_modes', 'host_file_secret', 'host_file_units', 'host_file_run_as', 'host_file_checks', 'host_file_health', 'host_file_idle']) {
+			assert.equal(words.match(new RegExp(`\\b${key} +=`, 'g'))?.length, 1, key);
+		}
+		assert.ok(words.includes('"dd-policy=/etc/dd-worker/policy.toml", "dd-secrets=/etc/dd-worker/secrets.env"'));
+		assert.ok(words.includes('host_file_secret = ["dd-secrets"]'), 'the API key file is a secret file');
+		for (const href of [DD_WORKER_SETUP_URL, HOST_FILES_GUIDE_URL, SIGN_IN_URL]) assert.ok(hrefs(body).includes(href), href);
+		assert.equal(DD_WORKER_SETUP_URL, 'https://github.com/more-than-code/defect-drainer-worker/blob/main/docs/host-setup.md');
+		assert.equal(HOST_FILES_GUIDE_URL, 'https://github.com/more-than-code/bot-agent/blob/main/docs/install.md#host-config-files');
+		assert.equal(DD_WORKER_GUIDE_PATH, '/guides/defect-drainer-worker');
 	});
 
 	test('the About hero carries the pitch; the panels live only in What you get', () => {
@@ -184,7 +215,7 @@ describe('site pages', () => {
 		for (const tag of ['<header', '<main', '<footer']) assert.ok(body.includes(tag), tag);
 		assert.ok(body.includes('<p>child</p>'));
 		const links = hrefs(body);
-		for (const href of ['/', SIGN_IN_URL, '/llms.txt', GITHUB_URL, '/privacy', '/terms', `mailto:${SUPPORT_EMAIL}`]) {
+		for (const href of ['/', SIGN_IN_URL, '/llms.txt', DD_WORKER_GUIDE_PATH, GITHUB_URL, '/privacy', '/terms', `mailto:${SUPPORT_EMAIL}`]) {
 			assert.ok(links.includes(href), href);
 		}
 		assert.ok(body.includes('/brand/lockup-light.svg') && body.includes('/brand/lockup-dark.svg'));

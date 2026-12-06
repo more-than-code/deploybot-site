@@ -1,11 +1,11 @@
 <script lang="ts">
 	// The site layout: header with the lockup, section links, GitHub and Sign in (not on the About page, whose
-	// Get started goes to the same console page, Joe 2026-12-05); footer with the legal links
+	// Get started goes to the same console page, Joe 2026-12-05); footer with the guide and legal links
 	// and the date the site's content last changed (from git history, scripts/site-updated.mjs).
 	import '../app.css';
 	import type { Snippet } from 'svelte';
 	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
-	import { APP_REPO_URL, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL } from '$lib/site/links';
+	import { APP_REPO_URL, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
 
 	const updatedText = new Date(`${SITE_UPDATED}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -59,6 +59,7 @@
 	<footer class="text-muted-foreground border-t py-6 text-sm">
 		<nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Site">
 			<a class={link} href="/llms.txt">llms.txt (guide for AI agents)</a>
+			<a class={link} href={DD_WORKER_GUIDE_PATH}>Guide: Defect Drainer worker</a>
 			<a class={link} href="/privacy">Privacy</a>
 			<a class={link} href="/terms">Terms</a>
 			<a class={link} href={GITHUB_URL} rel="noopener noreferrer" target="_blank"

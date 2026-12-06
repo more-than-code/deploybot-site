@@ -6,6 +6,7 @@ import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { render } from 'svelte/server';
 import AboutPage from '../src/routes/+page.svelte';
+import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
 import { SITE_URL } from '../src/lib/site/links.ts';
@@ -41,6 +42,13 @@ describe('SEO site', () => {
 				description:
 					'Let any AI agent that speaks MCP run your own servers, without SSH keys or cloud tokens. Catalog only, as you, after a confirm step. Open source; hosted or self-hosted.',
 				url: 'https://deploybot.dev/'
+			},
+			{
+				page: GuidePage,
+				title: 'Run a Defect Drainer worker on a Deploybot host · Deploybot',
+				description:
+					"Install Defect Drainer's open-source worker on your own host once, then edit its policy and API key from the Deploybot console.",
+				url: 'https://deploybot.dev/guides/defect-drainer-worker'
 			},
 			{
 				page: PrivacyPage,
@@ -96,13 +104,14 @@ describe('SEO site', () => {
 		assert.equal(meta(head, 'og:image:height'), String(png.readUInt32BE(20)));
 	});
 
-	test('sitemap.xml lists exactly the three apex pages, with no lastmod', () => {
+	test('sitemap.xml lists exactly the four apex pages, with no lastmod', () => {
 		const xml = read('static/sitemap.xml');
 		assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
 		assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
 		const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
 		assert.deepEqual(locs, [
 			'https://deploybot.dev/',
+			'https://deploybot.dev/guides/defect-drainer-worker',
 			'https://deploybot.dev/privacy',
 			'https://deploybot.dev/terms'
 		]);
