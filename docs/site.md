@@ -1,6 +1,6 @@
 # Deploybot site (`deploybot.dev`)
 
-The public site: the About page (`/`), `/privacy`, `/terms`, a 404 page, `llms.txt`, `robots.txt`,
+The public site: the About page (`/`), a guide (`/guides/defect-drainer-worker`), `/privacy`, `/terms`, a 404 page, `llms.txt`, `robots.txt`,
 `sitemap.xml`, the manifest and the brand files. It is a static site on Cloudflare Pages, built from
 this repository by Pages' own Git integration, separate from the console and from the server release.
 Spec: umbrella `docs/spec-site-pages.md` (rev 1, approved 2026-11-21); the release path is
@@ -20,6 +20,12 @@ time and the browser runs no JavaScript. `scripts/postbuild.mjs` deletes the `.j
 
 - `/` is the About page (`build/index.html`); `/privacy` and `/terms` are `privacy.html` and `terms.html`
   (Pages serves them without the extension).
+- `/guides/defect-drainer-worker` (`src/lib/site/DdWorkerGuide.svelte`, linked from the footer, the
+  sitemap and `llms.txt`) is the guide for running Defect Drainer's worker on a Deploybot host: the
+  worker stays a host service with its own installer, and Deploybot manages its `policy.toml` and
+  `secrets.env` as host config files (Joe, 2026-12-06). It links to the worker's host setup guide and
+  to bot-agent's install guide and repeats only the `runner.toml` lines; keep those lines equal to
+  bot-agent `docs/install.md`, Host config files.
 - `src/routes/404/+page.svelte` is emitted as `build/404.html`, listed in `prerender.entries` because
   nothing links to it. Pages answers every unknown path with it and status 404, keeping the URL.
 - `kit.paths.relative = false`: asset URLs are absolute (`/_app/...`), so `404.html` loads its CSS at any
@@ -69,7 +75,7 @@ pnpm build:diagram  # after editing design/pitch-diagram*.svg
   is on `deploybot.dev`, `console.deploybot.dev`, `mcp.deploybot.dev` or under
   `github.com/more-than-code/`, apart from links the site already had: `https://www.privacy.org.nz`
   (Privacy) and the SVG and sitemap XML namespaces; no `api2`/`console2`; no `/tree/dev` or `/blob/dev`
-  links; the sitemap's three URLs; the robots `Sitemap:` line; `llms.txt` starts with `# Deploybot`;
+  links; the sitemap's four URLs; the robots `Sitemap:` line; `llms.txt` starts with `# Deploybot`;
   `_redirects` and `_headers` exactly as below; `404.html` exists with absolute asset URLs.
 
 ## Pages files (`static/_redirects`, `static/_headers`)
