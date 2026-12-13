@@ -5,7 +5,7 @@ at the repo root). Read `docs/site.md` first; the release path is `docs/spec-sit
 
 - Every claim on the site, in `static/llms.txt` and in `README.md` must match what Deploybot does in
   its latest release (bot-control-plane `CHANGELOG.md` at the release tag). Leave planned work out.
-- No client JavaScript, no colour literals outside the theme tokens, no URL outside our hosts and
+- No client JavaScript apart from the GoatCounter page-view script (Joe, 2026-12-13), no colour literals outside the theme tokens, no URL outside our hosts and
   `github.com/more-than-code/` (the tests and `pnpm guard` enforce it).
 - Theme tokens and brand files stay equal to bot-control-plane's `console/` (`tests/parity.test.ts`).
 - Work on your own branch and open pull requests into `main`, the only long-lived branch (no `dev`
