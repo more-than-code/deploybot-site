@@ -282,8 +282,15 @@
 	<HeroCycle />
 </section>
 
+<section class="py-8" aria-labelledby="flow-title">
+	<h2 id="flow-title" class="text-2xl font-semibold tracking-tight">From your AI agent to your servers</h2>
+	<div class="mt-4">
+		<PitchDiagram />
+	</div>
+</section>
+
 <section class="py-8" aria-labelledby="value-title">
-	<h2 id="value-title" class="text-2xl font-semibold tracking-tight">Hand AI the work, not the keys</h2>
+	<h2 id="value-title" class="text-2xl font-semibold tracking-tight">Why it is safe to let AI deploy</h2>
 	<div class="mt-4 grid gap-4 md:grid-cols-3">
 		<div class="rounded-xl border p-5">
 			<div class="bg-muted flex flex-wrap items-center gap-2 rounded-lg p-3 text-xs" aria-hidden="true">
@@ -341,15 +348,8 @@
 	<p class="text-muted-foreground mt-2 text-xs">Illustrative interface.</p>
 </section>
 
-<section class="py-8" aria-labelledby="flow-title">
-	<h2 id="flow-title" class="text-2xl font-semibold tracking-tight">From your AI agent to your servers</h2>
-	<div class="mt-4">
-		<PitchDiagram />
-	</div>
-</section>
-
 <!-- Joe 2026-12-05: the agent guide is the main way in, so the header and both Get started buttons link to it;
-     it sits after the overview (value and flow), highlighted. -->
+     it sits after the overview (flow and value), highlighted. -->
 <section class="bg-primary/5 border-primary/40 my-8 scroll-mt-4 rounded-2xl border p-5 sm:p-8" aria-labelledby="connect-title">
 	<h2 id="connect-title" class="text-2xl font-semibold tracking-tight">Use it with your AI agent</h2>
 	<p class="text-muted-foreground mt-2">The quickest way to start: give your agent the guide, then connect it over MCP.</p>

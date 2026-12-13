@@ -35,6 +35,11 @@
 			<strong>Technical data.</strong> A session cookie that keeps you signed in, a cookie that remembers
 			your theme preference, and request logs kept to run and secure the service.
 		</li>
+		<li>
+			<strong>Site visits.</strong> On deploybot.dev we count page views with GoatCounter: the page
+			address, the referring site, the browser and screen size, and the country worked out from your
+			IP address. GoatCounter sets no cookies and does not keep your IP address.
+		</li>
 	</ul>
 	<p>
 		We do not use advertising or tracking cookies, we do not sell your data, and we do not build
@@ -65,6 +70,7 @@
 			<strong>HostUS</strong> provides the server that runs Deploybot and stores its database.
 		</li>
 		<li><strong>Google</strong> provides Google sign-in.</li>
+		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the
 			env sets, files and credentials those deploys need.
@@ -72,7 +78,7 @@
 	</ul>
 	<p>
 		Your data is stored and processed in the United States, which may be outside your country.
-		Google sign-in may process data in other regions.
+		Google sign-in and GoatCounter may process data in other regions.
 	</p>
 
 	<h2>How long we keep it</h2>

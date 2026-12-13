@@ -92,10 +92,13 @@ describe('site pages', () => {
 		assert.ok(config.includes('relative: false'), '404.html must load its CSS at any depth');
 	});
 
-	test('app.html has no robots meta and no script', () => {
+	test('app.html has no robots meta and no script but GoatCounter', () => {
 		const html = read('src/app.html');
 		assert.equal(html.includes('robots'), false);
-		assert.equal(/<script\b/.test(html), false);
+		const scripts = html.match(/<script\b[^>]*>/g) ?? [];
+		assert.deepEqual(scripts, [
+			'<script data-goatcounter="https://deploybot.goatcounter.com/count" async src="https://gc.zgo.at/count.js">'
+		]);
 	});
 
 	test('the 404 page: "Page not found", one h1, a link home, its title, no canonical and no robots meta', () => {

@@ -9,11 +9,18 @@ import { fileURLToPath } from 'node:url';
 const BUILD = fileURLToPath(new URL('../build', import.meta.url));
 const BINARY = /\.(png|webp|ico)$/i;
 
+/** GoatCounter page-view counting (Joe, 2026-12-13): the one script any page may load. */
+const GOATCOUNTER_ENDPOINT = 'https://deploybot.goatcounter.com/count';
+const GOATCOUNTER_SRC = 'https://gc.zgo.at/count.js';
+const GOATCOUNTER_TAG = `<script data-goatcounter="${GOATCOUNTER_ENDPOINT}" async src="${GOATCOUNTER_SRC}"></script>`;
+
 /** URLs a built file may contain besides our own hosts (all present on the site before the move). */
 const ALLOWED_OTHER = [
 	'http://www.w3.org/2000/svg', // SVG namespace in the brand SVGs and inline diagrams
 	'http://www.sitemaps.org/schemas/sitemap/0.9', // sitemap namespace
-	'https://www.privacy.org.nz' // the Privacy Policy's regulator link
+	'https://www.privacy.org.nz', // the Privacy Policy's regulator link
+	GOATCOUNTER_ENDPOINT,
+	GOATCOUNTER_SRC
 ];
 /** Our hosts, https only. api2 and console2 are retired and refused below. */
 const OUR_HOSTS = new Set(['deploybot.dev', 'console.deploybot.dev', 'mcp.deploybot.dev']);
@@ -50,18 +57,24 @@ describe('built site guard', () => {
 		assert.equal(existsSync(join(BUILD, 'about.html')), false, '/about is a redirect, not a page');
 	});
 
-	test('no client JavaScript: no .js file, no <script>, no __data.json or version.json', () => {
+	test('no client JavaScript but GoatCounter: no .js file, no other <script>, no __data.json or version.json', () => {
 		const hits = built
 			.filter(
 				(f) =>
 					/\.m?js$/.test(f.rel) ||
 					/(^|\/)(__data\.json|version\.json)$/.test(f.rel) ||
-					/<script\b/i.test(f.text) ||
+					/<script\b/i.test(f.text.replace(GOATCOUNTER_TAG, '')) ||
 					/javascript:/i.test(f.text) ||
 					/modulepreload/.test(f.text)
 			)
 			.map((f) => f.rel);
 		assert.deepEqual(hits, []);
+	});
+
+	test('every page loads GoatCounter exactly once', () => {
+		for (const f of built.filter((f) => f.rel.endsWith('.html'))) {
+			assert.equal(f.text.split(GOATCOUNTER_TAG).length - 1, 1, f.rel);
+		}
 	});
 
 	test('no noindex and no robots meta in any page', () => {

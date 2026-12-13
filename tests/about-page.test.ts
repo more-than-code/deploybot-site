@@ -39,8 +39,8 @@ describe('About page', () => {
 		const sections = [...body.matchAll(/<section\b[^>]*aria-labelledby="([^"]+)"/g)].map((m) => m[1]);
 		assert.deepEqual(sections, [
 			'hero-title',
-			'value-title',
 			'flow-title',
+			'value-title',
 			'connect-title',
 			'visual-title',
 			'uses-title',
@@ -51,6 +51,7 @@ describe('About page', () => {
 			'start-title'
 		]);
 		for (const id of sections.slice(1)) assert.match(body, new RegExp(`<h2 id="${id}"`), id);
+		assert.ok(text(section('value-title')).startsWith('Why it is safe to let AI deploy'));
 		assert.ok(text(section('compare-title')).startsWith('Three ways to let AI run your servers'));
 		assert.ok(text(section('ai-title')).startsWith("What the AI can and can't do"));
 		assert.ok(text(section('start-title')).startsWith('Get started'));
