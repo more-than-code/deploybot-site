@@ -15,7 +15,10 @@ the console's copies of these pages are no longer served there and go in a later
 
 SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
 `prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
-time and the browser runs no JavaScript. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
+time and the browser runs no JavaScript of ours. The one script is GoatCounter page-view counting
+(Joe, 2026-12-13): `src/app.html` loads `https://gc.zgo.at/count.js` with site code `deploybot`
+(`https://deploybot.goatcounter.com/count`) on every page; it sets no cookie, and the Privacy Policy
+names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
 `version.json` files SvelteKit still emits. `build/` then holds only HTML, CSS, images and text files.
 
 - `/` is the About page (`build/index.html`); `/privacy` and `/terms` are `privacy.html` and `terms.html`
@@ -65,10 +68,11 @@ pnpm build:diagram  # after editing design/pitch-diagram*.svg
   no `#hex`, `rgb(`, `oklch(` or `color-mix(in oklch` literal and no inline colour style in any `.svelte`
   file under `src/`, nor in `src/app.css` outside the light and dark token blocks. `src/app.html` (its
   `theme-color` metas) is the only file not scanned.
-- `guard.build.ts` (`pnpm guard`, needs `build/`): no `.js` file or `<script>`; no robots meta; every URL
+- `guard.build.ts` (`pnpm guard`, needs `build/`): no `.js` file and no `<script>` but the GoatCounter
+  tag, which every page has exactly once; no robots meta; every URL
   is on `deploybot.dev`, `console.deploybot.dev`, `mcp.deploybot.dev` or under
   `github.com/more-than-code/`, apart from links the site already had: `https://www.privacy.org.nz`
-  (Privacy) and the SVG and sitemap XML namespaces; no `api2`/`console2`; no `/tree/dev` or `/blob/dev`
+  (Privacy), the SVG and sitemap XML namespaces, and the two GoatCounter URLs; no `api2`/`console2`; no `/tree/dev` or `/blob/dev`
   links; the sitemap's three URLs; the robots `Sitemap:` line; `llms.txt` starts with `# Deploybot`;
   `_redirects` and `_headers` exactly as below; `404.html` exists with absolute asset URLs.
 
