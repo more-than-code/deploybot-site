@@ -16,7 +16,9 @@ the console's copies of these pages are no longer served there and go in a later
 SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
 `prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
 time and the browser runs no JavaScript of ours. The one script is GoatCounter page-view counting
-(Joe, 2026-12-13): `src/app.html` loads `https://gc.zgo.at/count.js` with site code `deploybot`
+(Joe, 2026-12-13): `src/app.html` loads GoatCounter's versioned `https://gc.zgo.at/count.v5.js` with its
+published SRI hash (`integrity`, `crossorigin="anonymous"`; DD zavn), so a changed script does not run,
+with site code `deploybot`
 (`https://deploybot.goatcounter.com/count`) on every page; it sets no cookie, and the Privacy Policy
 names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
 `version.json` files SvelteKit still emits. `build/` then holds only HTML, CSS, images and text files.

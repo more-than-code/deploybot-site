@@ -11,8 +11,10 @@ const BINARY = /\.(png|webp|ico)$/i;
 
 /** GoatCounter page-view counting (Joe, 2026-12-13): the one script any page may load. */
 const GOATCOUNTER_ENDPOINT = 'https://deploybot.goatcounter.com/count';
-const GOATCOUNTER_SRC = 'https://gc.zgo.at/count.js';
-const GOATCOUNTER_TAG = `<script data-goatcounter="${GOATCOUNTER_ENDPOINT}" async src="${GOATCOUNTER_SRC}"></script>`;
+/** A versioned script with its published SRI hash (DD zavn): a change on GoatCounter's side is refused. */
+const GOATCOUNTER_SRC = 'https://gc.zgo.at/count.v5.js';
+const GOATCOUNTER_INTEGRITY = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
+const GOATCOUNTER_TAG = `<script data-goatcounter="${GOATCOUNTER_ENDPOINT}" async src="${GOATCOUNTER_SRC}" crossorigin="anonymous" integrity="${GOATCOUNTER_INTEGRITY}"></script>`;
 
 /** URLs a built file may contain besides our own hosts (all present on the site before the move). */
 const ALLOWED_OTHER = [
