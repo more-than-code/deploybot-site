@@ -25,6 +25,16 @@ export const APP_REPO_URL = 'https://github.com/more-than-code/bot-control-plane
 /** The bot-agent install guide, on main like the repo links. */
 export const INSTALL_GUIDE_URL = 'https://github.com/more-than-code/bot-agent/blob/main/docs/install.md';
 
+/** The guide for running Defect Drainer's worker on a Deploybot host (DD gkhy, Joe 2026-12-06). */
+export const DD_WORKER_GUIDE_PATH = '/guides/defect-drainer-worker';
+
+/** The worker's own repo and host setup guide: the authority for installing and upgrading it. */
+export const DD_WORKER_REPO_URL = 'https://github.com/more-than-code/defect-drainer-worker';
+export const DD_WORKER_SETUP_URL = `${DD_WORKER_REPO_URL}/blob/main/docs/host-setup.md`;
+
+/** The install guide's section on host config files (the runner.toml rules). */
+export const HOST_FILES_GUIDE_URL = `${INSTALL_GUIDE_URL}#host-config-files`;
+
 /** The public site's origin (the apex). Canonical, og:url and sitemap URLs use it on every host, pages.dev included. */
 export const SITE_URL = 'https://deploybot.dev';
 
