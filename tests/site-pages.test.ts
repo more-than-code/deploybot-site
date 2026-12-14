@@ -97,7 +97,7 @@ describe('site pages', () => {
 		assert.equal(html.includes('robots'), false);
 		const scripts = html.match(/<script\b[^>]*>/g) ?? [];
 		assert.deepEqual(scripts, [
-			'<script data-goatcounter="https://deploybot.goatcounter.com/count" async src="https://gc.zgo.at/count.js">'
+			'<script data-goatcounter="https://deploybot.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ">'
 		]);
 	});
 

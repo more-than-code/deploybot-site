@@ -3,7 +3,8 @@
 	// round a ring, each with its own hue from the theme's chart tokens (cool to warm, green at the end for
 	// "healthy"). Pointing at, tapping or focusing a stage lifts it with a glow in its own hue and shows what
 	// happens there in the panel under the ring; with nothing picked the panel holds only the hint. CSS only
-	// (:hover, :focus and :has): the site ships no client JavaScript. Every sentence must match the latest
+	// (:hover, :focus and :has): the site ships no client JavaScript of its own (GoatCounter's page-view
+	// script is the one exception, docs/site.md). Every sentence must match the latest
 	// release (bot-control-plane CHANGELOG.md, static/llms.txt).
 	type Part = string | { code: string };
 	type Stage = { id: string; n: string; title: string; note: string; detail: Part[] };
