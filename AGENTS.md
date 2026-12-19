@@ -26,9 +26,9 @@ pnpm install --frozen-lockfile && pnpm check && pnpm test && pnpm build && pnpm 
 CI (`.github/workflows/ci.yml`) runs the same on every pull request into `main` and every push to it.
 
 Path map (`.github/path-gates.json`): on a pull request the `gates` job runs only the checks the
-changed files need (`node scripts/path-gates.mjs origin/main` shows the same locally). Checks:
+changed files need, decided by the product-kit `path-gates` action from the map on `main`. Checks:
 `check`, `test`, `build` (build and guard). Group `docs` (`docs/`, `README.md`, `AGENTS.md`,
 `CLAUDE.md`, `LICENSE`) skips all three; `design` skips `check` and `build` (the diagram test reads
 it); `site` and `all` (workflows, scripts, manifests) skip nothing. A file in no group, or an empty
-diff, runs every check; a push to `main` always does. Every tracked file must be in a group
-(`tests/path-gates.test.ts`).
+diff, runs every check; a push to `main` always does. Every tracked file must be in a group: the
+job's coverage step fails otherwise, so place a new folder in the map.
