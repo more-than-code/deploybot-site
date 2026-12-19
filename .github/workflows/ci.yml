@@ -1,7 +1,10 @@
 # Site gates (docs/site.md): install, check, test, build and guard, on every pull request into main
-# and every push to main. This workflow never deploys and holds no token: Cloudflare Pages builds
-# and publishes from its own Git integration (main is production, claude/* branches previews), and
-# runs build and guard itself, so a build that fails the guard is never published.
+# and every push to main. On a pull request the first step reads the path map
+# (.github/path-gates.json, scripts/path-gates.mjs) and runs only the checks the changed files
+# need; the job still reports one result under its name. A push to main or a manual run runs every
+# check. This workflow never deploys and holds no token: Cloudflare Pages builds and publishes
+# from its own Git integration (main is production, claude/* branches previews), and runs build
+# and guard itself, so a build that fails the guard is never published.
 name: ci
 
 on:
@@ -29,29 +32,48 @@ jobs:
           persist-credentials: false
           # Full history: the footer's Updated date comes from git (scripts/site-updated.mjs).
           fetch-depth: 0
+      - name: path gates (.github/path-gates.json)
+        id: gates
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            node scripts/path-gates.mjs "origin/$BASE"
+          else
+            node scripts/path-gates.mjs --all
+          fi
       # tests/parity.test.ts compares the theme and brand files with the console's. bot-control-plane
       # is public: an anonymous, shallow, sparse clone of its dev branch, outside the workspace so
       # svelte-check and the tests never scan it.
       - name: console reference (bot-control-plane dev)
+        if: steps.gates.outputs.any == 'true'
         run: |
           git clone -q --depth 1 --branch dev --filter=blob:none --sparse \
             https://github.com/more-than-code/bot-control-plane "$RUNNER_TEMP/bot-control-plane"
           git -C "$RUNNER_TEMP/bot-control-plane" sparse-checkout set console/src console/static
           echo "DEPLOYBOT_CONSOLE_DIR=$RUNNER_TEMP/bot-control-plane/console" >> "$GITHUB_ENV"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.gates.outputs.any == 'true'
         with:
           version: 10.28.0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.gates.outputs.any == 'true'
         with:
           node-version: 22
           cache: pnpm
       - name: install
+        if: steps.gates.outputs.any == 'true'
         run: pnpm install --frozen-lockfile
       - name: check
+        if: steps.gates.outputs.check == 'true'
         run: pnpm check
       - name: test
+        if: steps.gates.outputs.test == 'true'
         run: pnpm test
       - name: build
+        if: steps.gates.outputs.build == 'true'
         run: pnpm build
       - name: guard
+        if: steps.gates.outputs.build == 'true'
         run: pnpm guard
