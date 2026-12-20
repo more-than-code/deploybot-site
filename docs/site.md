@@ -151,7 +151,8 @@ There is no `dev` branch: the site is static files, so a merge into `main` is th
 
 Nobody holds a deploy token. CI (`.github/workflows/ci.yml`, GitHub-hosted runners) runs install,
 check, test, build and guard on every pull request into `main` and every push to it, and
-never deploys. Pages runs build and guard too, so a build that fails the guard is never published.
+never deploys. On a pull request it skips the checks the path map (`.github/path-gates.json`,
+AGENTS.md) says the changed files cannot affect; a push to `main` runs them all. Pages runs build and guard too, so a build that fails the guard is never published.
 Pages keeps every deployment: a rollback is "Rollback to this deployment" on an earlier production
 deployment in the Pages dashboard.
 
