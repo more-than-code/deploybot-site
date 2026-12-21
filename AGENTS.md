@@ -32,3 +32,12 @@ changed files need, decided by the product-kit `path-gates` action from the map 
 it); `site` and `all` (workflows, scripts, manifests) skip nothing. A file in no group, or an empty
 diff, runs every check; a push to `main` always does. Every tracked file must be in a group: the
 job's coverage step fails otherwise, so place a new folder in the map.
+
+## Merging into dev
+
+This repo has no `dev` (Joe, 2026-12-05): every pull request goes into `main`, and each one is a release pull request, so the Project's CI policy (Joe, 2026-12-21) applies like this:
+
+1. CI (`.github/workflows/ci.yml`) runs on pull requests into `main`, pushes to `main` and `workflow_dispatch`, on GitHub-hosted runners only (a public repo never uses the shared self-hosted runner). There is no `dev` for it to skip. Keep its triggers in line with this section.
+2. The author merges the latest `origin/main` into the branch and runs the checks the path map selects before opening the pull request. Pick them like this: list the changed files with `git diff --name-only $(git merge-base origin/main HEAD)` (plus any uncommitted ones), find each file's group in `.github/path-gates.json`, and skip a check only when every changed file is in a group that skips it; a file in no group runs every check. Then run `pnpm install --frozen-lockfile` and the selected checks: `check` is `pnpm check`, `test` is `pnpm test`, `build` is `pnpm build && pnpm guard`. Running all of them is always allowed.
+3. The independent review thread, never the author, merges the latest `origin/main` into the branch on its own machine, runs the same selected checks, and approves only if they pass. If `main` moves first, it merges the new `main` in and tests again. It never rebases a pushed branch.
+4. No check is required on `main` (no ruleset or branch protection names one).
