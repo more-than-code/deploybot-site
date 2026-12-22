@@ -7,6 +7,8 @@ at the repo root). Read `docs/site.md` first; the release path is `docs/spec-sit
   its latest release (bot-control-plane `CHANGELOG.md` at the release tag). Leave planned work out.
 - No client JavaScript apart from the GoatCounter page-view script (Joe, 2026-12-13), no colour literals outside the theme tokens, no URL outside our hosts and
   `github.com/more-than-code/` (the tests and `pnpm guard` enforce it).
+- The header's language switch is Product Kit's `LanguageLinks` (`@more-than-code/product-kit-web`, pinned in
+  `package.json`). Never copy or patch it here: file the change in the DD project "Product Kit" and adopt the new tag.
 - Theme tokens and brand files stay equal to bot-control-plane's `console/` (`tests/parity.test.ts`).
 - Work on your own branch and open pull requests into `main`, the only long-lived branch (no `dev`
   here, Joe 2026-12-05). Merging into `main` deploys production; each `claude/*` branch builds a

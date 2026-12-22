@@ -4,11 +4,12 @@
 	// and the date the site's content last changed (from git history, scripts/site-updated.mjs).
 	import '../app.css';
 	import type { Snippet } from 'svelte';
+	import { LanguageLinks } from '@more-than-code/product-kit-web/i18n';
 	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
 	import { APP_REPO_URL, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL, ZH_CN_INSTALL_PATH, ZH_CN_PATH, ZH_TW_INSTALL_PATH, ZH_TW_PATH } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
 
-	let { children, data }: { children: Snippet; data?: { home?: boolean; lang?: 'en' | 'zh-cn' | 'zh-tw'; guide?: boolean } } = $props();
+	let { children, data }: { children: Snippet; data?: { home?: boolean; lang?: 'en' | 'zh-cn' | 'zh-tw'; guide?: boolean; path?: string } } = $props();
 
 	const lang = $derived(data?.lang ?? 'en');
 	const updatedText = $derived(
@@ -20,11 +21,13 @@
 		})
 	);
 
-	// phone: the one section link a phone header has room for, and only on the overview pages (no Sign in there); GitHub too.
+	// phone: the one section link a phone header has room for (from 360 px), and only on the overview pages (no Sign in there);
+	// GitHub too. The others show from 768 px, where they fit beside the language switch without shrinking the logo.
 	const EN = {
 		home: '/',
 		skip: 'Skip to content',
 		main: 'Main',
+		language: 'Language',
 		site: 'Site',
 		newTab: ' (opens in a new tab)',
 		nav: [
@@ -44,6 +47,7 @@
 		home: ZH_CN_PATH,
 		skip: '跳到正文',
 		main: '主导航',
+		language: '语言',
 		site: '网站链接',
 		newTab: '（在新标签页打开）',
 		nav: [
@@ -62,6 +66,7 @@
 		home: ZH_TW_PATH,
 		skip: '跳到主要內容',
 		main: '主選單',
+		language: '語言',
 		site: '網站連結',
 		newTab: '（在新分頁開啟）',
 		nav: [
@@ -77,12 +82,14 @@
 		updated: '更新於'
 	};
 	const t = $derived({ en: EN, 'zh-cn': CN, 'zh-tw': TW }[lang]);
+	const tags = { en: 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW' };
+	// This page in each language, or the nearest page that language has; the current language is this page itself.
 	const languages = $derived(
 		[
-			{ key: 'en', text: 'English', href: '/', tag: 'en' },
-			{ key: 'zh-cn', text: '简体', href: data?.guide ? ZH_CN_INSTALL_PATH : ZH_CN_PATH, tag: 'zh-CN' },
-			{ key: 'zh-tw', text: '繁體', href: data?.guide ? ZH_TW_INSTALL_PATH : ZH_TW_PATH, tag: 'zh-TW' }
-		].filter((l) => l.key !== lang)
+			{ id: tags.en, label: 'English', href: '/' },
+			{ id: tags['zh-cn'], label: '简体中文', href: data?.guide ? ZH_CN_INSTALL_PATH : ZH_CN_PATH },
+			{ id: tags['zh-tw'], label: '繁體中文', href: data?.guide ? ZH_TW_INSTALL_PATH : ZH_TW_PATH }
+		].map((l) => (l.id === tags[lang] ? { ...l, href: data?.path ?? l.href } : l))
 	);
 
 	// Same link style as the app-shell footer and the sign-in line.
@@ -108,14 +115,12 @@
 		</a>
 		<nav class="flex items-center gap-x-4 text-sm sm:gap-x-5" aria-label={t.main}>
 			{#each t.nav as item (item.href)}
-				<a class={[navLink, !(item.phone && data?.home) && 'max-sm:hidden']} href={item.href}>{item.text}</a>
+				<a class={[navLink, item.phone && data?.home ? 'max-[360px]:hidden' : 'max-md:hidden']} href={item.href}>{item.text}</a>
 			{/each}
 			<a class={[navLink, !data?.home && 'max-sm:hidden']} href={APP_REPO_URL} rel="noopener noreferrer" target="_blank"
 				><GitHubIcon class="size-4" />GitHub<span class="sr-only">{t.newTab}</span></a
 			>
-			{#each languages as l (l.key)}
-				<a class={navLink} href={l.href} hreflang={l.tag} lang={l.tag}>{l.text}</a>
-			{/each}
+			<LanguageLinks {languages} current={tags[lang]} label={t.language} compact />
 			{#if !data?.home}
 				<a
 					class="bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-9 shrink-0 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

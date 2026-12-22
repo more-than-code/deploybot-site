@@ -31,7 +31,9 @@ names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
   `secrets.env` as host config files (Joe, 2026-12-06). It links to the worker's host setup guide and
   to bot-agent's install guide and repeats only the `runner.toml` lines; keep those lines equal to
   bot-agent `docs/install.md`, Host config files.
-- The Chinese pages (DD a8fm, Joe 2026-12-22) are linked from the header (简体 / 繁體 / English). `/zh-cn` is Simplified,
+- The Chinese pages (DD a8fm, Joe 2026-12-22) are linked from the header's language switch,
+  Product Kit's `LanguageLinks` (`@more-than-code/product-kit-web`, a pinned release; a `<details>` of links, so it needs no JavaScript;
+  DD 18vo). A language without the page gets its nearest one: its overview. Changes to the switch go to the kit, never a copy here. `/zh-cn` is Simplified,
   written for hosts in mainland China; `/zh-tw` is Traditional, in Taiwan's terms, without the mainland advice. They are not
   a translation of every page: the overviews (`AboutZh.svelte`, words in `about-zh.ts`) are shorter than `/`, and the guides
   (`InstallZhCn.svelte`, `InstallZhTw.svelte`, commands in `install-zh.ts`) cover an images-only host on the hosted service.
