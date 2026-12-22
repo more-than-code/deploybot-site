@@ -34,14 +34,14 @@ jobs:
           fetch-depth: 0
       # The path map's own test: every tracked file is in a group, every glob matches a file.
       - name: path map coverage (.github/path-gates.json)
-        uses: more-than-code/product-kit/actions/path-gates@f45fb397763c19d369a9826f94bda541742513dc # actions/path-gates/v0.3.0
+        uses: more-than-code/product-kit/actions/path-gates@5c255d23fa626036ecba07e33f319cd89ae525aa # actions/path-gates/v0.3.1
         with:
           coverage: 'true'
       # On a pull request: which checks the changed files let this job skip (output skip, a JSON
       # array). Any other event, or any error, skips nothing.
       - name: path gates (.github/path-gates.json)
         id: gates
-        uses: more-than-code/product-kit/actions/path-gates@f45fb397763c19d369a9826f94bda541742513dc # actions/path-gates/v0.3.0
+        uses: more-than-code/product-kit/actions/path-gates@5c255d23fa626036ecba07e33f319cd89ae525aa # actions/path-gates/v0.3.1
       # tests/parity.test.ts compares the theme and brand files with the console's. bot-control-plane
       # is public: an anonymous, shallow, sparse clone of its dev branch, outside the workspace so
       # svelte-check and the tests never scan it.
