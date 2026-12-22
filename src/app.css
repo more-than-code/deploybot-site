@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The one kit component the site uses (LanguageLinks), so the CSS grows by its classes only. */
+@source "../node_modules/@more-than-code/product-kit-web/dist/components/i18n";
 
 /* Theme tokens copied from console/src/app.css; tests/parity.test.ts fails when they drift.
    Dark mode follows the system only: no script, no cookie, no theme class. */

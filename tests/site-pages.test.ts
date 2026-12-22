@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createRawSnippet } from 'svelte';
 import { render } from 'svelte/server';
 import SiteLayout from '../src/routes/+layout.svelte';
+import { load } from '../src/routes/+layout.ts';
 import AboutPage from '../src/routes/+page.svelte';
 import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
@@ -219,7 +220,7 @@ describe('site pages', () => {
 		for (const page of [ZhCnPage, ZhCnInstallPage]) assert.equal(text(render(page).body).match(traditional)?.[0], undefined);
 	});
 
-	test('the layout in Chinese: its own home, header, footer and date, and links to the other languages', () => {
+	test('the layout in Chinese: its own home, header, footer and date', () => {
 		const layout = (data: object) => render(SiteLayout, { props: { children: child(), data } }).body;
 		const cn = layout({ lang: 'zh-cn' });
 		for (const href of [ZH_CN_PATH, ZH_CN_INSTALL_PATH, ZH_TW_PATH, '/', SIGN_IN_URL, '/privacy', '/terms']) assert.ok(hrefs(cn).includes(href), href);
@@ -227,9 +228,24 @@ describe('site pages', () => {
 		const tw = layout({ lang: 'zh-tw', guide: true });
 		for (const href of [ZH_TW_PATH, ZH_TW_INSTALL_PATH, ZH_CN_INSTALL_PATH, '/']) assert.ok(hrefs(tw).includes(href), href);
 		assert.match(tw, /更新於 <time datetime="[\d-]{10}">\d{4}年\d{1,2}月\d{1,2}日<\/time>/);
-		const en = layout({});
-		assert.match(en, /<a\b[^>]*href="\/zh-cn"[^>]*lang="zh-CN"[^>]*>简体<\/a>/);
-		assert.match(en, /<a\b[^>]*href="\/zh-tw"[^>]*lang="zh-TW"[^>]*>繁體<\/a>/);
+	});
+
+	test('the header has the kit language switch: every language as a link, the current one marked and pointing at this page', () => {
+		const links = (path: string) => {
+			const body = render(SiteLayout, { props: { children: child(), data: load({ url: new URL(path, SITE_URL) }) } }).body;
+			assert.equal(body.match(/data-slot="language-links"/g)?.length, 1, path);
+			const list = body.slice(body.indexOf('data-slot="language-links"'), body.indexOf('</details>'));
+			return [...list.matchAll(/<a\b([^>]*)>([^]*?)<\/a>/g)].map(([, attrs, inner]) => {
+				const attr = (name: string) => attrs.match(new RegExp(`(?:^| )${name}="([^"]*)"`))?.[1];
+				assert.equal(attr('hreflang'), attr('lang'));
+				return `${attr('lang')} ${attr('href')} ${text(inner)}${attr('aria-current') ? ' *' : ''}`;
+			});
+		};
+		assert.deepEqual(links('/'), ['en / English *', 'zh-CN /zh-cn 简体中文', 'zh-TW /zh-tw 繁體中文']);
+		assert.deepEqual(links('/privacy'), ['en /privacy English *', 'zh-CN /zh-cn 简体中文', 'zh-TW /zh-tw 繁體中文']);
+		assert.deepEqual(links('/404'), ['en / English *', 'zh-CN /zh-cn 简体中文', 'zh-TW /zh-tw 繁體中文']);
+		assert.deepEqual(links('/zh-cn'), ['en / English', 'zh-CN /zh-cn 简体中文 *', 'zh-TW /zh-tw 繁體中文']);
+		assert.deepEqual(links('/zh-tw/install'), ['en / English', 'zh-CN /zh-cn/install 简体中文', 'zh-TW /zh-tw/install 繁體中文 *']);
 	});
 
 	test('the About hero carries the pitch; the panels live only in What you get', () => {
@@ -345,10 +361,11 @@ describe('site pages', () => {
 		}
 	});
 
-	test('pages import only site and legal modules, and use no {@html}', () => {
+	test('pages import only site and legal modules and the kit language switch, and use no {@html}', () => {
 		const allowed = (spec: string) =>
 			spec === 'svelte' ||
 			spec === '../app.css' ||
+			spec === '@more-than-code/product-kit-web/i18n' ||
 			/^@lucide\/svelte\/icons\/[a-z0-9-]+$/.test(spec) ||
 			spec.startsWith('$lib/site/') ||
 			spec.startsWith('$lib/legal/') ||

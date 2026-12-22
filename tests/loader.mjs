@@ -38,9 +38,13 @@ export async function load(url, context, nextLoad) {
 	if (url.startsWith('file:') && url.endsWith('.css')) {
 		return { format: 'module', source: '', shortCircuit: true };
 	}
-	if (url.startsWith('file:') && url.endsWith('.svelte')) {
+	// .svelte.js: a kit module with runes (product-kit-web).
+	if (url.startsWith('file:') && (url.endsWith('.svelte') || url.endsWith('.svelte.js'))) {
 		const filename = fileURLToPath(url);
-		const compiled = compile(readFileSync(filename, 'utf8'), { filename, generate: 'server', css: 'external' });
+		const source = readFileSync(filename, 'utf8');
+		const compiled = url.endsWith('.svelte')
+			? compile(source, { filename, generate: 'server', css: 'external' })
+			: compileModule(source, { filename, generate: 'server' });
 		return { format: 'module', source: compiled.js.code, shortCircuit: true };
 	}
 	return nextLoad(url, context);
