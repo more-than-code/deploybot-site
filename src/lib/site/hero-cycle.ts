@@ -1,4 +1,4 @@
-// The words of the hero cycle (HeroCycle.svelte), in English and Simplified Chinese. Both say the same
+// The words of the hero cycle (HeroCycle.svelte), in English, Simplified and Traditional Chinese. All say the same
 // thing; every sentence must match the latest release (bot-control-plane CHANGELOG.md, static/llms.txt).
 export type Part = string | { code: string };
 export type Stage = { id: string; n: string; title: string; note: string; detail: Part[] };
@@ -73,7 +73,7 @@ export const CYCLE_EN: CycleCopy = {
 	]
 };
 
-export const CYCLE_ZH: CycleCopy = {
+export const CYCLE_CN: CycleCopy = {
 	title: '用 Deploybot 做一次变更',
 	desc: '一个五步循环。请求：任意 MCP 客户端提出变更。计划：Deploybot 只按你的 catalog 给出计划。确认：你同意之前什么都不会变。部署：在你的 host 上运行。检查：等待健康检查，不健康就回滚。中间：Deploybot 以你的身份操作，AI 拿不到密钥。选中某一步可以看它的说明。',
 	hub: ['以你的身份操作', 'AI 拿不到密钥'],
@@ -121,6 +121,58 @@ export const CYCLE_ZH: CycleCopy = {
 			title: '检查',
 			note: '健康才算成功',
 			detail: ['部署会等待 Docker 健康状态，或你设置的 HTTP、TCP 检查。新容器不健康时会换回上一个容器，并保留部署日志，方便你查原因。']
+		}
+	]
+};
+
+export const CYCLE_TW: CycleCopy = {
+	title: '用 Deploybot 做一次變更',
+	desc: '五個步驟的循環。請求：任何 MCP 用戶端提出變更。計畫：Deploybot 只依照你的 catalog 提出計畫。確認：你同意之前什麼都不會變。部署：在你的 host 上執行。檢查：等待健康檢查，不健康就回復。中間：Deploybot 以你的身分操作，AI 拿不到金鑰。選取某一步可以看它的說明。',
+	hub: ['以你的身分操作', 'AI 拿不到金鑰'],
+	back: ['不健康？', '自動回復'],
+	hint: 'AI agent 發起的每次部署都走這個循環。點一下某一步，看看會發生什麼。',
+	stop: '：',
+	stages: [
+		{
+			id: 'ask',
+			n: '01',
+			title: '請求',
+			note: '任何 MCP 用戶端',
+			detail: [
+				'你的 AI agent 以你的身分登入，透過 Deploybot 的 MCP 工具（例如 ',
+				{ code: 'deploy_entry' },
+				'）提出請求。沒有 shell 工具，也沒有檔案工具。'
+			]
+		},
+		{
+			id: 'plan',
+			n: '02',
+			title: '計畫',
+			note: '僅限 catalog',
+			detail: ['Deploybot 先回覆計畫，不會直接執行：要執行什麼、在哪台 host 上。只有專案 catalog 裡的項目能執行，其他一律拒絕。']
+		},
+		{
+			id: 'confirm',
+			n: '03',
+			title: '確認',
+			note: '由你同意',
+			detail: ['你同意、而且 agent 用這份計畫的 key 呼叫 ', { code: 'confirm' }, ' 之後才會執行。每次變更都會記入稽核日誌。']
+		},
+		{
+			id: 'deploy',
+			n: '04',
+			title: '部署',
+			note: '在你的 host 上',
+			detail: [
+				'host 上的 agent 主動向外連線，所以 host 不必開放連接埠。它負責拉取映像檔並啟動。能執行什麼由 host 上屬於 root 的允許清單決定，伺服器端無法修改。'
+			]
+		},
+		{
+			id: 'check',
+			n: '05',
+			title: '檢查',
+			note: '健康才算成功',
+			detail: ['部署會等待 Docker 健康狀態，或你設定的 HTTP、TCP 檢查。新容器不健康時會換回上一個容器，並保留部署日誌，方便你查原因。']
 		}
 	]
 };

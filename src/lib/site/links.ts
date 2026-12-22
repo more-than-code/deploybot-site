@@ -44,9 +44,14 @@ export const MCP_URL = 'https://mcp.deploybot.dev/mcp';
 /** What a visitor pastes into their agent so it reads the site's guide for agents. */
 export const LLMS_PROMPT = `Read ${SITE_URL}/llms.txt and help me set up Deploybot.`;
 
-/** The Simplified Chinese pages: the overview and the install guide for hosts in mainland China (DD a8fm). */
-export const ZH_PATH = '/zh';
-export const ZH_INSTALL_PATH = '/zh/install';
+/**
+ * The Chinese pages: an overview and an install guide each in Simplified (written for mainland China) and
+ * Traditional (Taiwan's terms) (DD a8fm).
+ */
+export const ZH_CN_PATH = '/zh-cn';
+export const ZH_CN_INSTALL_PATH = '/zh-cn/install';
+export const ZH_TW_PATH = '/zh-tw';
+export const ZH_TW_INSTALL_PATH = '/zh-tw/install';
 
 /** bot-agent's latest release (the bundle a host is installed from). */
 export const RELEASES_URL = 'https://github.com/more-than-code/bot-agent/releases/latest';
@@ -55,12 +60,19 @@ export const RELEASES_URL = 'https://github.com/more-than-code/bot-agent/release
 export const ENROL_SERVER_URL = 'wss://api.deploybot.dev';
 
 /** What a Chinese-speaking visitor pastes into their agent. */
-export const LLMS_PROMPT_ZH = `请阅读 ${SITE_URL}/llms.txt，帮我配置 Deploybot。`;
-export const INSTALL_PROMPT_ZH = `请阅读 ${SITE_URL}/zh/install 和 ${SITE_URL}/llms.txt，帮我把服务器 <host> 接入 Deploybot 项目 <slug>。`;
+export const LLMS_PROMPT_CN = `请阅读 ${SITE_URL}/llms.txt，帮我配置 Deploybot。`;
+export const LLMS_PROMPT_TW = `請閱讀 ${SITE_URL}/llms.txt，幫我設定 Deploybot。`;
+export const INSTALL_PROMPT_CN = `请阅读 ${SITE_URL}${ZH_CN_INSTALL_PATH} 和 ${SITE_URL}/llms.txt，帮我把服务器 <host> 接入 Deploybot 项目 <slug>。`;
+export const INSTALL_PROMPT_TW = `請閱讀 ${SITE_URL}${ZH_TW_INSTALL_PATH} 和 ${SITE_URL}/llms.txt，幫我把伺服器 <host> 加入 Deploybot 專案 <slug>。`;
 
-/** The overview page in each language, for hreflang on both. */
+/** The same page in each language, for hreflang on every one of them. The guides have no English page here. */
 export const HOME_ALTERNATES = [
 	{ lang: 'en', path: '/' },
-	{ lang: 'zh-CN', path: ZH_PATH },
+	{ lang: 'zh-Hans', path: ZH_CN_PATH },
+	{ lang: 'zh-Hant', path: ZH_TW_PATH },
 	{ lang: 'x-default', path: '/' }
+];
+export const INSTALL_ALTERNATES = [
+	{ lang: 'zh-Hans', path: ZH_CN_INSTALL_PATH },
+	{ lang: 'zh-Hant', path: ZH_TW_INSTALL_PATH }
 ];

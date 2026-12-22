@@ -1,25 +1,26 @@
 <script lang="ts">
 	// The site layout: header with the lockup, section links, GitHub and Sign in (not on the About page, whose
-	// Get started goes to the same console page, Joe 2026-12-05); a link to the other language; footer with the guide and legal links
+	// Get started goes to the same console page, Joe 2026-12-05); links to the other languages; footer with the guide and legal links
 	// and the date the site's content last changed (from git history, scripts/site-updated.mjs).
 	import '../app.css';
 	import type { Snippet } from 'svelte';
 	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
-	import { APP_REPO_URL, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL, ZH_INSTALL_PATH, ZH_PATH } from '$lib/site/links';
+	import { APP_REPO_URL, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL, ZH_CN_INSTALL_PATH, ZH_CN_PATH, ZH_TW_INSTALL_PATH, ZH_TW_PATH } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
 
-	let { children, data }: { children: Snippet; data?: { home?: boolean; zh?: boolean } } = $props();
+	let { children, data }: { children: Snippet; data?: { home?: boolean; lang?: 'en' | 'zh-cn' | 'zh-tw'; guide?: boolean } } = $props();
 
+	const lang = $derived(data?.lang ?? 'en');
 	const updatedText = $derived(
-		new Date(`${SITE_UPDATED}T00:00:00Z`).toLocaleDateString(data?.zh ? 'zh-CN' : 'en-GB', {
+		new Date(`${SITE_UPDATED}T00:00:00Z`).toLocaleDateString({ en: 'en-GB', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW' }[lang], {
 			day: 'numeric',
-			month: data?.zh ? 'long' : 'short',
+			month: lang === 'en' ? 'short' : 'long',
 			year: 'numeric',
 			timeZone: 'UTC'
 		})
 	);
 
-	// phone: the one section link a phone header has room for, and only on the overview pages (no Sign in there).
+	// phone: the one section link a phone header has room for, and only on the overview pages (no Sign in there); GitHub too.
 	const EN = {
 		home: '/',
 		skip: 'Skip to content',
@@ -31,7 +32,6 @@
 			{ text: 'Use cases', href: '/#uses-title', phone: true },
 			{ text: 'Compare', href: '/#compare-title', phone: false }
 		],
-		other: { text: '中文', href: ZH_PATH, lang: 'zh-CN' },
 		signIn: 'Sign in',
 		llms: 'llms.txt (guide for AI agents)',
 		worker: 'Guide: Defect Drainer worker',
@@ -40,17 +40,16 @@
 		source: 'Site source',
 		updated: 'Updated'
 	};
-	const ZH: typeof EN = {
-		home: ZH_PATH,
+	const CN: typeof EN = {
+		home: ZH_CN_PATH,
 		skip: '跳到正文',
 		main: '主导航',
 		site: '网站链接',
 		newTab: '（在新标签页打开）',
 		nav: [
-			{ text: '在中国大陆使用', href: `${ZH_PATH}#china-title`, phone: false },
-			{ text: '安装指南', href: ZH_INSTALL_PATH, phone: false }
+			{ text: '在中国大陆使用', href: `${ZH_CN_PATH}#region-title`, phone: false },
+			{ text: '安装指南', href: ZH_CN_INSTALL_PATH, phone: false }
 		],
-		other: { text: 'English', href: '/', lang: 'en' },
 		signIn: '登录',
 		llms: 'llms.txt（给 AI agent 的指南，英文）',
 		worker: 'Defect Drainer worker 指南（英文）',
@@ -59,7 +58,32 @@
 		source: '网站源码',
 		updated: '更新于'
 	};
-	const t = $derived(data?.zh ? ZH : EN);
+	const TW: typeof EN = {
+		home: ZH_TW_PATH,
+		skip: '跳到主要內容',
+		main: '主選單',
+		site: '網站連結',
+		newTab: '（在新分頁開啟）',
+		nav: [
+			{ text: '開始之前', href: `${ZH_TW_PATH}#region-title`, phone: false },
+			{ text: '安裝指南', href: ZH_TW_INSTALL_PATH, phone: false }
+		],
+		signIn: '登入',
+		llms: 'llms.txt（給 AI agent 的指南，英文）',
+		worker: 'Defect Drainer worker 指南（英文）',
+		privacy: '隱私權政策（英文）',
+		terms: '服務條款（英文）',
+		source: '網站原始碼',
+		updated: '更新於'
+	};
+	const t = $derived({ en: EN, 'zh-cn': CN, 'zh-tw': TW }[lang]);
+	const languages = $derived(
+		[
+			{ key: 'en', text: 'English', href: '/', tag: 'en' },
+			{ key: 'zh-cn', text: '简体', href: data?.guide ? ZH_CN_INSTALL_PATH : ZH_CN_PATH, tag: 'zh-CN' },
+			{ key: 'zh-tw', text: '繁體', href: data?.guide ? ZH_TW_INSTALL_PATH : ZH_TW_PATH, tag: 'zh-TW' }
+		].filter((l) => l.key !== lang)
+	);
 
 	// Same link style as the app-shell footer and the sign-in line.
 	const navLink =
@@ -86,10 +110,12 @@
 			{#each t.nav as item (item.href)}
 				<a class={[navLink, !(item.phone && data?.home) && 'max-sm:hidden']} href={item.href}>{item.text}</a>
 			{/each}
-			<a class={navLink} href={APP_REPO_URL} rel="noopener noreferrer" target="_blank"
+			<a class={[navLink, !data?.home && 'max-sm:hidden']} href={APP_REPO_URL} rel="noopener noreferrer" target="_blank"
 				><GitHubIcon class="size-4" />GitHub<span class="sr-only">{t.newTab}</span></a
 			>
-			<a class={navLink} href={t.other.href} hreflang={t.other.lang} lang={t.other.lang}>{t.other.text}</a>
+			{#each languages as l (l.key)}
+				<a class={navLink} href={l.href} hreflang={l.tag} lang={l.tag}>{l.text}</a>
+			{/each}
 			{#if !data?.home}
 				<a
 					class="bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-9 shrink-0 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

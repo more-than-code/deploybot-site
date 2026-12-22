@@ -1,47 +1,17 @@
 <script lang="ts">
-	// The Simplified Chinese install guide (/zh/install, DD a8fm), for a host in mainland China. bot-agent's
+	// The Simplified Chinese install guide (/zh-cn/install, DD a8fm), for a host in mainland China. bot-agent's
 	// docs/install.md is the authority: the commands and the lines they print are copied from it (release
 	// v0.2.24), and this page covers the usual images-only host. The registry facts come from each vendor's
 	// own docs on the date in CHECKED; recheck them when you change that date.
-	import { ENROL_SERVER_URL, INSTALL_GUIDE_URL, INSTALL_PROMPT_ZH, RELEASES_URL, SIGN_IN_URL, ZH_PATH } from './links';
+	import { COPY, ENROL, GUIDE_PROSE, INSTALL, REACH, STATUS, UPGRADE, VERIFY } from './install-zh';
+	import { INSTALL_GUIDE_URL, INSTALL_PROMPT_CN, RELEASES_URL, SIGN_IN_URL, ZH_CN_PATH } from './links';
 
 	const CHECKED = '2026-12-22';
 
-	const prose = [
-		'max-w-3xl py-6 leading-relaxed',
-		'[&_h2]:mt-10 [&_h2]:mb-2 [&_h2]:scroll-mt-4 [&_h2]:text-xl [&_h2]:font-semibold',
-		'[&_h3]:mt-6 [&_h3]:font-semibold',
-		'[&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6',
-		'[&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6',
-		'[&_code]:font-mono [&_code]:text-[0.9em] [&_code]:break-words',
-		'[&_pre]:bg-muted [&_pre]:mt-3 [&_pre]:rounded-lg [&_pre]:border [&_pre]:px-3 [&_pre]:py-2 [&_pre]:text-xs [&_pre]:break-words [&_pre]:whitespace-pre-wrap',
-		'[&_a]:text-primary [&_a]:rounded-sm [&_a]:break-words [&_a]:underline [&_a]:underline-offset-4',
-		'[&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-2 [&_a]:focus-visible:outline-ring'
-	].join(' ');
-
-	const REACH = `curl -sS -o /dev/null -w '%{http_code}\\n' ${ENROL_SERVER_URL.replace('wss://', 'https://')}`;
-	const COPY = `ssh <host> 'mkdir -p ~/bot-agent-install'
-scp bot-agent-vX.Y.Z.tar.gz SHA256SUMS <host>:bot-agent-install/`;
-	const VERIFY = `cd ~/bot-agent-install
-tar -xzf bot-agent-vX.Y.Z.tar.gz
-cd bot-agent-vX.Y.Z
-sha256sum -c SHA256SUMS
-cmp SHA256SUMS ../SHA256SUMS`;
-	const FLAGS = "--runner --project <slug> --image '<镜像规则>' --enable";
-	const INSTALL = `sudo ./install.sh check ${FLAGS}
-sudo ./install.sh install ${FLAGS} --dry-run
-sudo ./install.sh install ${FLAGS}`;
-	const ENROL = `sudo ./install.sh enroll --server '${ENROL_SERVER_URL}' --runner --approve`;
-	const STATUS = `sudo ./install.sh check
-sudo systemctl is-active bot-agent bot-agent-runner.socket`;
 	const MIRROR = `docker pull --platform linux/amd64 nginx:1.29-alpine
 docker tag nginx:1.29-alpine <仓库地址>/<命名空间>/nginx:1.29-alpine
 docker login <仓库地址>
 docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
-	const UPGRADE = `sudo ./install.sh check --runner
-sudo ./install.sh upgrade --runner --dry-run
-sudo ./install.sh upgrade --runner`;
-
 	const registries = [
 		{
 			name: '阿里云 ACR 个人版',
@@ -64,7 +34,7 @@ sudo ./install.sh upgrade --runner`;
 	];
 </script>
 
-<article class={prose}>
+<article class={GUIDE_PROSE}>
 	<h1 class="text-3xl leading-snug font-semibold tracking-tight">安装指南：在中国大陆的服务器上使用 Deploybot</h1>
 	<p>
 		这份指南把一台 Linux 服务器（下面叫 host）接入 Deploybot 托管服务，并让它能拉到镜像。它只讲最常见的情况：host
@@ -93,7 +63,7 @@ sudo ./install.sh upgrade --runner`;
 
 	<h2 id="agent">让 AI agent 来装</h2>
 	<p>除了批准 host，其他步骤都可以交给你的 AI agent。它需要能用 SSH 或终端访问这台 host。把 <code>&lt;host&gt;</code> 和 <code>&lt;slug&gt;</code> 换成你自己的，再发给它：</p>
-	<pre class="select-all"><code>{INSTALL_PROMPT_ZH}</code></pre>
+	<pre class="select-all"><code>{INSTALL_PROMPT_CN}</code></pre>
 	<p>想自己动手，就继续往下看。</p>
 
 	<h2 id="images">1. 决定镜像从哪里拉</h2>
@@ -145,7 +115,7 @@ sudo ./install.sh upgrade --runner`;
 			>&lt;镜像规则&gt;</code
 		> 换成第 1 步的地址，要允许多个仓库就重复写 <code>--image</code>。
 	</p>
-	<pre><code>{INSTALL}</code></pre>
+	<pre><code>{INSTALL('<镜像规则>')}</code></pre>
 	<p>
 		第一条只检查，应以 <code>summary: check ok</code> 结尾；第二条是预演，不会改动系统；第三条才真正安装，最后一行是
 		<code>summary: installed</code> 加版本号。
@@ -211,6 +181,6 @@ sudo ./install.sh upgrade --runner`;
 	<p>重新运行第 4 步的命令，会得到一个新链接。</p>
 	<p>
 		其他报错见<a href={`${INSTALL_GUIDE_URL}#if-something-goes-wrong`}>完整安装指南的排错表（英文）</a>。想先了解 Deploybot
-		是什么，请看<a href={ZH_PATH}>中文介绍</a>。
+		是什么，请看<a href={ZH_CN_PATH}>中文介绍</a>。
 	</p>
 </article>

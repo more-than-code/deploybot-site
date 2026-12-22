@@ -9,8 +9,10 @@ import AboutPage from '../src/routes/+page.svelte';
 import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
-import ZhPage from '../src/routes/zh/+page.svelte';
-import ZhInstallPage from '../src/routes/zh/install/+page.svelte';
+import ZhCnPage from '../src/routes/zh-cn/+page.svelte';
+import ZhCnInstallPage from '../src/routes/zh-cn/install/+page.svelte';
+import ZhTwPage from '../src/routes/zh-tw/+page.svelte';
+import ZhTwInstallPage from '../src/routes/zh-tw/install/+page.svelte';
 import { SITE_URL } from '../src/lib/site/links.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -66,18 +68,32 @@ describe('SEO site', () => {
 				url: 'https://deploybot.dev/terms'
 			},
 			{
-				page: ZhPage,
+				page: ZhCnPage,
 				title: 'Deploybot：让 AI 管理你的服务器，不用交出密钥',
 				description:
 					'任何支持 MCP 的 AI agent 都能帮你管理自己的服务器，不需要 SSH 密钥或云平台 token。只能部署你批准的内容，每次变更都要你确认。开源，可使用托管服务或自己部署。',
-				url: 'https://deploybot.dev/zh'
+				url: 'https://deploybot.dev/zh-cn'
 			},
 			{
-				page: ZhInstallPage,
+				page: ZhCnInstallPage,
 				title: '安装指南：在中国大陆的服务器上使用 Deploybot',
 				description:
 					'把中国大陆的 Linux 服务器接入 Deploybot：离线下载安装包，使用阿里云、腾讯云或华为云的镜像仓库，批准 host，完成第一次部署。',
-				url: 'https://deploybot.dev/zh/install'
+				url: 'https://deploybot.dev/zh-cn/install'
+			},
+			{
+				page: ZhTwPage,
+				title: 'Deploybot：讓 AI 管理你的伺服器，不必交出金鑰',
+				description:
+					'任何支援 MCP 的 AI agent 都能幫你管理自己的伺服器，不需要 SSH 金鑰或雲端平台的 token。只能部署你核准的內容，每次變更都要你確認。開放原始碼，可使用代管服務或自行架設。',
+				url: 'https://deploybot.dev/zh-tw'
+			},
+			{
+				page: ZhTwInstallPage,
+				title: '安裝指南：把 Linux 伺服器加入 Deploybot',
+				description:
+					'把 Linux 伺服器加入 Deploybot：下載並驗證安裝套件，選擇允許的映像檔，核准 host，完成第一次部署。',
+				url: 'https://deploybot.dev/zh-tw/install'
 			}
 		];
 		for (const expected of pages) {
@@ -100,16 +116,14 @@ describe('SEO site', () => {
 		}
 	});
 
-	test('the two overview pages name each other as hreflang alternates; no other page has any', () => {
-		const alternates = (head: string) =>
-			[...head.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => [m[1], m[2]]);
-		const expected = [
-			['en', 'https://deploybot.dev/'],
-			['zh-CN', 'https://deploybot.dev/zh'],
-			['x-default', 'https://deploybot.dev/']
-		];
-		for (const page of [AboutPage, ZhPage]) assert.deepEqual(alternates(render(page).head), expected);
-		for (const page of [GuidePage, PrivacyPage, TermsPage, ZhInstallPage]) assert.deepEqual(alternates(render(page).head), []);
+	test('pages that exist in several languages name each other as hreflang alternates; no other page has any', () => {
+		const alternates = (page: typeof AboutPage) =>
+			[...render(page).head.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => `${m[1]} ${m[2]}`);
+		const home = ['en https://deploybot.dev/', 'zh-Hans https://deploybot.dev/zh-cn', 'zh-Hant https://deploybot.dev/zh-tw', 'x-default https://deploybot.dev/'];
+		const install = ['zh-Hans https://deploybot.dev/zh-cn/install', 'zh-Hant https://deploybot.dev/zh-tw/install'];
+		for (const page of [AboutPage, ZhCnPage, ZhTwPage]) assert.deepEqual(alternates(page), home);
+		for (const page of [ZhCnInstallPage, ZhTwInstallPage]) assert.deepEqual(alternates(page), install);
+		for (const page of [GuidePage, PrivacyPage, TermsPage]) assert.deepEqual(alternates(page), []);
 	});
 
 	test('the head tags name no dev or production project or host', () => {
@@ -132,7 +146,7 @@ describe('SEO site', () => {
 		assert.equal(meta(head, 'og:image:height'), String(png.readUInt32BE(20)));
 	});
 
-	test('sitemap.xml lists exactly the six apex pages, with no lastmod', () => {
+	test('sitemap.xml lists exactly the eight apex pages, with no lastmod', () => {
 		const xml = read('static/sitemap.xml');
 		assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
 		assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
@@ -142,8 +156,10 @@ describe('SEO site', () => {
 			'https://deploybot.dev/guides/defect-drainer-worker',
 			'https://deploybot.dev/privacy',
 			'https://deploybot.dev/terms',
-			'https://deploybot.dev/zh',
-			'https://deploybot.dev/zh/install'
+			'https://deploybot.dev/zh-cn',
+			'https://deploybot.dev/zh-cn/install',
+			'https://deploybot.dev/zh-tw',
+			'https://deploybot.dev/zh-tw/install'
 		]);
 		assert.equal(xml.includes('lastmod'), false);
 	});

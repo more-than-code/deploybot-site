@@ -5,10 +5,12 @@ export const csr = false;
 export const trailingSlash = 'never';
 
 /**
- * home: the two overview pages have Get started in their hero, so the header leaves out Sign in there
- * (Joe 2026-12-05). zh: the Chinese pages get a Chinese header and footer.
+ * home: the overview pages have Get started in their hero, so the header leaves out Sign in there
+ * (Joe 2026-12-05). lang: the header, footer and language links to show. guide: the page is an install
+ * guide, so a language link goes to the other language's guide, not its overview.
  */
-export const load = ({ url }: { url: URL }) => ({
-	home: url.pathname === '/' || url.pathname === '/zh',
-	zh: url.pathname === '/zh' || url.pathname.startsWith('/zh/')
-});
+export const load = ({ url }: { url: URL }) => {
+	const [, first, second] = url.pathname.split('/');
+	const lang = first === 'zh-cn' || first === 'zh-tw' ? first : 'en';
+	return { home: url.pathname === '/' || (lang !== 'en' && !second), lang, guide: lang !== 'en' && second === 'install' } as const;
+};
