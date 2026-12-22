@@ -43,11 +43,11 @@ This repo has no `dev` (Joe, 2026-12-05): every pull request goes into `main`, a
    ```bash
    git fetch origin main && git merge origin/main
    pin=$(grep -rhoE 'actions/path-gates@[0-9a-f]{40}' .github/workflows | head -n1 | cut -d@ -f2)
-   gates=$(mktemp -d)/path-gates.mjs
+   gates=$(cd "$(mktemp -d)" && pwd -P)/path-gates.mjs
    curl -fsSL "https://raw.githubusercontent.com/more-than-code/product-kit/$pin/actions/path-gates/index.mjs" -o "$gates"
    node "$gates" run origin/main
    ```
 
-   This takes the kit's file at the commit `ci.yml` pins. `run` refuses a branch without the latest `origin/main`, checks the map's coverage, picks the checks with the map on `origin/main`, runs each one's `commands` and stops at the first failure. When the branch changes a command, it prints both versions and runs nothing: read the difference, then add `--accept-commands`.
+   This takes the kit's file at the commit `ci.yml` pins. `run` refuses a branch without the latest `origin/main`, checks the map's coverage, picks the checks with the map on `origin/main`, runs each one's `commands` and stops at the first failure. When the branch changes a command, it prints both versions and runs nothing: read the difference, then add `--accept-commands`. A run that ends without the result table did not pass, whatever its exit code: v0.3.0 does nothing and exits 0 when the file's path goes through a symlink, hence `pwd -P`.
 3. The independent review thread, never the author, merges the latest `origin/main` into the branch on its own machine, runs the same gates, and approves only if they pass. If `main` moves first, it merges the new `main` in and tests again. It never rebases a pushed branch.
 4. No check is required on `main` (no ruleset or branch protection names one).
