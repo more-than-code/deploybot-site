@@ -13,6 +13,8 @@ import AboutPage from '../src/routes/+page.svelte';
 import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
+import ZhPage from '../src/routes/zh/+page.svelte';
+import ZhInstallPage from '../src/routes/zh/install/+page.svelte';
 import NotFoundPage from '../src/routes/404/+page.svelte';
 import SiteError from '../src/lib/site/SiteError.svelte';
 import { LAST_UPDATED } from '../src/lib/legal/last-updated.ts';
@@ -20,11 +22,14 @@ import {
 	APP_REPO_URL,
 	DD_WORKER_GUIDE_PATH,
 	DD_WORKER_SETUP_URL,
+	ENROL_SERVER_URL,
 	GITHUB_URL,
 	HOST_FILES_GUIDE_URL,
 	SIGN_IN_URL,
 	SITE_URL,
-	SUPPORT_EMAIL
+	SUPPORT_EMAIL,
+	ZH_INSTALL_PATH,
+	ZH_PATH
 } from '../src/lib/site/links.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -69,7 +74,7 @@ function text(html: string): string {
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, the worker guide, /privacy, /terms and /404, one layout, no endpoints or server loads', () => {
+	test('the route tree: /, the worker guide, /privacy, /terms, the two Chinese pages and /404, one layout, no endpoints or server loads', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.svelte',
 			'src/routes/+layout.ts',
@@ -77,7 +82,9 @@ describe('site pages', () => {
 			'src/routes/404/+page.svelte',
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
 			'src/routes/privacy/+page.svelte',
-			'src/routes/terms/+page.svelte'
+			'src/routes/terms/+page.svelte',
+			'src/routes/zh/+page.svelte',
+			'src/routes/zh/install/+page.svelte'
 		]);
 	});
 
@@ -149,6 +156,43 @@ describe('site pages', () => {
 		assert.equal(DD_WORKER_SETUP_URL, 'https://github.com/more-than-code/defect-drainer-worker/blob/main/docs/host-setup.md');
 		assert.equal(HOST_FILES_GUIDE_URL, 'https://github.com/more-than-code/bot-agent/blob/main/docs/install.md#host-config-files');
 		assert.equal(DD_WORKER_GUIDE_PATH, '/guides/defect-drainer-worker');
+	});
+
+	test('the Chinese overview: one h1, both ways in, the Google sign-in need and the untested note', () => {
+		const body = render(ZhPage).body;
+		const words = text(body);
+		assert.equal(body.match(/<h1\b/g)?.length, 1);
+		assert.equal(hrefs(body).filter((href) => href === SIGN_IN_URL).length, 2);
+		assert.ok(hrefs(body).includes(ZH_INSTALL_PATH));
+		assert.ok(words.includes('使用 Google 账号登录'));
+		assert.ok(words.includes('还没有在中国大陆的服务器上完整测试过'));
+		assert.match(body, /<title id="cycle-title">用 Deploybot 做一次变更<\/title>/);
+	});
+
+	test('the Chinese install guide: released commands, the hosted enrol URL, three registries, its limits; no planned feature', () => {
+		const body = render(ZhInstallPage).body;
+		const words = text(body).replaceAll('&lt;', '<');
+		assert.equal(body.match(/<h1\b/g)?.length, 1);
+		assert.ok(words.includes(`./install.sh enroll --server '${ENROL_SERVER_URL}' --runner --approve`));
+		assert.ok(read('static/llms.txt').includes(`enrol server URL ${ENROL_SERVER_URL}`), 'same URL as llms.txt');
+		for (const command of ['sha256sum -c SHA256SUMS', 'cmp SHA256SUMS ../SHA256SUMS', './install.sh check --runner', './install.sh install --runner', './install.sh upgrade --runner']) {
+			assert.ok(words.includes(command), command);
+		}
+		for (const host of ['.personal.cr.aliyuncs.com/', 'ccr.ccs.tencentyun.com/', '.myhuaweicloud.com/']) assert.ok(words.includes(host), host);
+		assert.ok(words.includes('还没有在中国大陆的服务器上完整测试过'));
+		assert.ok(words.includes('the registry could not be checked'), 'the ACR limit (DD 16g5)');
+		for (const page of [ZhPage, ZhInstallPage]) assert.doesNotMatch(render(page).body, /tailscale|wireguard/i);
+		for (const [, id] of body.matchAll(/href="#([^"]+)"/g)) assert.ok(body.includes(`id="${id}"`), id);
+		assert.ok(body.includes('id="images"'), 'the overview links to it');
+	});
+
+	test('the layout in Chinese: its own home, header, footer and date, and a link to the English site', () => {
+		const zh = render(SiteLayout, { props: { children: child(), data: { zh: true } } }).body;
+		for (const href of [ZH_PATH, ZH_INSTALL_PATH, '/', SIGN_IN_URL, '/privacy', '/terms']) assert.ok(hrefs(zh).includes(href), href);
+		assert.match(zh, /<a\b[^>]*href="\/"[^>]*lang="en"[^>]*>English<\/a>/);
+		assert.match(zh, /更新于 <time datetime="\d{4}-\d{2}-\d{2}">\d{4}年\d{1,2}月\d{1,2}日<\/time>/);
+		const en = render(SiteLayout, { props: { children: child() } }).body;
+		assert.match(en, /<a\b[^>]*href="\/zh"[^>]*lang="zh-CN"[^>]*>中文<\/a>/);
 	});
 
 	test('the About hero carries the pitch; the panels live only in What you get', () => {

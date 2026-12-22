@@ -6,60 +6,10 @@
 	// (:hover, :focus and :has): the site ships no client JavaScript of its own (GoatCounter's page-view
 	// script is the one exception, docs/site.md). Every sentence must match the latest
 	// release (bot-control-plane CHANGELOG.md, static/llms.txt).
-	type Part = string | { code: string };
-	type Stage = { id: string; n: string; title: string; note: string; detail: Part[] };
+	// The words are in hero-cycle.ts, in English and Chinese.
+	import { CYCLE_EN, type CycleCopy, type Part } from './hero-cycle';
 
-	const stages: Stage[] = [
-		{
-			id: 'ask',
-			n: '01',
-			title: 'Ask',
-			note: 'any MCP client',
-			detail: [
-				'Your AI agent asks through Deploybot’s MCP tools, such as ',
-				{ code: 'deploy_entry' },
-				', signed in as you. There is no shell tool and no file tool.'
-			]
-		},
-		{
-			id: 'plan',
-			n: '02',
-			title: 'Plan',
-			note: 'catalog only',
-			detail: [
-				'Deploybot answers with a plan, not an action: what will run, and on which host. Only entries in your project’s catalog can run; anything else is refused.'
-			]
-		},
-		{
-			id: 'confirm',
-			n: '03',
-			title: 'Confirm',
-			note: 'you say yes',
-			detail: [
-				'Nothing changes until you agree and the agent calls ',
-				{ code: 'confirm' },
-				' with that plan’s key. Every change is recorded in the audit log.'
-			]
-		},
-		{
-			id: 'deploy',
-			n: '04',
-			title: 'Deploy',
-			note: 'on your hosts',
-			detail: [
-				'The agent on your host, which dials out so the host opens no ports, pulls the image and starts it. The host’s own root-owned allowlist decides what may run there, and the server cannot change it.'
-			]
-		},
-		{
-			id: 'check',
-			n: '05',
-			title: 'Check',
-			note: 'health-gated',
-			detail: [
-				'The deploy waits for Docker health or your HTTP or TCP checks. If the new container is unhealthy, the previous one comes back, and the deploy’s log is kept so you can see why.'
-			]
-		}
-	];
+	let { copy = CYCLE_EN }: { copy?: CycleCopy } = $props();
 
 	const C = 200;
 	const R_OUT = 186;
@@ -69,15 +19,15 @@
 		const rad = ((deg - 90) * Math.PI) / 180;
 		return `${(C + r * Math.cos(rad)).toFixed(1)} ${(C + r * Math.sin(rad)).toFixed(1)}`;
 	};
-	const span = 360 / stages.length;
-	const segments = stages.map((stage, i) => {
+	const span = $derived(360 / copy.stages.length);
+	const segments = $derived(copy.stages.map((stage, i) => {
 		const a0 = i * span - span / 2 + GAP / 2;
 		const a1 = a0 + span - GAP;
 		const mid = (a0 + a1) / 2;
 		const d = `M ${point(R_OUT, a0)} A ${R_OUT} ${R_OUT} 0 0 1 ${point(R_OUT, a1)} L ${point(R_IN, a1)} A ${R_IN} ${R_IN} 0 0 0 ${point(R_IN, a0)} Z`;
 		const [lx, ly] = point((R_OUT + R_IN) / 2, mid).split(' ').map(Number);
 		return { ...stage, d, lx, ly };
-	});
+	}));
 </script>
 
 {#snippet text(parts: Part[])}
@@ -96,13 +46,8 @@
 		aria-describedby="cycle-desc"
 		font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
 	>
-		<title id="cycle-title">One change with Deploybot</title>
-		<desc id="cycle-desc"
-			>A cycle of five stages. Ask: any MCP client asks for a change. Plan: Deploybot plans it, from your catalog
-			only. Confirm: nothing changes until you say yes. Deploy: it runs on your hosts. Check: the deploy waits
-			for health checks, and an unhealthy deploy rolls back. In the centre: Deploybot acts as you, and the AI
-			never gets the keys. Focus a stage for what happens there.</desc
-		>
+		<title id="cycle-title">{copy.title}</title>
+		<desc id="cycle-desc">{copy.desc}</desc>
 		{#each segments as s (s.id)}
 			<g
 				class={`step step-${s.id}`}
@@ -119,21 +64,20 @@
 		{/each}
 		<g aria-hidden="true">
 			<circle class="hub" cx={C} cy={C} r={R_IN - 10} stroke-width="1.5" />
-			<text class="ink" x={C} y={C - 14} text-anchor="middle" font-size="15" font-weight="600">Acts as you.</text>
-			<text class="ink" x={C} y={C + 6} text-anchor="middle" font-size="15" font-weight="600">No keys for the AI.</text>
-			<text class="back" x={C} y={C + 32} text-anchor="middle" font-size="11" font-weight="600">Unhealthy?</text>
-			<text class="back" x={C} y={C + 47} text-anchor="middle" font-size="11" font-weight="600">Rolled back.</text>
+			<text class="ink" x={C} y={C - 14} text-anchor="middle" font-size="15" font-weight="600">{copy.hub[0]}</text>
+			<text class="ink" x={C} y={C + 6} text-anchor="middle" font-size="15" font-weight="600">{copy.hub[1]}</text>
+			<text class="back" x={C} y={C + 32} text-anchor="middle" font-size="11" font-weight="600">{copy.back[0]}</text>
+			<text class="back" x={C} y={C + 47} text-anchor="middle" font-size="11" font-weight="600">{copy.back[1]}</text>
 		</g>
 	</svg>
 	<figcaption class="details bg-card mt-3 rounded-xl border text-sm">
 		<p class="detail detail-hub text-muted-foreground self-center text-center">
-			A deploy from your AI agent goes round this loop. Point at or tap a step to see what happens.
+			{copy.hint}
 		</p>
-		{#each stages as s (s.id)}
+		{#each copy.stages as s (s.id)}
 			<p id={`cycle-detail-${s.id}`} class={`detail detail-${s.id}`}>
 				<span class="text-muted-foreground mr-1 text-xs font-semibold">{s.n}</span>
-				<span class="font-semibold">{s.title}.</span>
-				{@render text(s.detail)}
+				<span class="font-semibold">{s.title}{copy.stop}</span>{@render text(s.detail)}
 			</p>
 		{/each}
 	</figcaption>

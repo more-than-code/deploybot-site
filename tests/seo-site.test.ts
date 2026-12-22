@@ -9,6 +9,8 @@ import AboutPage from '../src/routes/+page.svelte';
 import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
+import ZhPage from '../src/routes/zh/+page.svelte';
+import ZhInstallPage from '../src/routes/zh/install/+page.svelte';
 import { SITE_URL } from '../src/lib/site/links.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -62,6 +64,20 @@ describe('SEO site', () => {
 				title: 'Terms of Service · Deploybot',
 				description: 'The terms for using the hosted Deploybot service.',
 				url: 'https://deploybot.dev/terms'
+			},
+			{
+				page: ZhPage,
+				title: 'Deploybot：让 AI 管理你的服务器，不用交出密钥',
+				description:
+					'任何支持 MCP 的 AI agent 都能帮你管理自己的服务器，不需要 SSH 密钥或云平台 token。只能部署你批准的内容，每次变更都要你确认。开源，可使用托管服务或自己部署。',
+				url: 'https://deploybot.dev/zh'
+			},
+			{
+				page: ZhInstallPage,
+				title: '安装指南：在中国大陆的服务器上使用 Deploybot',
+				description:
+					'把中国大陆的 Linux 服务器接入 Deploybot：离线下载安装包，使用阿里云、腾讯云或华为云的镜像仓库，批准 host，完成第一次部署。',
+				url: 'https://deploybot.dev/zh/install'
 			}
 		];
 		for (const expected of pages) {
@@ -84,6 +100,18 @@ describe('SEO site', () => {
 		}
 	});
 
+	test('the two overview pages name each other as hreflang alternates; no other page has any', () => {
+		const alternates = (head: string) =>
+			[...head.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => [m[1], m[2]]);
+		const expected = [
+			['en', 'https://deploybot.dev/'],
+			['zh-CN', 'https://deploybot.dev/zh'],
+			['x-default', 'https://deploybot.dev/']
+		];
+		for (const page of [AboutPage, ZhPage]) assert.deepEqual(alternates(render(page).head), expected);
+		for (const page of [GuidePage, PrivacyPage, TermsPage, ZhInstallPage]) assert.deepEqual(alternates(render(page).head), []);
+	});
+
 	test('the head tags name no dev or production project or host', () => {
 		const heads = [AboutPage, PrivacyPage, TermsPage].map((page) => render(page).head).join(' ');
 		for (const name of ['mohiguide', 'mo-services', 'mo-webadmin', 'joe-and-his-friends', 'grok-bot-box', 'pi3-2', 'home-lab', 'us1']) {
@@ -104,7 +132,7 @@ describe('SEO site', () => {
 		assert.equal(meta(head, 'og:image:height'), String(png.readUInt32BE(20)));
 	});
 
-	test('sitemap.xml lists exactly the four apex pages, with no lastmod', () => {
+	test('sitemap.xml lists exactly the six apex pages, with no lastmod', () => {
 		const xml = read('static/sitemap.xml');
 		assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
 		assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
@@ -113,7 +141,9 @@ describe('SEO site', () => {
 			'https://deploybot.dev/',
 			'https://deploybot.dev/guides/defect-drainer-worker',
 			'https://deploybot.dev/privacy',
-			'https://deploybot.dev/terms'
+			'https://deploybot.dev/terms',
+			'https://deploybot.dev/zh',
+			'https://deploybot.dev/zh/install'
 		]);
 		assert.equal(xml.includes('lastmod'), false);
 	});

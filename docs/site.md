@@ -1,6 +1,6 @@
 # Deploybot site (`deploybot.dev`)
 
-The public site: the About page (`/`), a guide (`/guides/defect-drainer-worker`), `/privacy`, `/terms`, a 404 page, `llms.txt`, `robots.txt`,
+The public site: the About page (`/`), a guide (`/guides/defect-drainer-worker`), a Simplified Chinese overview (`/zh`) and install guide (`/zh/install`), `/privacy`, `/terms`, a 404 page, `llms.txt`, `robots.txt`,
 `sitemap.xml`, the manifest and the brand files. It is a static site on Cloudflare Pages, built from
 this repository by Pages' own Git integration, separate from the console and from the server release.
 Spec: umbrella `docs/spec-site-pages.md` (rev 1, approved 2026-11-21); the release path is
@@ -31,6 +31,14 @@ names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
   `secrets.env` as host config files (Joe, 2026-12-06). It links to the worker's host setup guide and
   to bot-agent's install guide and repeats only the `runner.toml` lines; keep those lines equal to
   bot-agent `docs/install.md`, Host config files.
+- `/zh` (`AboutZh.svelte`) and `/zh/install` (`InstallZh.svelte`) are the Chinese pages (DD a8fm, Joe 2026-12-22), linked
+  from the header (中文 / English). They are written for hosts in mainland China, not a translation of every page: `/zh`
+  is shorter than `/`, and the guide covers an images-only host on the hosted service. bot-agent `docs/install.md` is the
+  authority: when a command or a printed line changes there, or a claim changes on `/`, change it here too. The registry
+  facts carry the date they were read from the vendors' docs (`CHECKED`). Nothing was tested on a host in mainland China,
+  and both pages say so; take that out only after a real test. The layout has its Chinese words in `+layout.svelte`, the
+  hero cycle's are in `hero-cycle.ts`, and `src/hooks.server.ts` sets `<html lang>` at build time. This is not a
+  translation system: that belongs in Product Kit.
 - `src/routes/404/+page.svelte` is emitted as `build/404.html`, listed in `prerender.entries` because
   nothing links to it. Pages answers every unknown path with it and status 404, keeping the URL.
 - `kit.paths.relative = false`: asset URLs are absolute (`/_app/...`), so `404.html` loads its CSS at any
@@ -78,10 +86,10 @@ pnpm build:diagram  # after editing design/pitch-diagram*.svg
   `theme-color` metas) is the only file not scanned.
 - `guard.build.ts` (`pnpm guard`, needs `build/`): no `.js` file and no `<script>` but the GoatCounter
   tag, which every page has exactly once; no robots meta; every URL
-  is on `deploybot.dev`, `console.deploybot.dev`, `mcp.deploybot.dev` or under
+  is on `deploybot.dev`, `console.deploybot.dev`, `mcp.deploybot.dev`, `api.deploybot.dev` or under
   `github.com/more-than-code/`, apart from links the site already had: `https://www.privacy.org.nz`
   (Privacy), the SVG and sitemap XML namespaces, and the two GoatCounter URLs; no `api2`/`console2`; no `/tree/dev` or `/blob/dev`
-  links; the sitemap's four URLs; the robots `Sitemap:` line; `llms.txt` starts with `# Deploybot`;
+  links; the sitemap's six URLs; `<html lang>` is `zh-CN` on the Chinese pages and `en` elsewhere; the robots `Sitemap:` line; `llms.txt` starts with `# Deploybot`;
   `_redirects` and `_headers` exactly as below; `404.html` exists with absolute asset URLs.
 
 ## Pages files (`static/_redirects`, `static/_headers`)

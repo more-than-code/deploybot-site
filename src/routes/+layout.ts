@@ -4,5 +4,11 @@ export const prerender = true;
 export const csr = false;
 export const trailingSlash = 'never';
 
-/** The About page (/) has Get started in its hero, so the header leaves out Sign in there (Joe 2026-12-05). */
-export const load = ({ url }: { url: URL }) => ({ home: url.pathname === '/' });
+/**
+ * home: the two overview pages have Get started in their hero, so the header leaves out Sign in there
+ * (Joe 2026-12-05). zh: the Chinese pages get a Chinese header and footer.
+ */
+export const load = ({ url }: { url: URL }) => ({
+	home: url.pathname === '/' || url.pathname === '/zh',
+	zh: url.pathname === '/zh' || url.pathname.startsWith('/zh/')
+});

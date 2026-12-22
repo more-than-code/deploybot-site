@@ -43,3 +43,24 @@ export const MCP_URL = 'https://mcp.deploybot.dev/mcp';
 
 /** What a visitor pastes into their agent so it reads the site's guide for agents. */
 export const LLMS_PROMPT = `Read ${SITE_URL}/llms.txt and help me set up Deploybot.`;
+
+/** The Simplified Chinese pages: the overview and the install guide for hosts in mainland China (DD a8fm). */
+export const ZH_PATH = '/zh';
+export const ZH_INSTALL_PATH = '/zh/install';
+
+/** bot-agent's latest release (the bundle a host is installed from). */
+export const RELEASES_URL = 'https://github.com/more-than-code/bot-agent/releases/latest';
+
+/** The enrol server URL of the hosted service, as in llms.txt. */
+export const ENROL_SERVER_URL = 'wss://api.deploybot.dev';
+
+/** What a Chinese-speaking visitor pastes into their agent. */
+export const LLMS_PROMPT_ZH = `请阅读 ${SITE_URL}/llms.txt，帮我配置 Deploybot。`;
+export const INSTALL_PROMPT_ZH = `请阅读 ${SITE_URL}/zh/install 和 ${SITE_URL}/llms.txt，帮我把服务器 <host> 接入 Deploybot 项目 <slug>。`;
+
+/** The overview page in each language, for hreflang on both. */
+export const HOME_ALTERNATES = [
+	{ lang: 'en', path: '/' },
+	{ lang: 'zh-CN', path: ZH_PATH },
+	{ lang: 'x-default', path: '/' }
+];
