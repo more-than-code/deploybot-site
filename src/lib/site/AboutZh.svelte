@@ -37,7 +37,7 @@
 <section class="grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-[1.1fr_1fr]" aria-labelledby="hero-title">
 	<div>
 		<h1 id="hero-title" class="text-4xl leading-tight font-semibold tracking-tight sm:text-5xl sm:leading-tight">
-			{copy.title[0]}<wbr />{copy.title[1]}
+			{#each copy.title as part (part)}<span class="whitespace-nowrap">{part}</span><wbr />{/each}
 		</h1>
 		<p class="text-muted-foreground mt-4 max-w-2xl text-lg leading-relaxed">
 			{copy.pitch}

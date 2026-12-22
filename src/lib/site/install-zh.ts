@@ -15,7 +15,7 @@ export const GUIDE_PROSE = [
 	'[&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-2 [&_a]:focus-visible:outline-ring'
 ].join(' ');
 
-export const REACH = `curl -sS -o /dev/null -w '%{http_code}\\n' ${ENROL_SERVER_URL.replace('wss://', 'https://')}`;
+export const REACH = `curl -sS --max-time 20 -o /dev/null -w '%{http_code}\\n' ${ENROL_SERVER_URL.replace('wss://', 'https://')}`;
 export const COPY = `ssh <host> 'mkdir -p ~/bot-agent-install'
 scp bot-agent-vX.Y.Z.tar.gz SHA256SUMS <host>:bot-agent-install/`;
 export const VERIFY = `cd ~/bot-agent-install

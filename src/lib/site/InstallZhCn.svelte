@@ -16,7 +16,7 @@ docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
 		{
 			name: '阿里云 ACR 个人版',
 			pattern: 'crpi-xxxx.cn-<地域>.personal.cr.aliyuncs.com/<命名空间>/*',
-			login: '用户名是阿里云账号登录名，密码是在“访问凭证”页面设置的固定密码。',
+			login: '用户名和固定密码都以控制台的“访问凭证”页面为准，直接从那里复制用户名：RAM 用户的登录名和主账号不同。',
 			note: '完整地址以控制台显示为准；2024 年 9 月 9 日之前创建的实例，地址是 registry.cn-<地域>.aliyuncs.com。阿里云说明个人版只用于开发测试，没有 SLA，生产环境请用企业版。'
 		},
 		{
@@ -117,7 +117,7 @@ docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
 	</p>
 	<pre><code>{INSTALL('<镜像规则>')}</code></pre>
 	<p>
-		第一条只检查，应以 <code>summary: check ok</code> 结尾；第二条是预演，不会改动系统；第三条才真正安装，最后一行是
+		第一条只检查，应以 <code>summary: check ok</code> 结尾；第二条是试运行，不会改动系统；第三条才真正安装，最后一行是
 		<code>summary: installed</code> 加版本号。
 	</p>
 	<p>
@@ -129,12 +129,12 @@ docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
 	<pre><code>{ENROL}</code></pre>
 	<p>
 		命令会打印一个 <code>approve:</code> 链接，15 分钟内有效。用手机或电脑打开并登录，确认页面上的主机名和地址就是这台
-		host，选择组织，给项目选 Deploy 权限，再点 <strong>Approve host</strong>。只批准你正在安装的 host。
+		host，选择组织，在 Project access 里选你的项目（默认是 No project），再保留 deploy 权限，最后点 <strong>Approve host</strong>。只批准你正在安装的 host。
 	</p>
 	<p>批准后在 host 上检查：</p>
 	<pre><code>{STATUS}</code></pre>
 	<p>
-		看到 <code>enrolled: org</code> 和你的组织名，并且两个服务都是 <code>active</code>，就接入成功了。控制台里这台 host
+		看到 <code>enrolled: org</code> 和你的组织 slug，并且两个服务都是 <code>active</code>，就接入成功了。控制台里这台 host
 		会显示为在线。
 	</p>
 
@@ -148,8 +148,8 @@ docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
 		<li>部署。也可以直接让 AI agent 来做，它会先给你看计划，等你确认。</li>
 	</ol>
 	<p>
-		<strong>已知限制：</strong>对阿里云 ACR 的私有镜像，Deploybot 目前列不出标签，部署前的检查也只会显示
-		<code>the registry could not be checked</code>。这时手动填写标签就行。真正的拉取由 host
+		<strong>已知限制：</strong>从代码看，对阿里云 ACR 的私有镜像，Deploybot 可能列不出标签，部署前的检查可能只显示
+		<code>the registry could not be checked</code>；我们还没有实际验证。腾讯云 TCR 和华为云 SWR 也没有测试过，可能会遇到同样的情况。遇到时手动填写标签就行。真正的拉取由 host
 		用你保存的登录信息完成，不依赖这项检查。
 	</p>
 

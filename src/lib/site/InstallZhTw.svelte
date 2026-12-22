@@ -74,7 +74,7 @@ curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z
 	</p>
 	<pre><code>{INSTALL('<映像檔規則>')}</code></pre>
 	<p>
-		第一行只做檢查，應以 <code>summary: check ok</code> 結尾；第二行是預演，不會更動系統；第三行才真正安裝，最後一行是
+		第一行只做檢查，應以 <code>summary: check ok</code> 結尾；第二行是試執行，不會更動系統；第三行才真正安裝，最後一行是
 		<code>summary: installed</code> 加上版本號。
 	</p>
 	<p>
@@ -86,12 +86,12 @@ curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z
 	<pre><code>{ENROL}</code></pre>
 	<p>
 		指令會印出一個 <code>approve:</code> 連結，15 分鐘內有效。用手機或電腦打開並登入，確認頁面上的主機名稱和位址就是這台
-		host，選擇組織，給專案選 Deploy 權限，再點 <strong>Approve host</strong>。只核准你正在安裝的 host。
+		host，選擇組織，在 Project access 裡選你的專案（預設是 No project），再保留 deploy 權限，最後點 <strong>Approve host</strong>。只核准你正在安裝的 host。
 	</p>
 	<p>核准後在 host 上檢查：</p>
 	<pre><code>{STATUS}</code></pre>
 	<p>
-		看到 <code>enrolled: org</code> 和你的組織名稱，而且兩個服務都是 <code>active</code>，就加入成功了。主控台裡這台 host
+		看到 <code>enrolled: org</code> 和你的組織 slug，而且兩個服務都是 <code>active</code>，就加入成功了。主控台裡這台 host
 		會顯示為上線。
 	</p>
 

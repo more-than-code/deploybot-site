@@ -4,8 +4,8 @@
 // release, as on About; change both when one changes.
 export type Card = { title: string; body: string };
 export type AboutZhCopy = {
-	/** The heading in two parts, so it can break between them. */
-	title: [string, string];
+	/** The heading in parts that never break inside, so a phone doesn't split a word. */
+	title: string[];
 	pitch: string;
 	start: string;
 	guide: string;
@@ -25,7 +25,7 @@ export type AboutZhCopy = {
 };
 
 export const ABOUT_CN: AboutZhCopy = {
-	title: ['让 AI 管理你的服务器，', '不用交出密钥。'],
+	title: ['让 AI 管理你的', '服务器，', '不用交出', '密钥。'],
 	pitch:
 		'任何支持 MCP 的 AI agent 都能帮你管理自己的服务器，不需要 SSH 密钥，也不需要云平台 token。它以你的身份操作，只能部署 catalog（你批准的镜像和程序清单）里的内容，而且每次变更都要你先确认。',
 	start: '开始使用',
@@ -103,7 +103,7 @@ export const ABOUT_CN: AboutZhCopy = {
 };
 
 export const ABOUT_TW: AboutZhCopy = {
-	title: ['讓 AI 管理你的伺服器，', '不必交出金鑰。'],
+	title: ['讓 AI 管理你的', '伺服器，', '不必交出', '金鑰。'],
 	pitch:
 		'任何支援 MCP 的 AI agent 都能幫你管理自己的伺服器，不需要 SSH 金鑰，也不需要雲端平台的 token。它以你的身分操作，只能部署 catalog（你核准的映像檔和程式清單）裡的內容，而且每次變更都要你先確認。',
 	start: '開始使用',
@@ -116,7 +116,7 @@ export const ABOUT_TW: AboutZhCopy = {
 			body: 'AI agent 透過 MCP 以你的身分登入。host 主動連線到 Deploybot，不必開放連接埠，也不必交出 SSH 金鑰或雲端平台的 token。'
 		},
 		{ title: '你確認之前，什麼都不會變', body: 'AI 只能使用你的 catalog 允許的內容。每次變更都先提出計畫，等你同意才執行。' },
-		{ title: '部署失敗自動回復', body: '部署會等待健康檢查。新版本不健康時自動換回上一個版本，部署紀錄裡會寫明原因。' }
+		{ title: '部署失敗自動還原', body: '部署會等待健康檢查。新版本不健康時自動換回上一個版本，部署紀錄裡會寫明原因。' }
 	],
 	region: {
 		title: '開始之前先知道',
@@ -156,13 +156,13 @@ export const ABOUT_TW: AboutZhCopy = {
 	uses: [
 		{ title: '把家裡的伺服器交給 AI 打理', body: '路由器後面的樹莓派主動向外連線，不必開放連接埠。讓 AI agent 依照你的 catalog 部署就好。' },
 		{ title: '小團隊共用伺服器，不必共用 SSH', body: 'host 屬於組織，每個專案只有自己需要的權限，每個人有自己的角色，變更都會記入稽核日誌。' },
-		{ title: '在聊天中發布新版本', body: '告訴 AI 新的映像檔標籤。Deploybot 提出計畫，等你同意後部署，再等健康檢查通過；不健康就回復。' }
+		{ title: '在聊天中發布新版本', body: '告訴 AI 新的映像檔標籤。Deploybot 提出計畫，等你同意後部署，再等健康檢查通過；不健康就還原。' }
 	],
 	can: {
 		title: 'AI 能做什麼，不能做什麼',
 		yes: {
 			title: '能',
-			body: '部署、回復、執行、停止和重新啟動 catalog 裡的項目；查看日誌、狀態和指標；新增或修改映像檔項目和健康檢查；編輯環境變數集，需要密鑰值或檔案時請你在一次性頁面上填寫。每次變更都先提出計畫，等你確認，而且不會超出你的角色權限。'
+			body: '部署、還原、執行、停止和重新啟動 catalog 裡的項目；查看日誌、狀態和指標；新增或修改映像檔項目和健康檢查；編輯環境變數集，需要密鑰值或檔案時請你在一次性頁面上填寫。每次變更都先提出計畫，等你確認，而且不會超出你的角色權限。'
 		},
 		no: { title: '不能', body: '開啟 shell、查看密鑰值、修改 host，或做超出你角色權限的事。' }
 	},

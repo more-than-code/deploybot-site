@@ -127,9 +127,9 @@ export const CYCLE_CN: CycleCopy = {
 
 export const CYCLE_TW: CycleCopy = {
 	title: '用 Deploybot 做一次變更',
-	desc: '五個步驟的循環。請求：任何 MCP 用戶端提出變更。計畫：Deploybot 只依照你的 catalog 提出計畫。確認：你同意之前什麼都不會變。部署：在你的 host 上執行。檢查：等待健康檢查，不健康就回復。中間：Deploybot 以你的身分操作，AI 拿不到金鑰。選取某一步可以看它的說明。',
+	desc: '五個步驟的循環。請求：任何 MCP 用戶端提出變更。計畫：Deploybot 只依照你的 catalog 提出計畫。確認：你同意之前什麼都不會變。部署：在你的 host 上執行。檢查：等待健康檢查，不健康就還原。中間：Deploybot 以你的身分操作，AI 拿不到金鑰。選取某一步可以看它的說明。',
 	hub: ['以你的身分操作', 'AI 拿不到金鑰'],
-	back: ['不健康？', '自動回復'],
+	back: ['不健康？', '自動還原'],
 	hint: 'AI agent 發起的每次部署都走這個循環。點一下某一步，看看會發生什麼。',
 	stop: '：',
 	stages: [
