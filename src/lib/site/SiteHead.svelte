@@ -3,8 +3,18 @@
 	// The canonical is on the apex for every host, so the console's copies point to deploybot.dev.
 	import { SITE_URL } from '$lib/site/links';
 
-	let { title, description, path }: { title: string; description: string; path: string } =
-		$props();
+	let {
+		title,
+		description,
+		path,
+		alternates = []
+	}: {
+		title: string;
+		description: string;
+		path: string;
+		/** The same page in each language, this one included (hreflang). */
+		alternates?: { lang: string; path: string }[];
+	} = $props();
 
 	const url = $derived(`${SITE_URL}${path}`);
 </script>
@@ -13,6 +23,9 @@
 	<title>{title}</title>
 	<meta name="description" content={description} />
 	<link rel="canonical" href={url} />
+	{#each alternates as alternate (alternate.lang)}
+		<link rel="alternate" hreflang={alternate.lang} href="{SITE_URL}{alternate.path}" />
+	{/each}
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="Deploybot" />
 	<meta property="og:title" content={title} />

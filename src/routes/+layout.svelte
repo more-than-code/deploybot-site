@@ -1,54 +1,125 @@
 <script lang="ts">
 	// The site layout: header with the lockup, section links, GitHub and Sign in (not on the About page, whose
-	// Get started goes to the same console page, Joe 2026-12-05); footer with the guide and legal links
+	// Get started goes to the same console page, Joe 2026-12-05); links to the other languages; footer with the guide and legal links
 	// and the date the site's content last changed (from git history, scripts/site-updated.mjs).
 	import '../app.css';
 	import type { Snippet } from 'svelte';
 	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
-	import { APP_REPO_URL, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL } from '$lib/site/links';
+	import { APP_REPO_URL, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL, ZH_CN_INSTALL_PATH, ZH_CN_PATH, ZH_TW_INSTALL_PATH, ZH_TW_PATH } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
 
-	const updatedText = new Date(`${SITE_UPDATED}T00:00:00Z`).toLocaleDateString('en-GB', {
-		day: 'numeric',
-		month: 'short',
-		year: 'numeric',
-		timeZone: 'UTC'
-	});
+	let { children, data }: { children: Snippet; data?: { home?: boolean; lang?: 'en' | 'zh-cn' | 'zh-tw'; guide?: boolean } } = $props();
 
-	let { children, data }: { children: Snippet; data?: { home?: boolean } } = $props();
+	const lang = $derived(data?.lang ?? 'en');
+	const updatedText = $derived(
+		new Date(`${SITE_UPDATED}T00:00:00Z`).toLocaleDateString({ en: 'en-GB', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW' }[lang], {
+			day: 'numeric',
+			month: lang === 'en' ? 'short' : 'long',
+			year: 'numeric',
+			timeZone: 'UTC'
+		})
+	);
+
+	// phone: the one section link a phone header has room for, and only on the overview pages (no Sign in there); GitHub too.
+	const EN = {
+		home: '/',
+		skip: 'Skip to content',
+		main: 'Main',
+		site: 'Site',
+		newTab: ' (opens in a new tab)',
+		nav: [
+			{ text: 'See it in action', href: '/#visual-title', phone: false },
+			{ text: 'Use cases', href: '/#uses-title', phone: true },
+			{ text: 'Compare', href: '/#compare-title', phone: false }
+		],
+		signIn: 'Sign in',
+		llms: 'llms.txt (guide for AI agents)',
+		worker: 'Guide: Defect Drainer worker',
+		privacy: 'Privacy',
+		terms: 'Terms',
+		source: 'Site source',
+		updated: 'Updated'
+	};
+	const CN: typeof EN = {
+		home: ZH_CN_PATH,
+		skip: '跳到正文',
+		main: '主导航',
+		site: '网站链接',
+		newTab: '（在新标签页打开）',
+		nav: [
+			{ text: '在中国大陆使用', href: `${ZH_CN_PATH}#region-title`, phone: false },
+			{ text: '安装指南', href: ZH_CN_INSTALL_PATH, phone: false }
+		],
+		signIn: '登录',
+		llms: 'llms.txt（给 AI agent 的指南，英文）',
+		worker: 'Defect Drainer worker 指南（英文）',
+		privacy: '隐私政策（英文）',
+		terms: '服务条款（英文）',
+		source: '网站源码',
+		updated: '更新于'
+	};
+	const TW: typeof EN = {
+		home: ZH_TW_PATH,
+		skip: '跳到主要內容',
+		main: '主選單',
+		site: '網站連結',
+		newTab: '（在新分頁開啟）',
+		nav: [
+			{ text: '開始之前', href: `${ZH_TW_PATH}#region-title`, phone: false },
+			{ text: '安裝指南', href: ZH_TW_INSTALL_PATH, phone: false }
+		],
+		signIn: '登入',
+		llms: 'llms.txt（給 AI agent 的指南，英文）',
+		worker: 'Defect Drainer worker 指南（英文）',
+		privacy: '隱私權政策（英文）',
+		terms: '服務條款（英文）',
+		source: '網站原始碼',
+		updated: '更新於'
+	};
+	const t = $derived({ en: EN, 'zh-cn': CN, 'zh-tw': TW }[lang]);
+	const languages = $derived(
+		[
+			{ key: 'en', text: 'English', href: '/', tag: 'en' },
+			{ key: 'zh-cn', text: '简体', href: data?.guide ? ZH_CN_INSTALL_PATH : ZH_CN_PATH, tag: 'zh-CN' },
+			{ key: 'zh-tw', text: '繁體', href: data?.guide ? ZH_TW_INSTALL_PATH : ZH_TW_PATH, tag: 'zh-TW' }
+		].filter((l) => l.key !== lang)
+	);
 
 	// Same link style as the app-shell footer and the sign-in line.
 	const navLink =
-		'text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+		'text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 	const link =
 		'rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 </script>
 
 <a
 	class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2"
-	href="#content">Skip to content</a
+	href="#content">{t.skip}</a
 >
 <div class="mx-auto flex min-h-dvh w-full min-w-0 max-w-5xl flex-col px-4">
 	<header class="flex items-center justify-between gap-3 py-4">
 		<a
 			class="flex min-w-0 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-			href="/"
+			href={t.home}
 			aria-label="Deploybot"
 		>
 			<img src="/brand/lockup-light.svg" alt="" class="h-6 w-auto dark:hidden" />
 			<img src="/brand/lockup-dark.svg" alt="" class="hidden h-6 w-auto dark:block" />
 		</a>
-		<nav class="flex items-center gap-x-4 text-sm sm:gap-x-5" aria-label="Main">
-			<a class={`${navLink} max-sm:hidden`} href="/#visual-title">See it in action</a>
-			<a class={navLink} href="/#uses-title">Use cases</a>
-			<a class={`${navLink} max-sm:hidden`} href="/#compare-title">Compare</a>
-			<a class={navLink} href={APP_REPO_URL} rel="noopener noreferrer" target="_blank"
-				><GitHubIcon class="size-4" />GitHub<span class="sr-only">{' (opens in a new tab)'}</span></a
+		<nav class="flex items-center gap-x-4 text-sm sm:gap-x-5" aria-label={t.main}>
+			{#each t.nav as item (item.href)}
+				<a class={[navLink, !(item.phone && data?.home) && 'max-sm:hidden']} href={item.href}>{item.text}</a>
+			{/each}
+			<a class={[navLink, !data?.home && 'max-sm:hidden']} href={APP_REPO_URL} rel="noopener noreferrer" target="_blank"
+				><GitHubIcon class="size-4" />GitHub<span class="sr-only">{t.newTab}</span></a
 			>
+			{#each languages as l (l.key)}
+				<a class={navLink} href={l.href} hreflang={l.tag} lang={l.tag}>{l.text}</a>
+			{/each}
 			{#if !data?.home}
 				<a
 					class="bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-9 shrink-0 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-					href={SIGN_IN_URL}>Sign in</a
+					href={SIGN_IN_URL}>{t.signIn}</a
 				>
 			{/if}
 		</nav>
@@ -57,16 +128,16 @@
 		{@render children()}
 	</main>
 	<footer class="text-muted-foreground border-t py-6 text-sm">
-		<nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Site">
-			<a class={link} href="/llms.txt">llms.txt (guide for AI agents)</a>
-			<a class={link} href={DD_WORKER_GUIDE_PATH}>Guide: Defect Drainer worker</a>
-			<a class={link} href="/privacy">Privacy</a>
-			<a class={link} href="/terms">Terms</a>
+		<nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label={t.site}>
+			<a class={link} href="/llms.txt">{t.llms}</a>
+			<a class={link} href={DD_WORKER_GUIDE_PATH}>{t.worker}</a>
+			<a class={link} href="/privacy">{t.privacy}</a>
+			<a class={link} href="/terms">{t.terms}</a>
 			<a class={link} href={GITHUB_URL} rel="noopener noreferrer" target="_blank"
-				>Site source<span class="sr-only">{' (opens in a new tab)'}</span></a
+				>{t.source}<span class="sr-only">{t.newTab}</span></a
 			>
 			<a class={link} href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>
 		</nav>
-		<p class="mt-3">Updated <time datetime={SITE_UPDATED}>{updatedText}</time></p>
+		<p class="mt-3">{t.updated} <time datetime={SITE_UPDATED}>{updatedText}</time></p>
 	</footer>
 </div>

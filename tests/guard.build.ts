@@ -25,7 +25,7 @@ const ALLOWED_OTHER = [
 	GOATCOUNTER_SRC
 ];
 /** Our hosts, https only. api2 and console2 are retired and refused below. */
-const OUR_HOSTS = new Set(['deploybot.dev', 'console.deploybot.dev', 'mcp.deploybot.dev']);
+const OUR_HOSTS = new Set(['deploybot.dev', 'console.deploybot.dev', 'mcp.deploybot.dev', 'api.deploybot.dev']);
 const GITHUB_PREFIX = 'https://github.com/more-than-code/';
 
 type Built = { rel: string; text: string };
@@ -50,7 +50,7 @@ before(() => {
 
 describe('built site guard', () => {
 	test('the expected pages and files exist', () => {
-		for (const rel of ['index.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', '404.html', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
+		for (const rel of ['index.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', 'zh-cn.html', 'zh-cn/install.html', 'zh-tw.html', 'zh-tw/install.html', '404.html', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
 			assert.ok(existsSync(join(BUILD, rel)), rel);
 		}
 		for (const rel of ['manifest.webmanifest', 'favicon.ico', '_redirects', '_headers', 'brand/og-image.png']) {
@@ -76,6 +76,13 @@ describe('built site guard', () => {
 	test('every page loads GoatCounter exactly once', () => {
 		for (const f of built.filter((f) => f.rel.endsWith('.html'))) {
 			assert.equal(f.text.split(GOATCOUNTER_TAG).length - 1, 1, f.rel);
+		}
+	});
+
+	test('the Chinese pages say so in <html lang>; every other page is English', () => {
+		for (const f of built.filter((f) => f.rel.endsWith('.html'))) {
+			const lang = /^zh-cn[./]/.test(f.rel) ? 'zh-CN' : /^zh-tw[./]/.test(f.rel) ? 'zh-TW' : 'en';
+			assert.ok(f.text.includes(`<html lang="${lang}">`), f.rel);
 		}
 	});
 
@@ -109,7 +116,7 @@ describe('built site guard', () => {
 	});
 
 	test('sign-in links go to the console by absolute URL', () => {
-		for (const rel of ['index.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', '404.html']) {
+		for (const rel of ['index.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', 'zh-cn.html', 'zh-cn/install.html', 'zh-tw.html', 'zh-tw/install.html', '404.html']) {
 			const html = file(rel);
 			assert.ok(html.includes('href="https://console.deploybot.dev/signin"'), rel);
 			assert.equal(html.includes('href="/signin"'), false, rel);
@@ -130,13 +137,17 @@ describe('built site guard', () => {
 		}
 	});
 
-	test('sitemap.xml has exactly the four apex URLs; robots.txt names it', () => {
+	test('sitemap.xml has exactly the eight apex URLs; robots.txt names it', () => {
 		const locs = [...file('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
 		assert.deepEqual(locs, [
 			'https://deploybot.dev/',
 			'https://deploybot.dev/guides/defect-drainer-worker',
 			'https://deploybot.dev/privacy',
-			'https://deploybot.dev/terms'
+			'https://deploybot.dev/terms',
+			'https://deploybot.dev/zh-cn',
+			'https://deploybot.dev/zh-cn/install',
+			'https://deploybot.dev/zh-tw',
+			'https://deploybot.dev/zh-tw/install'
 		]);
 		assert.ok(file('robots.txt').split('\n').includes('Sitemap: https://deploybot.dev/sitemap.xml'));
 	});

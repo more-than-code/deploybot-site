@@ -13,6 +13,10 @@ import AboutPage from '../src/routes/+page.svelte';
 import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
+import ZhCnPage from '../src/routes/zh-cn/+page.svelte';
+import ZhCnInstallPage from '../src/routes/zh-cn/install/+page.svelte';
+import ZhTwPage from '../src/routes/zh-tw/+page.svelte';
+import ZhTwInstallPage from '../src/routes/zh-tw/install/+page.svelte';
 import NotFoundPage from '../src/routes/404/+page.svelte';
 import SiteError from '../src/lib/site/SiteError.svelte';
 import { LAST_UPDATED } from '../src/lib/legal/last-updated.ts';
@@ -20,11 +24,16 @@ import {
 	APP_REPO_URL,
 	DD_WORKER_GUIDE_PATH,
 	DD_WORKER_SETUP_URL,
+	ENROL_SERVER_URL,
 	GITHUB_URL,
 	HOST_FILES_GUIDE_URL,
 	SIGN_IN_URL,
 	SITE_URL,
-	SUPPORT_EMAIL
+	SUPPORT_EMAIL,
+	ZH_CN_INSTALL_PATH,
+	ZH_CN_PATH,
+	ZH_TW_INSTALL_PATH,
+	ZH_TW_PATH
 } from '../src/lib/site/links.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -69,7 +78,7 @@ function text(html: string): string {
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, the worker guide, /privacy, /terms and /404, one layout, no endpoints or server loads', () => {
+	test('the route tree: /, the worker guide, /privacy, /terms, the four Chinese pages and /404, one layout, no endpoints or server loads', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.svelte',
 			'src/routes/+layout.ts',
@@ -77,7 +86,11 @@ describe('site pages', () => {
 			'src/routes/404/+page.svelte',
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
 			'src/routes/privacy/+page.svelte',
-			'src/routes/terms/+page.svelte'
+			'src/routes/terms/+page.svelte',
+			'src/routes/zh-cn/+page.svelte',
+			'src/routes/zh-cn/install/+page.svelte',
+			'src/routes/zh-tw/+page.svelte',
+			'src/routes/zh-tw/install/+page.svelte'
 		]);
 	});
 
@@ -149,6 +162,74 @@ describe('site pages', () => {
 		assert.equal(DD_WORKER_SETUP_URL, 'https://github.com/more-than-code/defect-drainer-worker/blob/main/docs/host-setup.md');
 		assert.equal(HOST_FILES_GUIDE_URL, 'https://github.com/more-than-code/bot-agent/blob/main/docs/install.md#host-config-files');
 		assert.equal(DD_WORKER_GUIDE_PATH, '/guides/defect-drainer-worker');
+	});
+
+	test('the Chinese overviews: one h1, both ways in, the Google sign-in need; only the mainland one has the untested note', () => {
+		for (const [page, guide, google, cycle] of [
+			[ZhCnPage, ZH_CN_INSTALL_PATH, '使用 Google 账号登录', '用 Deploybot 做一次变更'],
+			[ZhTwPage, ZH_TW_INSTALL_PATH, '使用 Google 帳號登入', '用 Deploybot 做一次變更']
+		] as const) {
+			const body = render(page).body;
+			assert.equal(body.match(/<h1\b/g)?.length, 1);
+			assert.equal(hrefs(body).filter((href) => href === SIGN_IN_URL).length, 2);
+			assert.ok(hrefs(body).includes(guide));
+			assert.ok(text(body).includes(google), google);
+			assert.ok(body.includes(`<title id="cycle-title">${cycle}</title>`), cycle);
+		}
+		assert.ok(text(render(ZhCnPage).body).includes('还没有在中国大陆的服务器上完整测试过'));
+	});
+
+	test('the Chinese install guides: released commands, the hosted enrol URL, no planned feature', () => {
+		assert.ok(read('static/llms.txt').includes(`enrol server URL ${ENROL_SERVER_URL}`), 'same URL as llms.txt');
+		for (const page of [ZhCnInstallPage, ZhTwInstallPage]) {
+			const body = render(page).body;
+			const words = text(body);
+			assert.equal(body.match(/<h1\b/g)?.length, 1);
+			for (const command of [
+				`./install.sh enroll --server '${ENROL_SERVER_URL}' --runner --approve`,
+				'sha256sum -c SHA256SUMS',
+				'cmp SHA256SUMS ../SHA256SUMS',
+				'./install.sh check --runner',
+				'./install.sh install --runner',
+				'./install.sh upgrade --runner'
+			]) {
+				assert.ok(words.includes(command), command);
+			}
+			for (const id of ['need', 'images']) assert.ok(body.includes(`id="${id}"`), `the overview links to #${id}`);
+		}
+		for (const page of [ZhCnPage, ZhCnInstallPage, ZhTwPage, ZhTwInstallPage]) assert.doesNotMatch(render(page).body, /tailscale|wireguard/i);
+	});
+
+	test('the mainland guide names three registries and its limits; the Traditional one leaves them out and links to it', () => {
+		const cn = text(render(ZhCnInstallPage).body);
+		const tw = render(ZhTwInstallPage).body;
+		for (const host of ['.personal.cr.aliyuncs.com/', 'ccr.ccs.tencentyun.com/', '.myhuaweicloud.com/']) {
+			assert.ok(cn.includes(host), host);
+			assert.equal(text(tw).includes(host), false, host);
+		}
+		assert.ok(cn.includes('还没有在中国大陆的服务器上完整测试过'));
+		assert.ok(cn.includes('the registry could not be checked'), 'the ACR limit (DD 16g5)');
+		assert.ok(hrefs(tw).includes(ZH_CN_INSTALL_PATH));
+	});
+
+	test('the Traditional pages have no Simplified characters, and the Simplified pages no Traditional ones', () => {
+		const simplified = /[这们个来时说对会过还没让为务运镜装载验权证页册码启标签识单网户账号]/;
+		const traditional = /[這們個來時說對會過還沒讓為務運鏡裝載驗權證頁碼啟標籤識單網戶帳號]/;
+		for (const page of [ZhTwPage, ZhTwInstallPage]) assert.equal(text(render(page).body).match(simplified)?.[0], undefined);
+		for (const page of [ZhCnPage, ZhCnInstallPage]) assert.equal(text(render(page).body).match(traditional)?.[0], undefined);
+	});
+
+	test('the layout in Chinese: its own home, header, footer and date, and links to the other languages', () => {
+		const layout = (data: object) => render(SiteLayout, { props: { children: child(), data } }).body;
+		const cn = layout({ lang: 'zh-cn' });
+		for (const href of [ZH_CN_PATH, ZH_CN_INSTALL_PATH, ZH_TW_PATH, '/', SIGN_IN_URL, '/privacy', '/terms']) assert.ok(hrefs(cn).includes(href), href);
+		assert.match(cn, /更新于 <time datetime="[\d-]{10}">\d{4}年\d{1,2}月\d{1,2}日<\/time>/);
+		const tw = layout({ lang: 'zh-tw', guide: true });
+		for (const href of [ZH_TW_PATH, ZH_TW_INSTALL_PATH, ZH_CN_INSTALL_PATH, '/']) assert.ok(hrefs(tw).includes(href), href);
+		assert.match(tw, /更新於 <time datetime="[\d-]{10}">\d{4}年\d{1,2}月\d{1,2}日<\/time>/);
+		const en = layout({});
+		assert.match(en, /<a\b[^>]*href="\/zh-cn"[^>]*lang="zh-CN"[^>]*>简体<\/a>/);
+		assert.match(en, /<a\b[^>]*href="\/zh-tw"[^>]*lang="zh-TW"[^>]*>繁體<\/a>/);
 	});
 
 	test('the About hero carries the pitch; the panels live only in What you get', () => {
