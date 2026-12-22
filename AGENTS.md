@@ -38,6 +38,16 @@ job's coverage step fails otherwise, so place a new folder in the map.
 This repo has no `dev` (Joe, 2026-12-05): every pull request goes into `main`, and each one is a release pull request, so the Project's CI policy (Joe, 2026-12-21) applies like this:
 
 1. CI (`.github/workflows/ci.yml`) runs on pull requests into `main`, pushes to `main` and `workflow_dispatch`, on GitHub-hosted runners only (a public repo never uses the shared self-hosted runner). There is no `dev` for it to skip. Keep its triggers in line with this section.
-2. The author merges the latest `origin/main` into the branch and runs the checks the path map selects before opening the pull request. Pick them like this: list the changed files with `git diff --name-only --no-renames $(git merge-base origin/main HEAD)` (plus any uncommitted ones), find each file's group in `.github/path-gates.json`, and skip a check only when every changed file is in a group that skips it; a file in no group runs every check. Then run `pnpm install --frozen-lockfile` and the selected checks: `check` is `pnpm check`, `test` is `pnpm test`, `build` is `pnpm build && pnpm guard`. Running all of them is always allowed.
-3. The independent review thread, never the author, merges the latest `origin/main` into the branch on its own machine, runs the same selected checks, and approves only if they pass. If `main` moves first, it merges the new `main` in and tests again. It never rebases a pushed branch.
+2. The author merges the latest `origin/main` into the branch and runs the gates its changed paths select before opening the pull request, with Node 22 and pnpm:
+
+   ```bash
+   git fetch origin main && git merge origin/main
+   pin=$(grep -rhoE 'actions/path-gates@[0-9a-f]{40}' .github/workflows | head -n1 | cut -d@ -f2)
+   gates=$(cd "$(mktemp -d)" && pwd -P)/path-gates.mjs
+   curl -fsSL "https://raw.githubusercontent.com/more-than-code/product-kit/$pin/actions/path-gates/index.mjs" -o "$gates"
+   node "$gates" run origin/main
+   ```
+
+   This takes the kit's file at the commit `ci.yml` pins. `run` refuses a branch without the latest `origin/main`, checks the map's coverage, picks the checks with the map on `origin/main`, runs each one's `commands` and stops at the first failure. When the branch changes a command, it prints both versions and runs nothing: read the difference, then add `--accept-commands`. A run that ends without the result table did not pass, whatever its exit code: v0.3.0 does nothing and exits 0 when the file's path goes through a symlink, hence `pwd -P`.
+3. The independent review thread, never the author, merges the latest `origin/main` into the branch on its own machine, runs the same gates, and approves only if they pass. If `main` moves first, it merges the new `main` in and tests again. It never rebases a pushed branch.
 4. No check is required on `main` (no ruleset or branch protection names one).
