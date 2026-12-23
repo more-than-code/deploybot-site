@@ -270,6 +270,15 @@ describe('site pages', () => {
 		}
 	});
 
+	test('the Privacy Policy names both visitor counters, in what we collect and in who processes it', () => {
+		const words = text(render(PrivacyPage).body);
+		const processors = words.slice(words.indexOf('Who processes your data'));
+		for (const name of ['GoatCounter', 'Cloudflare Web Analytics']) {
+			assert.ok(words.slice(0, words.indexOf('How we use it')).includes(name), name);
+			assert.ok(processors.includes(name), name);
+		}
+	});
+
 	test('the site layout has header, main and footer with the sign-in and footer links', () => {
 		const { body } = render(SiteLayout, { props: { children: child() } });
 		for (const tag of ['<header', '<main', '<footer']) assert.ok(body.includes(tag), tag);

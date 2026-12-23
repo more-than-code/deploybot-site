@@ -5,7 +5,8 @@ at the repo root). Read `docs/site.md` first; the release path is `docs/spec-sit
 
 - Every claim on the site, in `static/llms.txt` and in `README.md` must match what Deploybot does in
   its latest release (bot-control-plane `CHANGELOG.md` at the release tag). Leave planned work out.
-- No client JavaScript apart from the GoatCounter page-view script (Joe, 2026-12-13), no colour literals outside the theme tokens, no URL outside our hosts and
+- No client JavaScript in the build apart from the GoatCounter page-view script (Joe, 2026-12-13). Cloudflare adds its Web
+  Analytics script when it serves the live site (Joe, 2026-12-23); the Privacy Policy names both. No colour literals outside the theme tokens, no URL outside our hosts and
   `github.com/more-than-code/` (the tests and `pnpm guard` enforce it).
 - The header's language switch is Product Kit's `LanguageLinks` (`@more-than-code/product-kit-web`, pinned in
   `package.json`). Never copy or patch it here: file the change in the DD project "Product Kit" and adopt the new tag.

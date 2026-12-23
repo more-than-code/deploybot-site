@@ -38,7 +38,11 @@
 		<li>
 			<strong>Site visits.</strong> On deploybot.dev we count page views with GoatCounter: the page
 			address, the referring site, the browser and screen size, and the country worked out from your
-			IP address. GoatCounter sets no cookies and does not keep your IP address.
+			IP address. GoatCounter sets no cookies and does not keep your IP address. We also use
+			Cloudflare Web Analytics, which measures page views and how fast pages load: the page address,
+			the referring site, your country, browser, operating system and type of device. Cloudflare says
+			it uses no cookies or browser storage, and does not fingerprint visitors or track them across
+			websites.
 		</li>
 	</ul>
 	<p>
@@ -72,13 +76,17 @@
 		<li><strong>Google</strong> provides Google sign-in.</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
+			<strong>Cloudflare</strong> delivers deploybot.dev and measures visits to it with Cloudflare Web
+			Analytics.
+		</li>
+		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the
 			env sets, files and credentials those deploys need.
 		</li>
 	</ul>
 	<p>
 		Your data is stored and processed in the United States, which may be outside your country.
-		Google sign-in and GoatCounter may process data in other regions.
+		Google sign-in, GoatCounter and Cloudflare may process data in other regions.
 	</p>
 
 	<h2>How long we keep it</h2>

@@ -15,13 +15,18 @@ the console's copies of these pages are no longer served there and go in a later
 
 SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
 `prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
-time and the browser runs no JavaScript of ours. The one script is GoatCounter page-view counting
+time and the browser runs no JavaScript of ours. The one script in the build is GoatCounter page-view counting
 (Joe, 2026-12-13): `src/app.html` loads GoatCounter's versioned `https://gc.zgo.at/count.v5.js` with its
 published SRI hash (`integrity`, `crossorigin="anonymous"`; DD zavn), so a changed script does not run,
 with site code `deploybot`
 (`https://deploybot.goatcounter.com/count`) on every page; it sets no cookie, and the Privacy Policy
 names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
 `version.json` files SvelteKit still emits. `build/` then holds only HTML, CSS, images and text files.
+
+Cloudflare adds one more counter to the live site: Web Analytics (`https://static.cloudflareinsights.com/beacon.min.js`), switched on
+in the Cloudflare dashboard, not in this repo (Joe, 2026-12-23). `pnpm guard` can't see it. The Privacy Policy describes it from
+Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions, Data origin and collection, Core Web Vitals, read
+2026-12-23); switching it off, or adding another counter, changes the policy too.
 
 - `/` is the landing page (`About.svelte`, `build/index.html`): what Deploybot is worth to a visitor. `/docs` (`Docs.svelte`) has the
   setup and technical basics and links to the documentation in the repos, which it never copies (Joe, 2026-12-23;
