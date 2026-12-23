@@ -101,7 +101,7 @@ Above 640 px everything is in one row; at 640 px and below the row is the brand,
 
 ## The hero's video
 
-The home page's hero has the 65-second pitch video (Joe, 2026-12-23; DD 7uxv): `src/lib/site/PitchVideo.svelte`, files in
+The home page's hero has the 55-second pitch video (Joe, 2026-12-23; DD 7uxv): `src/lib/site/PitchVideo.svelte`, files in
 `static/video/`. It has sound, so it plays only on a click, and it is on the English page only, because the voice is English.
 The whole cover, with our play button on it, is the `<summary>` of a `<details>`, so a click, a tap, Enter or Space anywhere on
 it opens the player, with no JavaScript: a lazy frame that loads only then, `static/video/player/index.html`, whose video has
@@ -110,7 +110,7 @@ browser refuses to start sound by itself, the player opens on the same picture w
 
 Every claim in the film must match the latest release, like the rest of the page; when one stops being true, change the film
 and the text under it. Browsers and Cloudflare keep a video file for hours, so a changed film gets a new file name
-(`pitch-3.mp4`). The film's first frame is the cover picture, a full scene, so play starts without a jump: a new cover
+(`pitch-4.mp4`). The film's first frame is the cover picture, a full scene, so play starts without a jump: a new cover
 means a new opening. The play button lies on the cover's empty left side, with the length, and shows on the first screen at
 1280x800. The voice is synthesized with Kokoro (open weights, Apache 2.0); the music and effects are our own.
 
