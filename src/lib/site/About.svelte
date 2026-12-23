@@ -20,6 +20,7 @@
 	import ComponentsDiagram from './ComponentsDiagram.svelte';
 	import HeroCycle from './HeroCycle.svelte';
 	import PitchDiagram from './PitchDiagram.svelte';
+	import PitchVideo from './PitchVideo.svelte';
 
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 	const primaryButton = `bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium ${focus}`;
@@ -279,7 +280,9 @@
 		</div>
 		<p class="text-muted-foreground mt-3 text-sm">Agent for Linux amd64 and arm64 · Open source</p>
 	</div>
-	<HeroCycle />
+	<!-- On phones the video comes before the ring, near the first screen. -->
+	<div class="min-w-0 max-lg:order-1"><HeroCycle /></div>
+	<PitchVideo />
 </section>
 
 <section class="py-8" aria-labelledby="flow-title">
