@@ -31,6 +31,7 @@
 		menu: 'Menu',
 		github: 'Deploybot on GitHub',
 		signIn: 'Sign in',
+		docs: 'Docs',
 		llms: 'llms.txt (guide for AI agents)',
 		worker: 'Guide: Defect Drainer worker',
 		privacy: 'Privacy',
@@ -52,6 +53,7 @@
 		menu: '菜单',
 		github: 'Deploybot on GitHub',
 		signIn: '登录',
+		docs: '文档（英文）',
 		llms: 'llms.txt（给 AI agent 的指南，英文）',
 		worker: 'Defect Drainer worker 指南（英文）',
 		privacy: '隐私政策（英文）',
@@ -73,6 +75,7 @@
 		menu: '選單',
 		github: 'Deploybot on GitHub',
 		signIn: '登入',
+		docs: '文件（英文）',
 		llms: 'llms.txt（給 AI agent 的指南，英文）',
 		worker: 'Defect Drainer worker 指南（英文）',
 		privacy: '隱私權政策（英文）',
@@ -161,6 +164,7 @@
 	</main>
 	<footer class="text-muted-foreground mx-auto w-[calc(100%-2rem)] max-w-[62rem] border-t py-6 text-sm">
 		<nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label={t.site}>
+			<a class={link} href={DOCS_PATH}>{t.docs}</a>
 			<a class={link} href="/llms.txt">{t.llms}</a>
 			<a class={link} href={DD_WORKER_GUIDE_PATH}>{t.worker}</a>
 			<a class={link} href="/privacy">{t.privacy}</a>

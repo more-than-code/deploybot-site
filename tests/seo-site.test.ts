@@ -119,7 +119,12 @@ describe('SEO site', () => {
 			assert.equal(meta(head, 'og:image:width'), '1200');
 			assert.equal(meta(head, 'og:image:height'), '630');
 			assert.ok(meta(head, 'og:image:alt'), `${expected.url}: og:image:alt`);
+			assert.equal(meta(head, 'og:image:type'), 'image/png');
 			assert.equal(meta(head, 'twitter:card'), 'summary_large_image');
+			assert.equal(meta(head, 'twitter:title'), expected.title);
+			assert.equal(meta(head, 'twitter:description'), expected.description);
+			assert.equal(meta(head, 'twitter:image'), 'https://deploybot.dev/brand/og-image.png');
+			assert.equal(meta(head, 'twitter:image:alt'), meta(head, 'og:image:alt'));
 			assert.equal(meta(head, 'robots'), undefined, `${expected.url}: no robots meta`);
 		}
 	});
