@@ -1,32 +1,28 @@
 <script lang="ts">
-	// The pitch video in the hero: 65 seconds, with sound, so it plays only when the visitor presses play. CSS only,
-	// like the rest of the site. The cover picture and our play button lie over the waiting video, so every browser
-	// shows the same thing (Safari greys a waiting video and draws its own button on it); a click goes through to the
-	// video, and the cover goes away once it plays. How it works and how to change the film: docs/site.md, "The hero's video".
+	// The pitch video in the hero: 65 seconds, with sound, so it plays only when the visitor asks. HTML and CSS only, like
+	// the rest of the site. The whole cover is the <summary> of a <details>, so a click, a tap, Enter and Space all work
+	// alike in every browser. Opening it shows a lazy frame, which loads only then: static/video/player/index.html, whose video
+	// plays at once, with the browser's own controls. How it works and how to change the film: docs/site.md, "The hero's video".
 </script>
 
 <div class="mt-2 min-w-0 lg:col-span-2">
-	<div data-hero-picture class="player bg-card relative isolate overflow-hidden rounded-xl border">
-		<!-- Every line the voice speaks is also on screen, and the text below repeats it, so there is no caption track. -->
-		<!-- preload="metadata": with "none", Chrome ignores a click on the picture and its play button. -->
-		<!-- svelte-ignore a11y_media_has_caption -->
-		<video
-			class="absolute inset-0 size-full"
-			controls
-			playsinline
-			preload="metadata"
-			width="1920"
-			height="1080"
-			poster="/video/pitch-2-cover.webp"
-			aria-label="Why let AI deploy with Deploybot, in about a minute"
+	<!-- Every line the voice speaks is also on screen, and the text below repeats it, so there is no caption track. -->
+	<details data-hero-picture class="player bg-card relative isolate overflow-hidden rounded-xl border">
+		<summary class="cover focus-visible:outline-ring focus-visible:outline-3 focus-visible:-outline-offset-4">
+			<span class="play"
+				><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 8v84l70-42z" /></svg><span
+					>Watch<span class="max-sm:sr-only">{' the video'}</span></span
+				><span class="length">1:05</span></span
+			>
+		</summary>
+		<iframe
+			title="Why let AI deploy with Deploybot, in about a minute"
 			aria-describedby="video-text"
-		>
-			<source src="/video/pitch-2.mp4" type="video/mp4" />
-		</video>
-		<div class="cover" aria-hidden="true">
-			<span class="play"><svg viewBox="0 0 100 100"><path d="M22 8v84l70-42z" /></svg><span>Watch<span class="max-sm:hidden">{' the video'}</span></span><span class="length">1:05</span></span>
-		</div>
-	</div>
+			loading="lazy"
+			allow="autoplay; fullscreen; picture-in-picture"
+			src="/video/player/"
+		></iframe>
+	</details>
 	<details class="mt-3 max-[641px]:mt-0">
 		<summary
 			class="text-primary focus-visible:outline-ring cursor-pointer text-sm font-medium max-[641px]:py-3 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -47,47 +43,35 @@
 <style>
 	.player {
 		aspect-ratio: 16 / 9;
-		color-scheme: light; /* the film is light in both themes, and so are the player's controls */
+		color-scheme: light; /* the film is light in both themes */
+	}
+	/* The cover, also behind the frame while it loads, so nothing flashes. */
+	.player,
+	.cover {
+		background: url('/video/pitch-2-cover.webp') center / cover;
 	}
 	.cover {
+		position: absolute;
+		inset: 0;
+		cursor: pointer;
+		list-style: none;
+	}
+	.cover::-webkit-details-marker {
 		display: none;
 	}
-	/* The endless delay keeps the cover away when the video is paused later. */
-	@supports selector(:has(video:playing)) {
-		.cover {
-			display: block;
-			position: absolute;
-			inset: 0;
-			z-index: 1;
-			background: url('/video/pitch-2-cover.webp') center / cover;
-			pointer-events: none;
-			transition: visibility 0s 1000000s;
-		}
-		/* The bottom strip takes the clicks meant for controls nobody can see yet. */
-		.cover::after {
-			content: '';
-			position: absolute;
-			inset: auto 0 0;
-			height: min(20%, 4rem);
-			pointer-events: auto;
-		}
-		.player:has(video:playing) .cover {
-			visibility: hidden;
-			transition: none;
-		}
-		/* A keyboard user sees the video's own controls, and where the focus is. */
-		.player:has(video:focus-visible) .cover {
-			z-index: -1;
-		}
+	.player[open] .cover {
+		display: none;
 	}
-	/* Chrome and Edge, known by -webkit-app-region: on a touch screen a tap on the video doesn't play it, so there the
-	   poster, the same picture, shows with the browser's own play button. */
-	@supports (-webkit-app-region: none) {
-		@media (any-pointer: coarse) {
-			.cover {
-				z-index: -1;
-			}
-		}
+	iframe {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+	/* Never laid out while the cover shows, so the lazy frame can't load, and can't play, before the visitor asks. */
+	.player:not([open]) iframe {
+		display: none;
 	}
 	/* Under the headline of the cover picture, so it is on the first screen and covers nothing. */
 	.play {

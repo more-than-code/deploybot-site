@@ -103,9 +103,10 @@ Above 640 px everything is in one row; at 640 px and below the row is the brand,
 
 The home page's hero has the 65-second pitch video (Joe, 2026-12-23; DD 7uxv): `src/lib/site/PitchVideo.svelte`, files in
 `static/video/`. It has sound, so it plays only on a click, and it is on the English page only, because the voice is English.
-The cover picture and our play button lie over the waiting video so every browser looks the same: clicks go through the cover,
-`video:playing` hides it, and it stays away after a pause. With keyboard focus, on touch screens in Chrome and Edge, and in
-browsers without `:playing`, the browser's own controls show over the poster, which is the same picture.
+The whole cover, with our play button on it, is the `<summary>` of a `<details>`, so a click, a tap, Enter or Space anywhere on
+it opens the player, with no JavaScript: a lazy frame that loads only then, `static/video/player/index.html`, whose video has
+`autoplay` and the browser's own controls. `static/_headers` lets only our own pages frame it. (A cover laid over a plain `<video>` was not enough: Chrome ignores a tap on a waiting video.) Where a
+browser refuses to start sound by itself, the player opens on the same picture with that browser's own play button.
 
 Every claim in the film must match the latest release, like the rest of the page; when one stops being true, change the film
 and the text under it. Browsers and Cloudflare keep a video file for hours, so a changed film gets a new file name

@@ -30,6 +30,8 @@ const GITHUB_PREFIX = 'https://github.com/more-than-code/';
 
 type Built = { rel: string; text: string };
 let built: Built[] = [];
+/** The site's pages: every HTML file but the frame that plays the pitch video. */
+let pages: Built[] = [];
 
 function walk(dir: string): string[] {
 	return readdirSync(dir).flatMap((name) => {
@@ -46,6 +48,7 @@ before(() => {
 		rel: relative(BUILD, path),
 		text: BINARY.test(path) ? '' : readFileSync(path, 'utf8')
 	}));
+	pages = built.filter((f) => f.rel.endsWith('.html') && f.rel !== 'video/player/index.html');
 });
 
 describe('built site guard', () => {
@@ -74,20 +77,20 @@ describe('built site guard', () => {
 	});
 
 	test('every page loads GoatCounter exactly once', () => {
-		for (const f of built.filter((f) => f.rel.endsWith('.html'))) {
+		for (const f of pages) {
 			assert.equal(f.text.split(GOATCOUNTER_TAG).length - 1, 1, f.rel);
 		}
 	});
 
 	test('the Chinese pages say so in <html lang>; every other page is English', () => {
-		for (const f of built.filter((f) => f.rel.endsWith('.html'))) {
+		for (const f of pages) {
 			const lang = /^zh-cn[./]/.test(f.rel) ? 'zh-CN' : /^zh-tw[./]/.test(f.rel) ? 'zh-TW' : 'en';
 			assert.ok(f.text.includes(`<html lang="${lang}">`), f.rel);
 		}
 	});
 
 	test('no noindex and no robots meta in any page', () => {
-		for (const f of built.filter((f) => f.rel.endsWith('.html'))) {
+		for (const f of pages) {
 			assert.doesNotMatch(f.text, /<meta[^>]*name="robots"/i, f.rel);
 			assert.equal(f.text.includes('noindex'), false, f.rel);
 		}
@@ -137,26 +140,32 @@ describe('built site guard', () => {
 		}
 	});
 
-	test('the hero has the pitch video: it waits for a click, its files exist, and its cover lets clicks through', () => {
-		const videos = file('index.html').match(/<video\b[\s\S]*?<\/video>/g) ?? [];
-		assert.equal(videos.length, 1);
-		const video = videos[0] ?? '';
-		assert.match(video, /^<video[^>]*\bcontrols\b/);
-		assert.doesNotMatch(video, /autoplay/);
-		assert.match(video, /preload="metadata"/);
-		assert.match(video, /aria-describedby="video-text"/);
+	test('the hero has the pitch video: the whole cover is one control that opens the player, and nothing plays before that', () => {
+		const html = file('index.html');
+		const hero = html.slice(html.indexOf('<h1'), html.indexOf('<section id="value"'));
+		const player = hero.match(/<details data-hero-picture[\s\S]*?<\/details>/)?.[0] ?? '';
+		// A summary takes a click, a tap, Enter and Space in every browser; a cover laid over a <video> did not on touch.
+		assert.match(player, /^<details(?![^>]*\bopen\b)[^>]*>\s*(<!--[^>]*-->)*\s*<summary\b/);
+		assert.match(player.match(/<summary[\s\S]*<\/summary>/)?.[0] ?? '', /class="play[ "][\s\S]*Watch[\s\S]* the video[\s\S]*1:05/);
+		const frame = player.match(/<iframe\b[^>]*>/)?.[0] ?? '';
+		assert.match(frame, /loading="lazy"/, 'loads only when shown');
+		assert.match(frame, /allow="autoplay; fullscreen/);
+		assert.match(frame, /aria-describedby="video-text"/);
+		assert.match(frame, /src="\/video\/player\/"/);
+		const page = file('video/player/index.html');
+		const video = page.match(/<video\b[^>]*>/)?.[0] ?? '';
+		for (const attr of ['controls', 'autoplay', 'playsinline']) assert.match(video, new RegExp(`\\s${attr}\\s`));
+		assert.match(page, /<meta name="robots" content="noindex" \/>/);
 		const files = [...video.matchAll(/(?:src|poster)="\/([^"]+)"/g)].map((m) => m[1] ?? '');
 		assert.equal(files.length, 2);
 		for (const rel of files) assert.ok(existsSync(join(BUILD, rel)), rel);
-		// One picture in the hero, and one play button over it.
-		const html = file('index.html');
-		const hero = html.slice(html.indexOf('<h1'), html.indexOf('<section id="value"'));
+		// One picture in the hero, one play button on it, and no video outside the frame.
 		assert.equal(hero.match(/data-hero-picture/g)?.length, 1);
-		assert.equal(hero.match(/<(video|iframe|figure|img|svg)\b/g)?.length, 2, 'the video and its play icon');
+		assert.equal(hero.match(/<(video|iframe|figure|img|svg)\b/g)?.length, 2, 'the frame and its play icon');
 		assert.equal(hero.match(/class="play[ "]/g)?.length, 1);
 		const css = built.filter((f) => f.rel.endsWith('.css')).map((f) => f.text).join('');
-		assert.match(css, /\.cover[^{}]*\{[^}]*pointer-events:\s*none/, 'clicks reach the video');
-		assert.match(css, /:has\(video[^{}]*:playing\)[^{}]*\.cover[^{}]*\{[^}]*visibility:\s*hidden/, 'the cover goes away');
+		assert.match(css, /\.cover[^{}]*\{[^}]*position:\s*absolute;\s*inset:\s*0/, 'the control covers the whole picture');
+		assert.match(css, /\.player[^{}]*:not\(\[open\]\)[^{}]*iframe[^{}]*\{[^}]*display:\s*none/, 'the closed frame never loads');
 	});
 
 	test('every page has the family header: brand, page links, GitHub, one Sign in button and the same links in Menu', () => {
@@ -164,7 +173,6 @@ describe('built site guard', () => {
 		const GITHUB = 'https://github.com/more-than-code/bot-control-plane';
 		const SIGN_IN = 'https://console.deploybot.dev/signin';
 		const links = (html: string) => [...html.matchAll(/<a\b[^>]*?\bhref="([^"]*)"/g)].map((m) => m[1] ?? '');
-		const pages = built.filter((f) => f.rel.endsWith('.html'));
 		assert.equal(pages.length, 10);
 		for (const f of pages) {
 			const zh = f.rel.match(/^zh-(cn|tw)/)?.[0];
@@ -237,7 +245,7 @@ describe('built site guard', () => {
 		);
 	});
 
-	test('_headers: security headers on every path, llms.txt as text, noindex on /404 and the pages.dev hosts only', () => {
+	test('_headers: security headers on every path, only our own page may frame the player, llms.txt as text, noindex on /404 and the pages.dev hosts only', () => {
 		assert.equal(
 			file('_headers'),
 			[
@@ -245,6 +253,10 @@ describe('built site guard', () => {
 				'  X-Content-Type-Options: nosniff',
 				'  X-Frame-Options: DENY',
 				'  Referrer-Policy: no-referrer',
+				'',
+				'/video/player/',
+				'  ! X-Frame-Options',
+				'  X-Frame-Options: SAMEORIGIN',
 				'',
 				'/llms.txt',
 				'  Content-Type: text/plain; charset=utf-8',

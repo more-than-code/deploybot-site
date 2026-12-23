@@ -50,7 +50,7 @@ describe('landing page', () => {
 		assert.deepEqual([...hero.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start', '/docs#agent']);
 		assert.ok(text(hero).includes('For Linux servers. Early access.'), 'what to know before starting');
 		assert.deepEqual([...section('start').matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start'], 'the closing band');
-		assert.ok(hero.indexOf('<video') > hero.indexOf('/docs#agent'), 'the video is under the actions');
+		assert.ok(hero.indexOf('data-hero-picture') > hero.indexOf('/docs#agent'), 'the video is under the actions');
 	});
 
 	test('no commands, addresses, part names or tool jargon: those are on /docs', () => {
