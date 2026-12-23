@@ -47,7 +47,7 @@ export type AboutCopy = {
 export const ABOUT_EN: AboutCopy = {
 	title: ['Let AI run your servers, without the keys.'],
 	pitch:
-		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, and never holds your server keys, the logins that open everything on a server.',
+		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, without your server keys, the logins that open everything on a server.',
 	start: { text: 'Get started', href: `${DOCS_PATH}#start` },
 	agent: { text: 'Connect your AI agent', href: `${DOCS_PATH}#agent` },
 	needs: 'For Linux servers. Early access.',
@@ -111,7 +111,7 @@ export const ABOUT_EN: AboutCopy = {
 			},
 			{
 				title: 'A small team that shares servers',
-				body: 'Each person and each project gets only the access it needs, with a record of every change.'
+				body: 'Each person and each project gets only the access it needs, with a record of every change made through Deploybot.'
 			}
 		],
 		note: 'It suits you best when your app is already a container image: a packaged copy that is ready to run. Deploybot runs what you have built; it does not build your code.'
@@ -129,7 +129,7 @@ export const ABOUT_EN: AboutCopy = {
 		cannot: {
 			title: "It can't",
 			items: [
-				'Open a command line on your server',
+				'Open a command line on your server through Deploybot',
 				'Approve a new server, or change who has access',
 				'Do more than your own role allows'
 			]

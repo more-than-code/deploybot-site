@@ -7,7 +7,7 @@ import { ZH_CN_INSTALL_PATH, ZH_TW_INSTALL_PATH } from './links.ts';
 
 export const ABOUT_CN: AboutCopy = {
 	title: ['让 AI 管理你的', '服务器，', '不用交出', '密钥。'],
-	pitch: '你的 AI agent 已经会写代码了。有了 Deploybot，它还能帮你上线：你说一声，它就部署到你自己的服务器上，而且始终拿不到服务器的密钥，也就是能打开服务器上一切的登录凭证。',
+	pitch: '你的 AI agent 已经会写代码了。有了 Deploybot，它还能帮你上线：你说一声，它就部署到你自己的服务器上，不需要服务器的密钥，也就是能打开服务器上一切的登录凭证。',
 	start: { text: '开始使用', href: ZH_CN_INSTALL_PATH },
 	agent: { text: '连接你的 AI agent', href: `${ZH_CN_INSTALL_PATH}#connect` },
 	needs: '适用于 Linux 服务器，目前是早期试用阶段。',
@@ -16,7 +16,7 @@ export const ABOUT_CN: AboutCopy = {
 		ready: ['代码写好了', '测试通过了'],
 		deploy: '部署上线',
 		before: { title: '现在', who: '等你动手', line: '交出密钥不放心，只好每次自己来。' },
-		after: { title: '有了 Deploybot', line: '你说一声就行，密钥仍在你手里。' },
+		after: { title: '有了 Deploybot', line: '你说一声就行，不用交出密钥。' },
 		note: '示意图。'
 	},
 	value: {
@@ -67,7 +67,7 @@ export const ABOUT_CN: AboutCopy = {
 		title: '适合谁用',
 		cards: [
 			{ title: '家里或云上有一台服务器的你', body: '把部署的活交给 agent，服务器仍由你掌控，也不需要对公网开放端口。' },
-			{ title: '共用服务器的小团队', body: '每个人、每个项目只有自己需要的权限，每次变更都有记录。' }
+			{ title: '共用服务器的小团队', body: '每个人、每个项目只有自己需要的权限，通过 Deploybot 做的每次变更都有记录。' }
 		],
 		note: '如果你的应用已经打包成容器镜像（打包好、可以直接运行的应用），用起来最合适。Deploybot 运行你构建好的东西，不负责构建代码。'
 	},
@@ -85,7 +85,7 @@ export const ABOUT_CN: AboutCopy = {
 	limits: {
 		title: '你的 agent 能做什么，不能做什么',
 		can: { title: '能', items: ['部署、重启、停止和回滚你的应用', '查看日志和健康状态，帮你找问题', '需要密码或文件时，请你来提供'] },
-		cannot: { title: '不能', items: ['在你的服务器上打开命令行', '批准新服务器，或更改谁有访问权限', '做超出你角色权限的事'] },
+		cannot: { title: '不能', items: ['通过 Deploybot 在你的服务器上打开命令行', '批准新服务器，或更改谁有访问权限', '做超出你角色权限的事'] },
 		link: 'Deploybot 如何保证安全（英文）'
 	},
 	source: {
@@ -98,7 +98,7 @@ export const ABOUT_CN: AboutCopy = {
 
 export const ABOUT_TW: AboutCopy = {
 	title: ['讓 AI 管理你的', '伺服器，', '不必交出', '金鑰。'],
-	pitch: '你的 AI agent 已經會寫程式了。有了 Deploybot，它還能幫你上線：你說一聲，它就部署到你自己的伺服器上，而且始終拿不到伺服器的金鑰，也就是能打開伺服器上一切的登入憑證。',
+	pitch: '你的 AI agent 已經會寫程式了。有了 Deploybot，它還能幫你上線：你說一聲，它就部署到你自己的伺服器上，不需要伺服器的金鑰，也就是能打開伺服器上一切的登入憑證。',
 	start: { text: '開始使用', href: ZH_TW_INSTALL_PATH },
 	agent: { text: '連接你的 AI agent', href: `${ZH_TW_INSTALL_PATH}#connect` },
 	needs: '適用於 Linux 伺服器，目前是搶先體驗階段。',
@@ -107,7 +107,7 @@ export const ABOUT_TW: AboutCopy = {
 		ready: ['程式碼寫好了', '測試通過了'],
 		deploy: '部署上線',
 		before: { title: '現在', who: '等你動手', line: '交出金鑰不放心，只好每次自己來。' },
-		after: { title: '有了 Deploybot', line: '你說一聲就行，金鑰仍在你手上。' },
+		after: { title: '有了 Deploybot', line: '你說一聲就行，不必交出金鑰。' },
 		note: '示意圖。'
 	},
 	value: {
@@ -158,7 +158,7 @@ export const ABOUT_TW: AboutCopy = {
 		title: '適合誰用',
 		cards: [
 			{ title: '家裡或雲端有一台伺服器的你', body: '把部署工作交給 agent，伺服器仍由你掌控，也不必對外開放連接埠。' },
-			{ title: '共用伺服器的小團隊', body: '每個人、每個專案只有自己需要的權限，每次變更都有紀錄。' }
+			{ title: '共用伺服器的小團隊', body: '每個人、每個專案只有自己需要的權限，透過 Deploybot 做的每次變更都有紀錄。' }
 		],
 		note: '如果你的應用程式已經打包成容器映像檔（打包好、可以直接執行的應用程式），用起來最合適。Deploybot 執行你建置好的東西，不負責建置程式碼。'
 	},
@@ -176,7 +176,7 @@ export const ABOUT_TW: AboutCopy = {
 	limits: {
 		title: '你的 agent 能做什麼，不能做什麼',
 		can: { title: '能', items: ['部署、重新啟動、停止和還原你的應用程式', '查看日誌和健康狀態，幫你找問題', '需要密碼或檔案時，請你提供'] },
-		cannot: { title: '不能', items: ['在你的伺服器上開啟命令列', '核准新的伺服器，或更改誰有存取權限', '做超出你角色權限的事'] },
+		cannot: { title: '不能', items: ['透過 Deploybot 在你的伺服器上開啟命令列', '核准新的伺服器，或更改誰有存取權限', '做超出你角色權限的事'] },
 		link: 'Deploybot 如何確保安全（英文）'
 	},
 	source: {

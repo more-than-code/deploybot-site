@@ -46,7 +46,7 @@ describe('landing page', () => {
 		assert.equal(body.match(/<h1\b/g)?.length, 1);
 		const hero = body.slice(0, body.indexOf('<section id="value"'));
 		assert.match(hero, /<h1\b[^>]*>\s*Let AI run your servers, without the keys\.\s*<\/h1>/);
-		assert.ok(text(hero).includes('it deploys to your own servers when you ask, and never holds your server keys, the logins that open everything on a server.'));
+		assert.ok(text(hero).includes('it deploys to your own servers when you ask, without your server keys, the logins that open everything on a server.'));
 		assert.deepEqual([...hero.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start', '/docs#agent']);
 		assert.ok(text(hero).includes('For Linux servers. Early access.'), 'what to know before starting');
 		assert.deepEqual([...section('start').matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start'], 'the closing band');

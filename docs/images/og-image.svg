@@ -9,7 +9,7 @@
   </g>
   <g fill="#566070" font-size="31">
     <text x="90" y="412">Ask your AI agent. It deploys to your own servers,</text>
-    <text x="90" y="454">and never holds your server keys.</text>
+    <text x="90" y="454">without your server keys.</text>
   </g>
   <g font-size="26" font-weight="500">
     <rect x="90" y="500" width="320" height="58" rx="14" fill="#2F509C"/>

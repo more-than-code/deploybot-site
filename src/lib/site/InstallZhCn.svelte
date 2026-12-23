@@ -61,8 +61,8 @@ docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
 		或者超时，host 连不上服务端，后面的步骤也不会成功。
 	</p>
 
-	<h2 id="agent">让 AI agent 来装</h2>
-	<p>除了批准 host，其他步骤都可以交给你的 AI agent。它需要能用 SSH 或终端访问这台 host。把 <code>&lt;host&gt;</code> 和 <code>&lt;slug&gt;</code> 换成你自己的，再发给它：</p>
+	<h2 id="agent">请 AI agent 帮你装</h2>
+	<p>让你的 AI agent 带着你做：它准备好每条命令，你在 host 上运行，最后由你批准 host。如果你愿意，也可以让它用你自己的 SSH 来运行这些命令，只用于这次安装，Deploybot 不会得到这个访问权限。把 <code>&lt;host&gt;</code> 和 <code>&lt;slug&gt;</code> 换成你自己的，再发给它：</p>
 	<pre class="select-all"><code>{INSTALL_PROMPT_CN}</code></pre>
 	<p>想自己动手，就继续往下看。</p>
 

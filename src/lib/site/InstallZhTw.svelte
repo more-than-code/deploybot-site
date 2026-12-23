@@ -34,9 +34,9 @@ curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z
 		443 連接埠。
 	</p>
 
-	<h2 id="agent">讓 AI agent 來安裝</h2>
+	<h2 id="agent">請 AI agent 協助安裝</h2>
 	<p>
-		除了核准 host，其他步驟都可以交給你的 AI agent。它需要能用 SSH 或終端機存取這台 host。把 <code>&lt;host&gt;</code> 和
+		讓你的 AI agent 帶著你做：它準備好每個指令，你在 host 上執行，最後由你核准 host。如果你願意，也可以讓它用你自己的 SSH 執行這些指令，只用於這次安裝，Deploybot 不會得到這個存取權限。把 <code>&lt;host&gt;</code> 和
 		<code>&lt;slug&gt;</code> 換成你自己的，再傳給它：
 	</p>
 	<pre class="select-all"><code>{INSTALL_PROMPT_TW}</code></pre>

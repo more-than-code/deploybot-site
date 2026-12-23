@@ -114,7 +114,8 @@
 				<img src="/brand/lockup-light.svg" alt="" class="h-7 w-auto max-[359px]:h-6 dark:hidden" />
 				<img src="/brand/lockup-dark.svg" alt="" class="hidden h-7 w-auto max-[359px]:h-6 dark:block" />
 			</a>
-			<div class="flex items-center gap-2 min-[641px]:gap-5">
+			<!-- The Chinese row is longer: closer together just above the phone boundary, so it does not squeeze the logo. -->
+			<div class={['flex items-center gap-2', lang === 'en' ? 'min-[641px]:gap-5' : 'min-[641px]:gap-1.5 min-[705px]:gap-5']}>
 				{#each t.nav as item (item.href)}
 					<a class={rowLink} href={item.href}>{item.text}</a>
 				{/each}
