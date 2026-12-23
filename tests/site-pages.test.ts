@@ -176,7 +176,8 @@ describe('site pages', () => {
 		] as const) {
 			const body = render(page).body;
 			assert.equal(body.match(/<h1\b/g)?.length, 1);
-			for (const href of [guide, `${guide}#connect`]) assert.equal(hrefs(body).filter((h) => h === href).length, 2, href);
+			assert.equal(hrefs(body).filter((h) => h === guide).length, 2, 'the hero and the closing band');
+			assert.equal(hrefs(body).filter((h) => h === `${guide}#connect`).length, 1, 'the hero');
 			assert.ok(text(body).includes(google), google);
 			// The landing page's sections, with what to know about the region after fit; no video, whose voice is English.
 			const ids = (html: string) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);

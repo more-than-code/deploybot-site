@@ -3,6 +3,10 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
 
+/video/player/
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 

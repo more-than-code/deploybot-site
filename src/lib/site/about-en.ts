@@ -7,9 +7,11 @@ export type AboutCopy = {
 	/** The heading in parts that never break inside, so a phone doesn't split a Chinese word; one part in English. */
 	title: string[];
 	pitch: string;
-	/** The two buttons, in the hero and the closing band. */
+	/** The hero's two buttons; the closing band repeats the first. */
 	start: { text: string; href: string };
 	agent: { text: string; href: string };
+	/** Beside the buttons: what a visitor must know before starting. The Terms describe the early access period. */
+	needs: string;
 	/** The pitch video has an English voice, so only the English page shows it. */
 	video: boolean;
 	value: {
@@ -39,12 +41,13 @@ export const ABOUT_EN: AboutCopy = {
 		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, and never holds your server keys.',
 	start: { text: 'Get started', href: `${DOCS_PATH}#start` },
 	agent: { text: 'Connect your AI agent', href: `${DOCS_PATH}#agent` },
+	needs: 'For Linux servers. Early access.',
 	video: true,
 	value: {
 		title: 'What Deploybot does for you',
 		ship: {
 			title: 'Ship by asking',
-			body: 'Ask your agent for the new version. It deploys it to your server and tells you how it went.',
+			body: 'Ask your agent for the new version. It plans the change, deploys it to your server and tells you how it went.',
 			ask: 'Ship the new version.',
 			done: 'Done. It is live and healthy.'
 		},
@@ -74,7 +77,7 @@ export const ABOUT_EN: AboutCopy = {
 				title: 'Add a server',
 				body: 'At home or in the cloud. You approve it from your phone.'
 			},
-			{ title: 'Choose what may run', body: 'List the apps you want on it. Anything else is refused.' },
+			{ title: 'Choose your apps', body: 'Pick the apps this server may run. You can add more later.' },
 			{
 				title: 'Ask your agent',
 				body: 'Deploy, restart or undo from your chat, or in your browser.'
@@ -82,11 +85,11 @@ export const ABOUT_EN: AboutCopy = {
 		],
 		picture: {
 			label:
-				'You work in your AI agent or your browser. Both sign in to Deploybot as you. Deploybot runs the apps on your list on your own servers.',
+				'You work in your AI agent or your browser. Both sign in to Deploybot as you. Deploybot runs the apps you chose on your own servers.',
 			agent: { title: 'Your AI agent', body: 'you ask in chat' },
 			browser: { title: 'Your browser', body: 'you see and decide' },
 			signedIn: 'signed in as you',
-			middle: 'checks your role and your list',
+			middle: 'checks what you may do',
 			runs: 'runs your apps',
 			servers: { title: 'Your servers', body: 'at home, rented or in the cloud' }
 		}

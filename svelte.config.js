@@ -11,7 +11,11 @@ const config = {
 		paths: { relative: false },
 		prerender: {
 			// /404 is linked from nowhere; list it so it is emitted as build/404.html.
-			entries: ['*', '/404']
+			entries: ['*', '/404'],
+			// The pitch video's frame is static/video/player/index.html, which the crawler can't find by its folder's address.
+			handleHttpError: ({ path, message }) => {
+				if (path !== '/video/player/') throw new Error(message);
+			}
 		}
 	}
 };
