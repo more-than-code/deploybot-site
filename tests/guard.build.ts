@@ -7,7 +7,7 @@ import { before, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const BUILD = fileURLToPath(new URL('../build', import.meta.url));
-const BINARY = /\.(png|webp|ico)$/i;
+const BINARY = /\.(png|webp|ico|mp4)$/i;
 
 /** GoatCounter page-view counting (Joe, 2026-12-13): the one script any page may load. */
 const GOATCOUNTER_ENDPOINT = 'https://deploybot.goatcounter.com/count';
@@ -135,6 +135,22 @@ describe('built site guard', () => {
 		for (const href of notFound.match(/(?:href|src)="([^"]+)"/g) ?? []) {
 			assert.doesNotMatch(href, /="\.\.?\//, href);
 		}
+	});
+
+	test('the hero has the pitch video: it waits for a click, its files exist, and its cover lets clicks through', () => {
+		const videos = file('index.html').match(/<video\b[\s\S]*?<\/video>/g) ?? [];
+		assert.equal(videos.length, 1);
+		const video = videos[0] ?? '';
+		assert.match(video, /^<video[^>]*\bcontrols\b/);
+		assert.doesNotMatch(video, /autoplay/);
+		assert.match(video, /preload="metadata"/);
+		assert.match(video, /aria-describedby="video-text"/);
+		const files = [...video.matchAll(/(?:src|poster)="\/([^"]+)"/g)].map((m) => m[1] ?? '');
+		assert.equal(files.length, 2);
+		for (const rel of files) assert.ok(existsSync(join(BUILD, rel)), rel);
+		const css = built.filter((f) => f.rel.endsWith('.css')).map((f) => f.text).join('');
+		assert.match(css, /\.cover[^{}]*\{[^}]*pointer-events:\s*none/, 'clicks reach the video');
+		assert.match(css, /:has\(video[^{}]*:playing\)[^{}]*\.cover[^{}]*\{[^}]*visibility:\s*hidden/, 'the cover goes away');
 	});
 
 	test('sitemap.xml has exactly the eight apex URLs; robots.txt names it', () => {
