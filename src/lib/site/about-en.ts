@@ -3,6 +3,15 @@
 import { DOCS_PATH } from './links.ts';
 
 export type Card = { title: string; body: string };
+/** One release told twice: the steps that are ready, the one that waits, and who does it. */
+export type Picture = {
+	ai: string;
+	ready: string[];
+	deploy: string;
+	before: { title: string; who: string; line: string };
+	after: { title: string; line: string };
+	note: string;
+};
 export type AboutCopy = {
 	/** The heading in parts that never break inside, so a phone doesn't split a Chinese word; one part in English. */
 	title: string[];
@@ -12,8 +21,8 @@ export type AboutCopy = {
 	agent: { text: string; href: string };
 	/** Beside the buttons: what a visitor must know before starting. The Terms describe the early access period. */
 	needs: string;
-	/** The pitch video has an English voice, so only the English page shows it. */
-	video: boolean;
+	/** The picture under the hero's text. None in English, which has the pitch video; its voice is English. */
+	picture?: Picture;
 	value: {
 		title: string;
 		ship: Card & { ask: string; done: string };
@@ -42,7 +51,6 @@ export const ABOUT_EN: AboutCopy = {
 	start: { text: 'Get started', href: `${DOCS_PATH}#start` },
 	agent: { text: 'Connect your AI agent', href: `${DOCS_PATH}#agent` },
 	needs: 'For Linux servers. Early access.',
-	video: true,
 	value: {
 		title: 'What Deploybot does for you',
 		ship: {

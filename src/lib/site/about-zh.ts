@@ -11,7 +11,14 @@ export const ABOUT_CN: AboutCopy = {
 	start: { text: '开始使用', href: ZH_CN_INSTALL_PATH },
 	agent: { text: '连接你的 AI agent', href: `${ZH_CN_INSTALL_PATH}#connect` },
 	needs: '适用于 Linux 服务器，目前是早期试用阶段。',
-	video: false,
+	picture: {
+		ai: '你的 AI',
+		ready: ['代码写好了', '测试通过了'],
+		deploy: '部署上线',
+		before: { title: '现在', who: '等你动手', line: '交出密钥不放心，只好每次自己来。' },
+		after: { title: '有了 Deploybot', line: '你说一声就行，密钥仍在你手里。' },
+		note: '示意图。'
+	},
 	value: {
 		title: 'Deploybot 能帮你做什么',
 		ship: {
@@ -70,10 +77,10 @@ export const ABOUT_CN: AboutCopy = {
 		cards: [
 			{ title: '登录需要能访问 Google', body: '目前只支持 Google 账号登录，所以你的浏览器要能访问 Google。服务器本身不需要。' },
 			{ title: '不需要公网 IP', body: '服务器会主动连接海外的 Deploybot 服务端，断线后自动重连。' },
-			{ title: '镜像最好放在国内', body: 'Docker Hub 和 ghcr.io 在国内可能很慢或连不上，建议改用阿里云、腾讯云或华为云的镜像仓库。' },
+			{ title: '镜像最好放在国内', body: '镜像就是打包好的应用。海外存放镜像的网站（如 Docker Hub、ghcr.io）在国内可能很慢或连不上，建议放在阿里云、腾讯云或华为云。' },
 			{ title: '安装包可以先下载再上传', body: '服务器打不开 GitHub 时，可以在别的电脑下载后传过去。安装时不会再联网下载。' }
 		],
-		link: { text: '选择镜像仓库', href: `${ZH_CN_INSTALL_PATH}#images` }
+		link: { text: '选择存放镜像的地方', href: `${ZH_CN_INSTALL_PATH}#images` }
 	},
 	limits: {
 		title: '你的 agent 能做什么，不能做什么',
@@ -95,7 +102,14 @@ export const ABOUT_TW: AboutCopy = {
 	start: { text: '開始使用', href: ZH_TW_INSTALL_PATH },
 	agent: { text: '連接你的 AI agent', href: `${ZH_TW_INSTALL_PATH}#connect` },
 	needs: '適用於 Linux 伺服器，目前是搶先體驗階段。',
-	video: false,
+	picture: {
+		ai: '你的 AI',
+		ready: ['程式碼寫好了', '測試通過了'],
+		deploy: '部署上線',
+		before: { title: '現在', who: '等你動手', line: '交出金鑰不放心，只好每次自己來。' },
+		after: { title: '有了 Deploybot', line: '你說一聲就行，金鑰仍在你手上。' },
+		note: '示意圖。'
+	},
 	value: {
 		title: 'Deploybot 能幫你做什麼',
 		ship: {
@@ -154,7 +168,7 @@ export const ABOUT_TW: AboutCopy = {
 		cards: [
 			{ title: '目前只能用 Google 帳號登入', body: '你的瀏覽器要能登入 Google。伺服器本身不需要連到 Google。' },
 			{ title: '不需要公用 IP', body: '伺服器會主動連線到 Deploybot，斷線後自動重新連線。' },
-			{ title: '映像檔由伺服器自己拉取', body: 'Docker Hub、ghcr.io 和其他映像檔儲存庫都可以用，只要在你允許的清單上。' },
+			{ title: '映像檔由伺服器自己下載', body: '映像檔就是打包好的應用程式。放在 Docker Hub、ghcr.io 或其他存放映像檔的網站都可以，只要在你允許的清單上。' },
 			{ title: '安裝時不會連網下載', body: '安裝套件下載後可以先驗證再安裝，也可以從別台電腦傳過去。' }
 		],
 		link: { text: '看安裝需求', href: `${ZH_TW_INSTALL_PATH}#need` }

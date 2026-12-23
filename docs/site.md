@@ -42,8 +42,8 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
   Product Kit's `LanguageLinks` (`@more-than-code/product-kit-web`, a pinned release; a `<details>` of links, so it needs no JavaScript;
   DD 18vo). A language without the page gets its nearest one: its overview. Changes to the switch go to the kit, never a copy here. `/zh-cn` is Simplified,
   written for hosts in mainland China; `/zh-tw` is Traditional, in Taiwan's terms, without the mainland advice. They are not
-  a translation of every page: the overviews are the landing page (`About.svelte`) with the words of `about-zh.ts`, no video and one
-  more section (below), and the guides (`InstallZhCn.svelte`, `InstallZhTw.svelte`, commands in `install-zh.ts`) cover an
+  a translation of every page: the overviews are the landing page (`About.svelte`) with the words of `about-zh.ts`, a still
+  picture (`HeroPicture.svelte`: one release without and with Deploybot) in place of the English video, and one more section (below), and the guides (`InstallZhCn.svelte`, `InstallZhTw.svelte`, commands in `install-zh.ts`) cover an
   images-only host on the hosted service and connecting an agent, since `/docs` is in English.
   bot-agent `docs/install.md` is the authority: when a command or a printed line changes there, or a claim changes in
   `about-en.ts`, change it in both here too. The registry facts carry the date they were read from the vendors' docs (`CHECKED`). Nothing was
