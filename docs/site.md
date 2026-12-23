@@ -37,12 +37,13 @@ names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
   Product Kit's `LanguageLinks` (`@more-than-code/product-kit-web`, a pinned release; a `<details>` of links, so it needs no JavaScript;
   DD 18vo). A language without the page gets its nearest one: its overview. Changes to the switch go to the kit, never a copy here. `/zh-cn` is Simplified,
   written for hosts in mainland China; `/zh-tw` is Traditional, in Taiwan's terms, without the mainland advice. They are not
-  a translation of every page: the overviews (`AboutZh.svelte`, words in `about-zh.ts`) are shorter than `/`, and the guides
-  (`InstallZhCn.svelte`, `InstallZhTw.svelte`, commands in `install-zh.ts`) cover an images-only host on the hosted service.
-  bot-agent `docs/install.md` is the authority: when a command or a printed line changes there, or a claim changes on `/`,
-  change it in both here too. The registry facts carry the date they were read from the vendors' docs (`CHECKED`). Nothing was
+  a translation of every page: the overviews are the landing page (`About.svelte`) with the words of `about-zh.ts`, no video and one
+  more section (below), and the guides (`InstallZhCn.svelte`, `InstallZhTw.svelte`, commands in `install-zh.ts`) cover an
+  images-only host on the hosted service and connecting an agent, since `/docs` is in English.
+  bot-agent `docs/install.md` is the authority: when a command or a printed line changes there, or a claim changes in
+  `about-en.ts`, change it in both here too. The registry facts carry the date they were read from the vendors' docs (`CHECKED`). Nothing was
   tested on a host in mainland China, and the `/zh-cn` pages say so; take that out only after a real test. The layout has its
-  Chinese words in `+layout.svelte`, the hero cycle's are in `hero-cycle.ts`, and `src/hooks.server.ts` sets `<html lang>` at
+  Chinese words in `+layout.svelte`, and `src/hooks.server.ts` sets `<html lang>` at
   build time. This is not a translation system: that belongs in Product Kit.
 - `src/routes/404/+page.svelte` is emitted as `build/404.html`, listed in `prerender.entries` because
   nothing links to it. Pages answers every unknown path with it and status 404, keeping the URL.
@@ -70,6 +71,8 @@ the sections changes the table in the same pull request; a new rank needs Joe's 
 | `limits` | What can my agent not do? | 3 | two short lists, link to Docs |
 | `source` | Can I check it or host it myself? | 5 | two sentences, link to Docs |
 | `start` | How do I begin? | 1 | closing band, repeats the hero's buttons |
+
+The Chinese landing pages have the same sections, and `region` (what to know before starting there) after `fit`; the header links to it.
 
 The page has no command, address, part name or tool jargon; that goes on `/docs`. It never says that a person approves every
 change (the plan is confirmed through the agent), and the limit an agent can't change is the server's own list, not the catalog.

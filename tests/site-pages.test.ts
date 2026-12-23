@@ -170,16 +170,23 @@ describe('site pages', () => {
 	});
 
 	test('the Chinese overviews: one h1, both ways in, the Google sign-in need; only the mainland one has the untested note', () => {
-		for (const [page, guide, google, cycle] of [
-			[ZhCnPage, ZH_CN_INSTALL_PATH, '使用 Google 账号登录', '用 Deploybot 做一次变更'],
-			[ZhTwPage, ZH_TW_INSTALL_PATH, '使用 Google 帳號登入', '用 Deploybot 做一次變更']
+		for (const [page, guide, google] of [
+			[ZhCnPage, ZH_CN_INSTALL_PATH, '只支持 Google 账号登录'],
+			[ZhTwPage, ZH_TW_INSTALL_PATH, '只能用 Google 帳號登入']
 		] as const) {
 			const body = render(page).body;
 			assert.equal(body.match(/<h1\b/g)?.length, 1);
-			assert.equal(hrefs(body).filter((href) => href === SIGN_IN_URL).length, 2);
-			assert.ok(hrefs(body).includes(guide));
+			for (const href of [guide, `${guide}#connect`]) assert.equal(hrefs(body).filter((h) => h === href).length, 2, href);
 			assert.ok(text(body).includes(google), google);
-			assert.ok(body.includes(`<title id="cycle-title">${cycle}</title>`), cycle);
+			// The landing page's sections, with what to know about the region after fit; no video, whose voice is English.
+			const ids = (html: string) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
+			const english = ids(render(AboutPage).body);
+			english.splice(english.indexOf('fit') + 1, 0, 'region');
+			assert.deepEqual(ids(body), english);
+			assert.equal(body.includes('<video'), false);
+			// The plan is confirmed through the agent, so the page never says a person confirms each change; no setup detail.
+			assert.doesNotMatch(text(body), /确认|確認|MCP|SSH|token|catalog/i);
+			assert.doesNotMatch(body, /<(pre|code|table)\b/);
 		}
 		assert.ok(text(render(ZhCnPage).body).includes('还没有在中国大陆的服务器上完整测试过'));
 	});

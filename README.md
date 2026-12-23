@@ -1,32 +1,22 @@
 # Deploybot
 
-Let any AI agent that speaks MCP run your own servers, without handing it SSH keys or a cloud token. It can only deploy what your catalog allows, as you, after a confirm step. People use the same controls through a web console.
+Let AI run your servers, without the keys. Ask your AI agent, and it deploys to your own servers and tells you how it went; it never holds your SSH keys or a cloud token. It acts as you, runs only what is in your catalog, and each server keeps its own list of what may run. People use the same controls through a web console.
 
 Deploybot is a control plane for your own hosts: Raspberry Pis, mini PCs, VPSs and cloud VMs. A small agent on each host dials out to the Deploybot API, so hosts open no inbound ports and can sit behind NAT. When you want a service on a public HTTPS address, you turn on the edge for that host, and only then does it serve ports 80 and 443. Use the hosted service at [deploybot.dev](https://deploybot.dev/), or run it yourself from this source.
 
 <p align="center">
-  <img src="docs/images/pitch-diagram.svg" width="960" alt="People use the web console and AI agents connect over MCP as you. Deploybot acts with your project role, runs only catalog entries, and asks for a confirm step. Your servers run bot-agent and dial out, so no ports are open and the agent never gets SSH keys or cloud tokens.">
+  <img src="docs/images/pitch-diagram.svg" width="960" alt="People use the web console and AI agents connect over MCP as you. Deploybot acts with your project role, runs only catalog entries, and plans every change before it runs. Your servers run bot-agent and dial out, so no ports are open and the agent never gets SSH keys or cloud tokens.">
 </p>
 
 ## How it keeps AI agents safe
 
 - **Acts as you.** An MCP client signs in as you and gets your role in each project, no more.
-- **Catalog only.** Only entries your project approved can run: container images and programs. There are no free-form commands, no shell and no file tools.
-- **Plan and confirm.** Every change made over MCP first returns a plan. Nothing happens until it is confirmed.
+- **Catalog only.** Only entries in your project's catalog can run: container images and programs. There are no free-form commands, no shell and no file tools.
+- **Plan, then confirm.** Every change made over MCP first returns a plan, and nothing runs until the plan is confirmed. Your agent sends that confirmation, so the firm limits are your role, the catalog and the host allowlist.
 - **Hosts dial out.** No open ports for the control channel, and no SSH keys or cloud tokens for the agent.
 - **Host allowlist.** Each host keeps its own allowlist of images, projects and program commands, root-owned on the host. The server cannot change it, unless the host's owner lets organization owners and admins edit the edge, images and projects from the console.
 - **Privileged steps stay with people.** Host settings, registry and GitHub logins, secret values and files, host access and domains are yours to do. When an agent reaches one of them, it gets a console link to hand you, and you finish the step there.
 - **Secrets never pass through the AI.** When an agent needs a password, a token or a file, it asks for it, and you fill it in on a one-time page in the console. Secrets are encrypted at rest and write-only for people. Changes are recorded in an audit log.
-
-## Three ways to let AI run your servers
-
-| | AI in a terminal (SSH) | AI with your cloud tokens | Deploybot |
-|---|---|---|---|
-| What the AI can do | Any shell command | Anything the token allows | Only your catalog |
-| Safeguard | Approving each command | Hoping the agent behaves | Limited by design: acts as you, confirm step |
-| Ports and keys | SSH open, keys on a laptop | Long-lived token in a file | Hosts dial out, no keys for the AI |
-| When nobody is watching | Nothing runs | Nothing runs | Health checks, a failed deploy rolls back, problems and alerts in the bell |
-| Best for | Debugging one box | Throwaway projects | Running production, teams |
 
 ## What else it does
 
@@ -72,7 +62,7 @@ bot-control-plane and bot-agent are developed on their `dev` branch; this repo w
 
 ## Self-hosting
 
-You need a Linux server, PostgreSQL with TimescaleDB, a Google OAuth client, and a reverse proxy for TLS. The [bot-control-plane README](https://github.com/more-than-code/bot-control-plane/blob/main/README.md) describes how to build, configure and run the server side, and bot-agent's [install guide](https://github.com/more-than-code/bot-agent/blob/main/docs/install.md) covers the hosts.
+You need a Linux server, PostgreSQL 18 with TimescaleDB, a sign-in method (a Google OAuth client or email accounts), a reverse proxy for TLS and a secrets key file. The [bot-control-plane README](https://github.com/more-than-code/bot-control-plane/blob/main/README.md) describes how to build, configure and run the server side, and bot-agent's [install guide](https://github.com/more-than-code/bot-agent/blob/main/docs/install.md) covers the hosts.
 
 The contracts between the parts are public too: the [API](https://github.com/more-than-code/bot-control-plane/blob/main/docs/contracts/api-v1.md), [OAuth](https://github.com/more-than-code/bot-control-plane/blob/main/docs/contracts/oauth-v1.md) and [agent protocol](https://github.com/more-than-code/bot-agent/blob/dev/docs/contracts/agent-protocol-v1.md) contracts.
 
