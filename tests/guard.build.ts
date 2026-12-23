@@ -153,7 +153,7 @@ describe('built site guard', () => {
 		const hero = html.slice(html.indexOf('<h1'), html.indexOf('<section id="value"'));
 		assert.equal(hero.match(/data-hero-picture/g)?.length, 1);
 		assert.equal(hero.match(/<(video|iframe|figure|img|svg)\b/g)?.length, 2, 'the video and its play icon');
-		assert.equal(hero.match(/class="play/g)?.length, 1);
+		assert.equal(hero.match(/class="play[ "]/g)?.length, 1);
 		const css = built.filter((f) => f.rel.endsWith('.css')).map((f) => f.text).join('');
 		assert.match(css, /\.cover[^{}]*\{[^}]*pointer-events:\s*none/, 'clicks reach the video');
 		assert.match(css, /:has\(video[^{}]*:playing\)[^{}]*\.cover[^{}]*\{[^}]*visibility:\s*hidden/, 'the cover goes away');
