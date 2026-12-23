@@ -1,6 +1,6 @@
 # Deploybot site (`deploybot.dev`)
 
-The public site: the About page (`/`), a guide (`/guides/defect-drainer-worker`), an overview and an install guide in Simplified (`/zh-cn`, `/zh-cn/install`) and Traditional Chinese (`/zh-tw`, `/zh-tw/install`), `/privacy`, `/terms`, a 404 page, `llms.txt`, `robots.txt`,
+The public site: the landing page (`/`), Docs (`/docs`), a guide (`/guides/defect-drainer-worker`), an overview and an install guide in Simplified (`/zh-cn`, `/zh-cn/install`) and Traditional Chinese (`/zh-tw`, `/zh-tw/install`), `/privacy`, `/terms`, a 404 page, `llms.txt`, `robots.txt`,
 `sitemap.xml`, the manifest and the brand files. It is a static site on Cloudflare Pages, built from
 this repository by Pages' own Git integration, separate from the console and from the server release.
 Spec: umbrella `docs/spec-site-pages.md` (rev 1, approved 2026-11-21); the release path is
@@ -23,7 +23,9 @@ with site code `deploybot`
 names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
 `version.json` files SvelteKit still emits. `build/` then holds only HTML, CSS, images and text files.
 
-- `/` is the About page (`build/index.html`); `/privacy` and `/terms` are `privacy.html` and `terms.html`
+- `/` is the landing page (`About.svelte`, `build/index.html`): what Deploybot is worth to a visitor. `/docs` (`Docs.svelte`) has the
+  setup and technical basics and links to the documentation in the repos, which it never copies (Joe, 2026-12-23;
+  `docs/spec-landing-page.md`). `/privacy` and `/terms` are `privacy.html` and `terms.html`
   (Pages serves them without the extension).
 - `/guides/defect-drainer-worker` (`src/lib/site/DdWorkerGuide.svelte`, linked from the footer, the
   sitemap and `llms.txt`) is the guide for running Defect Drainer's worker on a Deploybot host: the
@@ -49,9 +51,45 @@ names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
 - Dark mode follows the system: the Tailwind `dark` variant is `@media (prefers-color-scheme: dark)`
   and the dark tokens sit in the same media query. No script, no cookie, no theme switch (the apex has
   only ever run in system mode).
-- Get started (hero and the last section of `/`) and the header's Sign in link to `https://console.deploybot.dev/signin` (`src/lib/site/links.ts`). The header leaves out Sign in on `/`, where it would repeat Get started (Joe, 2026-12-05; `+layout.ts` load gives `home`).
+- Get started on `/` goes to `/docs#start`; the header's Sign in, on every page, goes to
+  `https://console.deploybot.dev/signin` (`src/lib/site/links.ts`). Until 2026-12-23 both went to the console, so the header
+  left Sign in out on `/`.
 - No page has a robots meta. Preview hosts and a direct `/404` request get `X-Robots-Tag: noindex` from
   `_headers` instead.
+
+## Landing page sections
+
+`tests/about-page.test.ts` reads this table: the page has exactly these sections, in this order, under the hero. A change to
+the sections changes the table in the same pull request; a new rank needs Joe's yes.
+
+| Section id | Question it answers | Rank | Weight |
+|---|---|---|---|
+| `value` | What does it do for me? | 1 | four cards, each with a small picture |
+| `how-it-works` | What happens when I use it? | 2 | three steps and one simple diagram |
+| `fit` | Is it for me? | 3 | two cards and one line on what it does not do |
+| `limits` | What can my agent not do? | 3 | two short lists, link to Docs |
+| `source` | Can I check it or host it myself? | 5 | two sentences, link to Docs |
+| `start` | How do I begin? | 1 | closing band, repeats the hero's buttons |
+
+The page has no command, address, part name or tool jargon; that goes on `/docs`. It never says that a person approves every
+change (the plan is confirmed through the agent), and the limit an agent can't change is the server's own list, not the catalog.
+
+## Header
+
+The family Site header, the same on every page (the 404 included); `pnpm guard` checks it against this record.
+
+| Field | Value |
+|---|---|
+| Product name (brand) | Deploybot |
+| Short name, and its width ranges | none |
+| `GitHub` word hidden in the row | never |
+| Open-source part (GitHub label) | Deploybot |
+| Main product repo | `https://github.com/more-than-code/bot-control-plane` |
+| Page links, in order | Docs. Chinese pages: their overview's "before you start" section and their install guide |
+| Sign in | `https://console.deploybot.dev/signin` |
+| Exceptions | The language switch, before Sign in; on phones the languages are the last row of Menu. The brand is the lockup picture, which holds the mark and the name |
+
+Above 640 px everything is in one row; at 640 px and below the row is the brand, Sign in and Menu, and stays at the top.
 
 ## The hero's video
 
@@ -75,7 +113,6 @@ pnpm check          # svelte-check, warnings fail
 pnpm test           # source tests (node --test); needs the console, see parity below
 pnpm build          # vite build + postbuild prune -> build/
 pnpm guard          # tests/guard.build.ts over build/
-pnpm build:diagram  # after editing design/pitch-diagram*.svg
 ```
 
 `pnpm dev` and `pnpm preview` use `127.0.0.1:5190`. Local preview does not apply `_redirects` or
@@ -83,8 +120,7 @@ pnpm build:diagram  # after editing design/pitch-diagram*.svg
 
 ## Tests
 
-- `about-page`, `seo-site`, `site-pages`, `llms-txt`, `pitch-diagram`, `brand`: the console's site tests,
-  adapted (no hooks or session; absolute sign-in links; `/` is About).
+- `about-page` (the landing page and its section table), `docs-page`, `seo-site`, `site-pages`, `llms-txt`, `brand`.
 - `parity`: reads the console from `DEPLOYBOT_CONSOLE_DIR`, or from a `bot-control-plane` checkout next
   to this repo (`../bot-control-plane/console`), and fails when neither exists. CI clones
   bot-control-plane's `dev` branch for it. The site's theme tokens (`:root`, the dark block, `@theme inline`, `@layer base` in
@@ -104,7 +140,7 @@ pnpm build:diagram  # after editing design/pitch-diagram*.svg
   is on `deploybot.dev`, `console.deploybot.dev`, `mcp.deploybot.dev`, `api.deploybot.dev` or under
   `github.com/more-than-code/`, apart from links the site already had: `https://www.privacy.org.nz`
   (Privacy), the SVG and sitemap XML namespaces, and the two GoatCounter URLs; no `api2`/`console2`; no `/tree/dev` or `/blob/dev`
-  links; the sitemap's eight URLs; `<html lang>` is `zh-CN` or `zh-TW` on the Chinese pages and `en` elsewhere; the robots `Sitemap:` line; `llms.txt` starts with `# Deploybot`;
+  links; the sitemap's nine URLs; the header record above on every page; no MCP address or prompt on `/`, and its links into `/docs` reach their anchors; `<html lang>` is `zh-CN` or `zh-TW` on the Chinese pages and `en` elsewhere; the robots `Sitemap:` line; `llms.txt` starts with `# Deploybot`;
   `_redirects` and `_headers` exactly as below; `404.html` exists with absolute asset URLs.
 
 ## Pages files (`static/_redirects`, `static/_headers`)

@@ -12,11 +12,6 @@
       "skip": ["check", "test", "build"]
     },
     {
-      "name": "design",
-      "paths": ["design/**"],
-      "skip": ["check", "build"]
-    },
-    {
       "name": "site",
       "paths": ["src/**", "static/**", "tests/**", "svelte.config.js", "vite.config.ts", "tsconfig.json"],
       "skip": []

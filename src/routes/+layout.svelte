@@ -1,15 +1,14 @@
 <script lang="ts">
-	// The site layout: header with the lockup, section links, GitHub and Sign in (not on the About page, whose
-	// Get started goes to the same console page, Joe 2026-12-05); links to the other languages; footer with the guide and legal links
-	// and the date the site's content last changed (from git history, scripts/site-updated.mjs).
+	// The site layout: the family Site header (its record is in docs/site.md, "Header"), footer with the guide and legal
+	// links and the date the site's content last changed (from git history, scripts/site-updated.mjs).
 	import '../app.css';
 	import type { Snippet } from 'svelte';
 	import { LanguageLinks } from '@more-than-code/product-kit-web/i18n';
 	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
-	import { APP_REPO_URL, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL, ZH_CN_INSTALL_PATH, ZH_CN_PATH, ZH_TW_INSTALL_PATH, ZH_TW_PATH } from '$lib/site/links';
+	import { APP_REPO_URL, DOCS_PATH, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL, ZH_CN_INSTALL_PATH, ZH_CN_PATH, ZH_TW_INSTALL_PATH, ZH_TW_PATH } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
 
-	let { children, data }: { children: Snippet; data?: { home?: boolean; lang?: 'en' | 'zh-cn' | 'zh-tw'; guide?: boolean; path?: string } } = $props();
+	let { children, data }: { children: Snippet; data?: { lang?: 'en' | 'zh-cn' | 'zh-tw'; guide?: boolean; path?: string } } = $props();
 
 	const lang = $derived(data?.lang ?? 'en');
 	const updatedText = $derived(
@@ -21,8 +20,6 @@
 		})
 	);
 
-	// phone: the one section link a phone header has room for (from 360 px), and only on the overview pages (no Sign in there);
-	// GitHub too. The others show from 768 px, where they fit beside the language switch without shrinking the logo.
 	const EN = {
 		home: '/',
 		skip: 'Skip to content',
@@ -30,12 +27,11 @@
 		language: 'Language',
 		site: 'Site',
 		newTab: ' (opens in a new tab)',
-		nav: [
-			{ text: 'See it in action', href: '/#visual-title', phone: false },
-			{ text: 'Use cases', href: '/#uses-title', phone: true },
-			{ text: 'Compare', href: '/#compare-title', phone: false }
-		],
+		nav: [{ text: 'Docs', href: DOCS_PATH }],
+		menu: 'Menu',
+		github: 'Deploybot on GitHub',
 		signIn: 'Sign in',
+		docs: 'Docs',
 		llms: 'llms.txt (guide for AI agents)',
 		worker: 'Guide: Defect Drainer worker',
 		privacy: 'Privacy',
@@ -51,10 +47,13 @@
 		site: '网站链接',
 		newTab: '（在新标签页打开）',
 		nav: [
-			{ text: '在中国大陆使用', href: `${ZH_CN_PATH}#region-title`, phone: false },
-			{ text: '安装指南', href: ZH_CN_INSTALL_PATH, phone: false }
+			{ text: '在中国大陆使用', href: `${ZH_CN_PATH}#region-title` },
+			{ text: '安装指南', href: ZH_CN_INSTALL_PATH }
 		],
+		menu: '菜单',
+		github: 'Deploybot on GitHub',
 		signIn: '登录',
+		docs: '文档（英文）',
 		llms: 'llms.txt（给 AI agent 的指南，英文）',
 		worker: 'Defect Drainer worker 指南（英文）',
 		privacy: '隐私政策（英文）',
@@ -70,10 +69,13 @@
 		site: '網站連結',
 		newTab: '（在新分頁開啟）',
 		nav: [
-			{ text: '開始之前', href: `${ZH_TW_PATH}#region-title`, phone: false },
-			{ text: '安裝指南', href: ZH_TW_INSTALL_PATH, phone: false }
+			{ text: '開始之前', href: `${ZH_TW_PATH}#region-title` },
+			{ text: '安裝指南', href: ZH_TW_INSTALL_PATH }
 		],
+		menu: '選單',
+		github: 'Deploybot on GitHub',
 		signIn: '登入',
+		docs: '文件（英文）',
 		llms: 'llms.txt（給 AI agent 的指南，英文）',
 		worker: 'Defect Drainer worker 指南（英文）',
 		privacy: '隱私權政策（英文）',
@@ -92,9 +94,10 @@
 		].map((l) => (l.id === tags[lang] ? { ...l, href: data?.path ?? l.href } : l))
 	);
 
-	// Same link style as the app-shell footer and the sign-in line.
-	const navLink =
-		'text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+	// The phone boundary is 640 px: above it the links are in the row, at or below it in the Menu.
+	const rowLink = `hover:text-primary inline-flex min-h-11 items-center gap-2 rounded-sm whitespace-nowrap max-[641px]:hidden ${focus}`;
+	const menuLink = `flex min-h-12 items-center gap-2 rounded-sm font-medium ${focus}`;
 	const link =
 		'rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 </script>
@@ -103,37 +106,65 @@
 	class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2"
 	href="#content">{t.skip}</a
 >
-<div class="mx-auto flex min-h-dvh w-full min-w-0 max-w-5xl flex-col px-4">
-	<header class="flex items-center justify-between gap-3 py-4">
-		<a
-			class="flex min-w-0 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-			href={t.home}
-			aria-label="Deploybot"
-		>
-			<img src="/brand/lockup-light.svg" alt="" class="h-6 w-auto dark:hidden" />
-			<img src="/brand/lockup-dark.svg" alt="" class="hidden h-6 w-auto dark:block" />
-		</a>
-		<nav class="flex items-center gap-x-4 text-sm sm:gap-x-5" aria-label={t.main}>
-			{#each t.nav as item (item.href)}
-				<a class={[navLink, item.phone && data?.home ? 'max-[360px]:hidden' : 'max-md:hidden']} href={item.href}>{item.text}</a>
-			{/each}
-			<a class={[navLink, !data?.home && 'max-sm:hidden']} href={APP_REPO_URL} rel="noopener noreferrer" target="_blank"
-				><GitHubIcon class="size-4" />GitHub<span class="sr-only">{t.newTab}</span></a
-			>
-			<LanguageLinks {languages} current={tags[lang]} label={t.language} compact />
-			{#if !data?.home}
+<div class="flex min-h-dvh flex-col">
+	<!-- At 640 px and below the row stays at the top; Menu is a <details>, so it needs no JavaScript. -->
+	<header class="bg-background relative border-b max-[641px]:sticky max-[641px]:top-0 max-[641px]:z-20">
+		<nav class="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4" aria-label={t.main}>
+			<a class={['flex min-h-11 min-w-0 items-center rounded-sm', focus]} href={t.home} aria-label="Deploybot">
+				<img src="/brand/lockup-light.svg" alt="" class="h-6 w-auto max-[359px]:h-5 dark:hidden" />
+				<img src="/brand/lockup-dark.svg" alt="" class="hidden h-6 w-auto max-[359px]:h-5 dark:block" />
+			</a>
+			<div class="flex items-center gap-2 min-[641px]:gap-5">
+				{#each t.nav as item (item.href)}
+					<a class={rowLink} href={item.href}>{item.text}</a>
+				{/each}
+				<a class={rowLink} href={APP_REPO_URL} aria-label={t.github}><GitHubIcon class="size-5" />GitHub</a>
+				<LanguageLinks {languages} current={tags[lang]} label={t.language} class="max-[641px]:hidden" />
 				<a
-					class="bg-primary text-primary-foreground hover:bg-primary/80 inline-flex h-9 shrink-0 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+					class={[
+						'bg-primary text-primary-foreground hover:bg-primary/80 inline-flex min-h-11 shrink-0 items-center rounded-lg px-4 font-medium max-[359px]:px-3',
+						focus
+					]}
 					href={SIGN_IN_URL}>{t.signIn}</a
 				>
-			{/if}
+				<details class="min-[641px]:hidden">
+					<summary
+						class={[
+							'border-input flex min-h-11 cursor-pointer list-none items-center rounded-lg border px-3 font-medium max-[359px]:px-2.5 [&::-webkit-details-marker]:hidden',
+							focus
+						]}>{t.menu}</summary
+					>
+					<div class="bg-background absolute inset-x-0 top-full border-b px-4 py-2">
+						<ul class="divide-y" role="list">
+							{#each t.nav as item (item.href)}
+								<li><a class={menuLink} href={item.href}>{item.text}</a></li>
+							{/each}
+							<li><a class={menuLink} href={APP_REPO_URL} aria-label={t.github}><GitHubIcon class="size-5" />GitHub</a></li>
+						</ul>
+						<ul class="flex flex-wrap gap-x-5 border-t" role="list" aria-label={t.language}>
+							{#each languages as l (l.id)}
+								<li>
+									<a
+										class={[menuLink, 'aria-[current]:text-primary']}
+										href={l.href}
+										lang={l.id}
+										hreflang={l.id}
+										aria-current={l.id === tags[lang] ? 'page' : undefined}>{l.label}</a
+									>
+								</li>
+							{/each}
+						</ul>
+					</div>
+				</details>
+			</div>
 		</nav>
 	</header>
-	<main id="content" class="min-w-0 flex-1 pb-12">
+	<main id="content" class="mx-auto w-full max-w-5xl min-w-0 flex-1 px-4 pb-12">
 		{@render children()}
 	</main>
-	<footer class="text-muted-foreground border-t py-6 text-sm">
+	<footer class="text-muted-foreground mx-auto w-[calc(100%-2rem)] max-w-[62rem] border-t py-6 text-sm">
 		<nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label={t.site}>
+			<a class={link} href={DOCS_PATH}>{t.docs}</a>
 			<a class={link} href="/llms.txt">{t.llms}</a>
 			<a class={link} href={DD_WORKER_GUIDE_PATH}>{t.worker}</a>
 			<a class={link} href="/privacy">{t.privacy}</a>

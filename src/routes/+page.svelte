@@ -6,7 +6,7 @@
 
 <SiteHead
 	title="Deploybot: Let AI run your servers, without the keys"
-	description="Let any AI agent that speaks MCP run your own servers, without SSH keys or cloud tokens. Catalog only, as you, after a confirm step. Open source; hosted or self-hosted."
+	description="Ask your AI agent to deploy to your own servers. It never holds your server keys, and each server keeps its own list of what may run. Open source; hosted or self-hosted."
 	path="/"
 	alternates={HOME_ALTERNATES}
 />

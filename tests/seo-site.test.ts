@@ -6,6 +6,7 @@ import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { render } from 'svelte/server';
 import AboutPage from '../src/routes/+page.svelte';
+import DocsPage from '../src/routes/docs/+page.svelte';
 import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
@@ -44,8 +45,15 @@ describe('SEO site', () => {
 				page: AboutPage,
 				title: 'Deploybot: Let AI run your servers, without the keys',
 				description:
-					'Let any AI agent that speaks MCP run your own servers, without SSH keys or cloud tokens. Catalog only, as you, after a confirm step. Open source; hosted or self-hosted.',
+					'Ask your AI agent to deploy to your own servers. It never holds your server keys, and each server keeps its own list of what may run. Open source; hosted or self-hosted.',
 				url: 'https://deploybot.dev/'
+			},
+			{
+				page: DocsPage,
+				title: 'Docs · Deploybot',
+				description:
+					'Get started with Deploybot: add a server, connect your AI agent, how it stays safe, what it can do and how to host it yourself, with links to the full documentation.',
+				url: 'https://deploybot.dev/docs'
 			},
 			{
 				page: GuidePage,
@@ -111,7 +119,12 @@ describe('SEO site', () => {
 			assert.equal(meta(head, 'og:image:width'), '1200');
 			assert.equal(meta(head, 'og:image:height'), '630');
 			assert.ok(meta(head, 'og:image:alt'), `${expected.url}: og:image:alt`);
+			assert.equal(meta(head, 'og:image:type'), 'image/png');
 			assert.equal(meta(head, 'twitter:card'), 'summary_large_image');
+			assert.equal(meta(head, 'twitter:title'), expected.title);
+			assert.equal(meta(head, 'twitter:description'), expected.description);
+			assert.equal(meta(head, 'twitter:image'), 'https://deploybot.dev/brand/og-image.png');
+			assert.equal(meta(head, 'twitter:image:alt'), meta(head, 'og:image:alt'));
 			assert.equal(meta(head, 'robots'), undefined, `${expected.url}: no robots meta`);
 		}
 	});
@@ -123,11 +136,11 @@ describe('SEO site', () => {
 		const install = ['zh-Hans https://deploybot.dev/zh-cn/install', 'zh-Hant https://deploybot.dev/zh-tw/install'];
 		for (const page of [AboutPage, ZhCnPage, ZhTwPage]) assert.deepEqual(alternates(page), home);
 		for (const page of [ZhCnInstallPage, ZhTwInstallPage]) assert.deepEqual(alternates(page), install);
-		for (const page of [GuidePage, PrivacyPage, TermsPage]) assert.deepEqual(alternates(page), []);
+		for (const page of [DocsPage, GuidePage, PrivacyPage, TermsPage]) assert.deepEqual(alternates(page), []);
 	});
 
 	test('the head tags name no dev or production project or host', () => {
-		const heads = [AboutPage, PrivacyPage, TermsPage].map((page) => render(page).head).join(' ');
+		const heads = [AboutPage, DocsPage, PrivacyPage, TermsPage].map((page) => render(page).head).join(' ');
 		for (const name of ['mohiguide', 'mo-services', 'mo-webadmin', 'joe-and-his-friends', 'grok-bot-box', 'pi3-2', 'home-lab', 'us1']) {
 			assert.equal(heads.toLowerCase().includes(name), false, name);
 		}
@@ -146,13 +159,14 @@ describe('SEO site', () => {
 		assert.equal(meta(head, 'og:image:height'), String(png.readUInt32BE(20)));
 	});
 
-	test('sitemap.xml lists exactly the eight apex pages, with no lastmod', () => {
+	test('sitemap.xml lists exactly the nine apex pages, with no lastmod', () => {
 		const xml = read('static/sitemap.xml');
 		assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
 		assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
 		const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
 		assert.deepEqual(locs, [
 			'https://deploybot.dev/',
+			'https://deploybot.dev/docs',
 			'https://deploybot.dev/guides/defect-drainer-worker',
 			'https://deploybot.dev/privacy',
 			'https://deploybot.dev/terms',

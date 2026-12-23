@@ -11,6 +11,7 @@ import { render } from 'svelte/server';
 import SiteLayout from '../src/routes/+layout.svelte';
 import { load } from '../src/routes/+layout.ts';
 import AboutPage from '../src/routes/+page.svelte';
+import DocsPage from '../src/routes/docs/+page.svelte';
 import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
@@ -23,6 +24,7 @@ import SiteError from '../src/lib/site/SiteError.svelte';
 import { LAST_UPDATED } from '../src/lib/legal/last-updated.ts';
 import {
 	APP_REPO_URL,
+	DOCS_PATH,
 	DD_WORKER_GUIDE_PATH,
 	DD_WORKER_SETUP_URL,
 	ENROL_SERVER_URL,
@@ -79,12 +81,13 @@ function text(html: string): string {
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, the worker guide, /privacy, /terms, the four Chinese pages and /404, one layout, no endpoints or server loads', () => {
+	test('the route tree: /, /docs, the worker guide, /privacy, /terms, the four Chinese pages and /404, one layout, no endpoints or server loads', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.svelte',
 			'src/routes/+layout.ts',
 			'src/routes/+page.svelte',
 			'src/routes/404/+page.svelte',
+			'src/routes/docs/+page.svelte',
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
 			'src/routes/privacy/+page.svelte',
 			'src/routes/terms/+page.svelte',
@@ -141,6 +144,7 @@ describe('site pages', () => {
 
 	test('page titles are exact', () => {
 		assert.equal(title(render(AboutPage).head), 'Deploybot: Let AI run your servers, without the keys');
+		assert.equal(title(render(DocsPage).head), 'Docs · Deploybot');
 		assert.equal(title(render(GuidePage).head), 'Run a Defect Drainer worker on a Deploybot host · Deploybot');
 		assert.equal(title(render(PrivacyPage).head), 'Privacy Policy · Deploybot');
 		assert.equal(title(render(TermsPage).head), 'Terms of Service · Deploybot');
@@ -242,66 +246,15 @@ describe('site pages', () => {
 			});
 		};
 		assert.deepEqual(links('/'), ['en / English *', 'zh-CN /zh-cn 简体中文', 'zh-TW /zh-tw 繁體中文']);
+		assert.deepEqual(links('/docs'), ['en /docs English *', 'zh-CN /zh-cn 简体中文', 'zh-TW /zh-tw 繁體中文']);
 		assert.deepEqual(links('/privacy'), ['en /privacy English *', 'zh-CN /zh-cn 简体中文', 'zh-TW /zh-tw 繁體中文']);
 		assert.deepEqual(links('/404'), ['en / English *', 'zh-CN /zh-cn 简体中文', 'zh-TW /zh-tw 繁體中文']);
 		assert.deepEqual(links('/zh-cn'), ['en / English', 'zh-CN /zh-cn 简体中文 *', 'zh-TW /zh-tw 繁體中文']);
 		assert.deepEqual(links('/zh-tw/install'), ['en / English', 'zh-CN /zh-cn/install 简体中文', 'zh-TW /zh-tw/install 繁體中文 *']);
 	});
 
-	test('the About hero carries the pitch; the panels live only in What you get', () => {
-		const PITCH =
-			'Let any AI agent that speaks MCP run your own servers, without handing it SSH keys or a cloud token. It can only deploy what your catalog allows, as you, after a confirm step.';
-		const body = render(AboutPage).body.replace(/<!--[^]*?-->/g, '').replace(/\s+/g, ' ');
-		const hero = body.slice(body.indexOf('id="hero-title"'), body.indexOf('aria-labelledby="flow-title"'));
-		assert.ok(hero.includes(PITCH), 'pitch in the hero');
-		assert.match(hero, /^id="hero-title"[^>]*>\s*Let AI run your servers, without the keys\.\s*<\/h1>/);
-		for (const panel of ['Safety', 'Deploys', 'Configuration', 'Networking', 'Visibility', 'Teams', 'For AI agents', 'Upkeep']) {
-			assert.equal(body.match(new RegExp(`>${panel}<`, 'g'))?.length, 1, panel);
-		}
-	});
-
-	test('the pitch diagrams (landscape and portrait) sit in the flow section with accessible names and generic agents', () => {
-		const body = render(AboutPage).body.replace(/<!--[^]*?-->/g, '');
-		const hero = body.slice(body.indexOf('id="flow-title"'), body.indexOf('aria-labelledby="visual-title"'));
-		assert.match(hero, /<svg[^>]*role="img"[^>]*aria-labelledby="pitch-title" aria-describedby="pitch-desc"/);
-		assert.match(hero, /<svg[^>]*role="img"[^>]*aria-labelledby="pitch-portrait-title" aria-describedby="pitch-portrait-desc"/);
-		for (const id of ['pitch-title', 'pitch-portrait-title']) {
-			assert.ok(hero.includes(`<title id="${id}">How Deploybot lets AI agents run your servers</title>`), id);
-		}
-		assert.ok(hero.includes('id="pitch-desc"') && hero.includes('id="pitch-portrait-desc"'));
-		for (const word of ['Claude', 'Codex', 'Grok']) assert.equal(hero.includes(word), false, `no ${word} in the hero`);
-		for (const id of ['pitch-title', 'pitch-portrait-title']) {
-			const svg = hero.slice(hero.indexOf(`aria-labelledby="${id}"`)).split('</svg>')[0] ?? '';
-			assert.ok((svg.match(/<g class="line[^"]*" transform="translate\(/g)?.length ?? 0) >= 9, id);
-		}
-		assert.equal(hero.match(/hosted or self-hosted/gi)?.length, 4, 'subtitle in both diagrams and both descs');
-		assert.equal(hero.includes('Hosts dial out, so no open ports'), false);
-		// Dark mode comes from app.css (the dark variant is the system media query), not from page markup.
-		assert.equal(body.includes('prefers-color-scheme'), false);
-	});
-
-	test('the About page ends with Open source: bot-agent and the bot-control-plane parts on main, SPDX licences, self-hosting needs', () => {
-		const body = render(AboutPage).body.replace(/<!--[^]*?-->/g, '').replace(/\s+/g, ' ');
-		assert.ok(body.indexOf('id="source-title"') > body.indexOf('id="how-title"'), 'after How it works');
-		const source = body.slice(body.indexOf('id="source-title"'));
-		for (const path of [
-			'bot-agent/tree/main',
-			'bot-control-plane/tree/main/api',
-			'bot-control-plane/tree/main/mcp',
-			'bot-control-plane/tree/main/console'
-		]) {
-			assert.ok(source.includes(`href="https://github.com/more-than-code/${path}"`), path);
-		}
-		assert.doesNotMatch(source, /bot-api-server|bot-mcp-server|github\.com\/more-than-code\/bot-console/);
-		assert.equal(source.match(/AGPL-3\.0-only/g)?.length, 3);
-		assert.ok(source.includes('Apache-2.0'));
-		assert.ok(source.includes('PostgreSQL 18 with TimescaleDB, a Google OAuth client, a TLS reverse proxy'));
-		assert.ok(source.includes('secrets key file'));
-		assert.doesNotMatch(source, /\bv\d+\.\d+|us1|caddy/i);
-	});
-
 	test('each page has one h1 and the legal pages carry LAST_UPDATED', () => {
-		for (const page of [AboutPage, PrivacyPage, TermsPage]) {
+		for (const page of [AboutPage, DocsPage, PrivacyPage, TermsPage]) {
 			assert.equal(render(page).body.match(/<h1\b/g)?.length, 1);
 		}
 		assert.match(LAST_UPDATED, /^\d{1,2} [A-Z][a-z]+ \d{4}$/);
@@ -315,30 +268,24 @@ describe('site pages', () => {
 		for (const tag of ['<header', '<main', '<footer']) assert.ok(body.includes(tag), tag);
 		assert.ok(body.includes('<p>child</p>'));
 		const links = hrefs(body);
-		for (const href of ['/', SIGN_IN_URL, '/llms.txt', DD_WORKER_GUIDE_PATH, GITHUB_URL, '/privacy', '/terms', `mailto:${SUPPORT_EMAIL}`]) {
+		for (const href of ['/', DOCS_PATH, APP_REPO_URL, SIGN_IN_URL, '/llms.txt', DD_WORKER_GUIDE_PATH, GITHUB_URL, '/privacy', '/terms', `mailto:${SUPPORT_EMAIL}`]) {
 			assert.ok(links.includes(href), href);
 		}
 		assert.ok(body.includes('/brand/lockup-light.svg') && body.includes('/brand/lockup-dark.svg'));
-		// Header: section links, GitHub in a new tab, one Sign in except on the About page (its Get started goes there). Footer: the Updated date from git history.
-		const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
-		for (const href of ['/#visual-title', '/#uses-title', '/#compare-title', APP_REPO_URL, SIGN_IN_URL]) assert.ok(hrefs(header).includes(href), href);
-		const home = render(SiteLayout, { props: { children: child(), data: { home: true } } }).body;
-		assert.equal(hrefs(home).includes(SIGN_IN_URL), false, 'no Sign in on the About page header');
-		const github = header.match(new RegExp(`<a\\b[^>]*href="${APP_REPO_URL}"[^>]*>`))?.[0] ?? '';
-		assert.match(github, /target="_blank"/);
-		assert.match(github, /rel="noopener noreferrer"/);
+		// The header's entries are checked on every built page by tests/guard.build.ts. Footer: the Updated date from git history.
 		assert.match(body, /Updated <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]{2} \d{4}<\/time>/);
 	});
 
-	test('Get started goes to the console by absolute URL, from the one constant', () => {
+	test('sign-in links go to the console by absolute URL, from the one constant', () => {
 		// Spec site-pages §3.1: the site and the console are separate hosts, so no relative /signin.
 		assert.equal(SIGN_IN_URL, 'https://console.deploybot.dev/signin');
 		assert.equal(SITE_URL, 'https://deploybot.dev');
 		assert.equal(SUPPORT_EMAIL, 'support@deploybot.dev');
 		const layout = render(SiteLayout, { props: { children: child() } }).body;
-		const pages = [AboutPage, PrivacyPage, TermsPage].map((page) => render(page).body);
+		const pages = [AboutPage, DocsPage, PrivacyPage, TermsPage].map((page) => render(page).body);
 		assert.equal(hrefs(layout).filter((href) => href === SIGN_IN_URL).length, 1);
-		assert.equal(hrefs(pages[0] ?? '').filter((href) => href === SIGN_IN_URL).length, 2);
+		assert.equal(hrefs(pages[0] ?? '').includes(SIGN_IN_URL), false, 'the header has it; Get started goes to Docs');
+		assert.equal(hrefs(pages[1] ?? '').filter((href) => href === SIGN_IN_URL).length, 1);
 		for (const html of [layout, ...pages]) {
 			assert.equal(hrefs(html).includes('/signin'), false, 'no relative /signin');
 			assert.equal(html.includes('data-sveltekit-'), false, 'no client router attributes');

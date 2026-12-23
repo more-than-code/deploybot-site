@@ -7,7 +7,6 @@
   "scripts": {
     "dev": "vite dev",
     "build": "pnpm updated && vite build && node scripts/postbuild.mjs",
-    "build:diagram": "node scripts/build-pitch-diagram.mjs",
     "preview": "vite preview",
     "check": "pnpm updated && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "prepare": "svelte-kit sync || echo ''",
