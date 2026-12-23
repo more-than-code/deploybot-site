@@ -53,6 +53,18 @@ names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
 - No page has a robots meta. Preview hosts and a direct `/404` request get `X-Robots-Tag: noindex` from
   `_headers` instead.
 
+## The hero's video
+
+The home page's hero has the 65-second pitch video (Joe, 2026-12-23; DD 7uxv): `src/lib/site/PitchVideo.svelte`, files in
+`static/video/`. It has sound, so it plays only on a click, and it is on the English page only, because the voice is English.
+The cover picture and our play button lie over the waiting video so every browser looks the same: clicks go through the cover,
+`video:playing` hides it, and it stays away after a pause. With keyboard focus, on touch screens in Chrome and Edge, and in
+browsers without `:playing`, the browser's own controls show over the poster, which is the same picture.
+
+Every claim in the film must match the latest release, like the rest of the page; when one stops being true, change the film
+and the text under it. Browsers and Cloudflare keep a video file for hours, so a changed film gets a new file name
+(`pitch-2.mp4`). The voice is synthesized with Kokoro (open weights, Apache 2.0); the music and effects are our own.
+
 ## Commands
 
 Node 22 or newer (`.node-version` pins 22 for Pages) and pnpm 10.
