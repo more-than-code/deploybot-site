@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The pitch video in the hero: 65 seconds, with sound, so it plays only when the visitor asks. HTML and CSS only, like
+	// The pitch video in the hero: 55 seconds, with sound, so it plays only when the visitor asks. HTML and CSS only, like
 	// the rest of the site. The whole cover is the <summary> of a <details>, so a click, a tap, Enter and Space all work
 	// alike in every browser. Opening it shows a lazy frame, which loads only then: static/video/player/index.html, whose video
 	// plays at once, with the browser's own controls. How it works and how to change the film: docs/site.md, "The hero's video".
@@ -12,11 +12,11 @@
 			<span class="play"
 				><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 8v84l70-42z" /></svg><span
 					>Watch<span class="max-sm:sr-only">{' the video'}</span></span
-				><span class="length">1:05</span></span
+				><span class="length">0:55</span></span
 			>
 		</summary>
 		<iframe
-			title="Why let AI deploy with Deploybot, in about a minute"
+			title="Why let AI deploy with Deploybot, in under a minute"
 			aria-describedby="video-text"
 			loading="lazy"
 			allow="autoplay; fullscreen; picture-in-picture"

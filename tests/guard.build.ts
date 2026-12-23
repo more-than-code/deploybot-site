@@ -146,7 +146,7 @@ describe('built site guard', () => {
 		const player = hero.match(/<details data-hero-picture[\s\S]*?<\/details>/)?.[0] ?? '';
 		// A summary takes a click, a tap, Enter and Space in every browser; a cover laid over a <video> did not on touch.
 		assert.match(player, /^<details(?![^>]*\bopen\b)[^>]*>\s*(<!--[^>]*-->)*\s*<summary\b/);
-		assert.match(player.match(/<summary[\s\S]*<\/summary>/)?.[0] ?? '', /class="play[ "][\s\S]*Watch[\s\S]* the video[\s\S]*1:05/);
+		assert.match(player.match(/<summary[\s\S]*<\/summary>/)?.[0] ?? '', /class="play[ "][\s\S]*Watch[\s\S]* the video[\s\S]*0:55/);
 		const frame = player.match(/<iframe\b[^>]*>/)?.[0] ?? '';
 		assert.match(frame, /loading="lazy"/, 'loads only when shown');
 		assert.match(frame, /allow="autoplay; fullscreen/);
