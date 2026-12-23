@@ -57,7 +57,7 @@ describe('Docs page', () => {
 		for (const line of [
 			'Apache-2.0',
 			'AGPL-3.0-only',
-			'PostgreSQL 18 with TimescaleDB, a Google OAuth client, a TLS reverse proxy and a secrets key file',
+			'PostgreSQL 18 with TimescaleDB, a sign-in method (a Google OAuth client or email accounts), a TLS reverse proxy and a secrets key file',
 			'The Deploybot name and logo are not licensed under any code licence; forks must use a different name.'
 		]) {
 			assert.ok(text(parts).includes(line), line);

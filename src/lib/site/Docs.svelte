@@ -133,8 +133,8 @@
 	<p class={text}>
 		Two repositories hold everything: {@render external(REPO_URL('bot-agent'), 'bot-agent')} runs on each host (Apache-2.0),
 		and {@render external(APP_REPO_URL, 'bot-control-plane')} is the API, MCP server and console (AGPL-3.0-only). To host it
-		yourself you need a Linux server, PostgreSQL 18 with TimescaleDB, a Google OAuth client, a TLS reverse proxy and a
-		secrets key file.
+		yourself you need a Linux server, PostgreSQL 18 with TimescaleDB, a sign-in method (a Google OAuth client or email accounts),
+		a TLS reverse proxy and a secrets key file.
 	</p>
 	<div class="mt-5"><ComponentsDiagram /></div>
 	<p class="text-muted-foreground mt-4 max-w-2xl text-sm">
