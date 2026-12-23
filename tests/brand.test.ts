@@ -28,8 +28,8 @@ test('the manifest names Deploybot, starts on the site and its icons ship', () =
 test('the header shows the lockup for each theme and names the link Deploybot', () => {
 	const layout = read('src/routes/+layout.svelte');
 	assert.match(layout, /href={t\.home}\s+aria-label="Deploybot"/);
-	assert.match(layout, /src="\/brand\/lockup-light\.svg" alt="" class="h-6 w-auto dark:hidden"/);
-	assert.match(layout, /src="\/brand\/lockup-dark\.svg" alt="" class="hidden h-6 w-auto dark:block"/);
+	assert.match(layout, /src="\/brand\/lockup-light\.svg" alt="" class="h-6 w-auto max-\[359px\]:h-5 dark:hidden"/);
+	assert.match(layout, /src="\/brand\/lockup-dark\.svg" alt="" class="hidden h-6 w-auto max-\[359px\]:h-5 dark:block"/);
 	for (const file of ['lockup-light.svg', 'lockup-dark.svg'])
 		assert.ok(existsSync(new URL(`../static/brand/${file}`, import.meta.url)), file);
 });

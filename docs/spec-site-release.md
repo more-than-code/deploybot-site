@@ -10,7 +10,7 @@ the site deploys from a merge, with no token on any machine.
 
 | | Before | After |
 |---|---|---|
-| Source | bot-control-plane `site/` | this repo, at the root (`src/`, `static/`, `tests/`, `scripts/`, `design/`) |
+| Source | bot-control-plane `site/` | this repo, at the root (`src/`, `static/`, `tests/`, `scripts/`) |
 | Deploy | `site/scripts/deploy.sh` on Joe's Mac, Wrangler direct upload with a Cloudflare API token in `~/.config/deploybot/cloudflare-pages-token` | Cloudflare Pages Git integration: a push to `main` deploys production, a push to `dev` a preview. No token anywhere |
 | Pages project | `deploybot-site` (direct upload) | `deploybot-landing` (Git). A direct-upload project cannot be switched to Git |
 | Gates | by hand, before `deploy.sh` | CI on every PR and push to `dev`/`main` (`.github/workflows/ci.yml`), and Pages runs build and guard before publishing |

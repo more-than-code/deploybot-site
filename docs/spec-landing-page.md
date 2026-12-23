@@ -1,6 +1,7 @@
 # Spec: a simpler landing page and a Docs page
 
-Status: draft, waits for Joe's approval. Defect Drainer: DEF-20261223-landing-page-keep-it-to-the-value-move-t-egjx.
+Status: approved by Joe 2026-12-23 ("Build it as shown": both pages after the video merges, without the "Three ways to let AI
+run your servers" comparison, with a preview before it goes live). Defect Drainer: DEF-20261223-landing-page-keep-it-to-the-value-move-t-egjx.
 Tier 3 (a user-visible flow). No API, protocol or migration change.
 
 ## Goal

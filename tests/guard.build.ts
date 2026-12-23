@@ -50,7 +50,7 @@ before(() => {
 
 describe('built site guard', () => {
 	test('the expected pages and files exist', () => {
-		for (const rel of ['index.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', 'zh-cn.html', 'zh-cn/install.html', 'zh-tw.html', 'zh-tw/install.html', '404.html', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
+		for (const rel of ['index.html', 'docs.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', 'zh-cn.html', 'zh-cn/install.html', 'zh-tw.html', 'zh-tw/install.html', '404.html', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
 			assert.ok(existsSync(join(BUILD, rel)), rel);
 		}
 		for (const rel of ['manifest.webmanifest', 'favicon.ico', '_redirects', '_headers', 'brand/og-image.png']) {
@@ -116,7 +116,7 @@ describe('built site guard', () => {
 	});
 
 	test('sign-in links go to the console by absolute URL', () => {
-		for (const rel of ['index.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', 'zh-cn.html', 'zh-cn/install.html', 'zh-tw.html', 'zh-tw/install.html', '404.html']) {
+		for (const rel of ['index.html', 'docs.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', 'zh-cn.html', 'zh-cn/install.html', 'zh-tw.html', 'zh-tw/install.html', '404.html']) {
 			const html = file(rel);
 			assert.ok(html.includes('href="https://console.deploybot.dev/signin"'), rel);
 			assert.equal(html.includes('href="/signin"'), false, rel);
@@ -153,10 +153,54 @@ describe('built site guard', () => {
 		assert.match(css, /:has\(video[^{}]*:playing\)[^{}]*\.cover[^{}]*\{[^}]*visibility:\s*hidden/, 'the cover goes away');
 	});
 
-	test('sitemap.xml has exactly the eight apex URLs; robots.txt names it', () => {
+	test('every page has the family header: brand, page links, GitHub, one Sign in button and the same links in Menu', () => {
+		// The header record in docs/site.md, "Header".
+		const GITHUB = 'https://github.com/more-than-code/bot-control-plane';
+		const SIGN_IN = 'https://console.deploybot.dev/signin';
+		const links = (html: string) => [...html.matchAll(/<a\b[^>]*?\bhref="([^"]*)"/g)].map((m) => m[1] ?? '');
+		const pages = built.filter((f) => f.rel.endsWith('.html'));
+		assert.equal(pages.length, 10);
+		for (const f of pages) {
+			const zh = f.rel.match(/^zh-(cn|tw)/)?.[0];
+			const home = zh ? `/${zh}` : '/';
+			const nav = zh ? [`/${zh}#region-title`, `/${zh}/install`] : ['/docs'];
+			const header = f.text.slice(f.text.indexOf('<header'), f.text.indexOf('</header>')).replace(/<!--[\s\S]*?-->/g, '');
+			const switchStart = header.indexOf('<details data-slot="language-links"');
+			const switchEnd = header.indexOf('</details>', switchStart) + '</details>'.length;
+			assert.ok(switchStart > 0, `${f.rel}: language switch`);
+			const menuStart = header.indexOf('<details', switchEnd);
+			assert.ok(menuStart > 0, `${f.rel}: menu`);
+			assert.deepEqual(links(header.slice(0, switchStart)), [home, ...nav, GITHUB], f.rel);
+			assert.deepEqual(links(header.slice(switchEnd, menuStart)), [SIGN_IN], f.rel);
+			const languages = links(header.slice(switchStart, switchEnd));
+			assert.equal(languages.length, 3, f.rel);
+			assert.deepEqual(links(header.slice(menuStart)), [...nav, GITHUB, ...languages], f.rel);
+			assert.match(header, new RegExp(`<a[^>]*href="${home}"[^>]*aria-label="Deploybot"`), f.rel);
+			const github = [...header.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter((m) => m[1]?.includes(`href="${GITHUB}"`));
+			assert.equal(github.length, 2, f.rel);
+			for (const [, attrs = '', inner = ''] of github) {
+				assert.match(attrs, /aria-label="Deploybot on GitHub"/, f.rel);
+				assert.match(inner, /<svg[^>]*aria-hidden="true"[\s\S]*<\/svg>\s*GitHub$/, f.rel);
+			}
+			assert.equal(header.match(/[\s\"]bg-primary\s/g)?.length, 1, `${f.rel}: one button`);
+		}
+	});
+
+	test('setup detail is on /docs, not on the home page; every link between them reaches its anchor', () => {
+		const home = file('index.html');
+		const docs = file('docs.html');
+		for (const word of ['mcp.deploybot.dev', 'llms.txt and help me', '<pre', 'install.sh']) assert.equal(home.includes(word), false, word);
+		assert.ok(docs.includes('https://mcp.deploybot.dev/mcp') && docs.includes('llms.txt and help me'));
+		const anchors = new Set([...home.matchAll(/href="\/docs#([^"]+)"/g)].map((m) => m[1] ?? ''));
+		assert.deepEqual([...anchors].sort(), ['agent', 'parts', 'safety', 'start']);
+		for (const id of anchors) assert.ok(docs.includes(`id="${id}"`), id);
+	});
+
+	test('sitemap.xml has exactly the nine apex URLs; robots.txt names it', () => {
 		const locs = [...file('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
 		assert.deepEqual(locs, [
 			'https://deploybot.dev/',
+			'https://deploybot.dev/docs',
 			'https://deploybot.dev/guides/defect-drainer-worker',
 			'https://deploybot.dev/privacy',
 			'https://deploybot.dev/terms',

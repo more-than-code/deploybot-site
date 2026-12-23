@@ -1,0 +1,88 @@
+// Docs (/docs): the setup and technical detail the landing page leaves out (docs/spec-landing-page.md).
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { render } from 'svelte/server';
+import DocsPage from '../src/routes/docs/+page.svelte';
+import { INSTALL_GUIDE_URL, LLMS_PROMPT, MCP_URL, SIGN_IN_URL } from '../src/lib/site/links.ts';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const body = render(DocsPage).body.replace(/<!--[\s\S]*?-->/g, '');
+const text = (html: string) => html.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').replaceAll('&#39;', "'").replace(/\s+/g, ' ').trim();
+
+function section(id: string): string {
+	const start = body.indexOf(`<section id="${id}"`);
+	assert.ok(start >= 0, id);
+	const end = body.indexOf('<section', start + 1);
+	return body.slice(start, end < 0 ? undefined : end);
+}
+
+describe('Docs page', () => {
+	test('one h1; the contents list names every section, in order', () => {
+		assert.match(body, /<h1\b[^>]*>Docs<\/h1>/);
+		assert.equal(body.match(/<h1\b/g)?.length, 1);
+		const ids = [...body.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
+		assert.deepEqual(ids, ['start', 'agent', 'safety', 'features', 'parts', 'more']);
+		assert.deepEqual([...body.matchAll(/<a\b[^>]*href="#([^"]+)"/g)].map((m) => m[1]), ids);
+	});
+
+	test('the prompt and the MCP address are selectable in one click, and llms.txt names the same address', () => {
+		const agent = section('agent');
+		assert.deepEqual([...agent.matchAll(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g)].map((m) => text(m[1] ?? '')), [LLMS_PROMPT, MCP_URL]);
+		for (const [tag] of agent.matchAll(/<pre\b[^>]*>/g)) assert.match(tag, /\bselect-all\b/);
+		const llms = readFileSync(join(root, 'static/llms.txt'), 'utf8');
+		assert.ok(llms.includes(`MCP server at ${MCP_URL}`));
+		assert.ok(llms.includes('https://deploybot.dev/docs'), 'llms.txt links to Docs');
+		assert.ok(text(agent).includes('deploybot login'));
+	});
+
+	test('safety says what the landing page leaves out: plan then confirm, the root-owned list, rollback needs a health check', () => {
+		const safety = text(section('safety'));
+		for (const line of [
+			'Nothing runs until the plan is confirmed.',
+			"Each host has its own root-owned list of allowed images, projects and commands. Agents can't change it.",
+			'With a health check set, a failed deploy goes back to the previous container.'
+		]) {
+			assert.ok(safety.includes(line), line);
+		}
+	});
+
+	test('parts: both repos on main with their licences, what self-hosting needs, the diagram and the name rule', () => {
+		const parts = section('parts');
+		for (const href of ['bot-agent/tree/main', 'bot-control-plane']) {
+			assert.ok(parts.includes(`href="https://github.com/more-than-code/${href}"`), href);
+		}
+		for (const line of [
+			'Apache-2.0',
+			'AGPL-3.0-only',
+			'PostgreSQL 18 with TimescaleDB, a Google OAuth client, a TLS reverse proxy and a secrets key file',
+			'The Deploybot name and logo are not licensed under any code licence; forks must use a different name.'
+		]) {
+			assert.ok(text(parts).includes(line), line);
+		}
+		for (const id of ['components-title', 'components-portrait-title']) {
+			assert.ok(parts.includes(`<title id="${id}">Deploybot components</title>`), id);
+		}
+		assert.doesNotMatch(body, /™|&trade;|registered trademark/i);
+	});
+
+	test('every external link except the console sign-in opens in a new tab, safely, and says so', () => {
+		const external = [...body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter(
+			(m) => /\bhref="http/.test(m[1] ?? '') && !(m[1] ?? '').includes(`href="${SIGN_IN_URL}"`)
+		);
+		assert.ok(external.length >= 9);
+		for (const [, attrs = '', inner = ''] of external) {
+			assert.match(attrs, /\btarget="_blank"/, attrs);
+			assert.match(attrs, /\brel="noopener noreferrer"/, attrs);
+			assert.match(inner, /<span class="sr-only">\s*\(opens in a new tab\)<\/span>/, attrs);
+		}
+		assert.ok(section('start').includes(`href="${INSTALL_GUIDE_URL}"`));
+		assert.equal(INSTALL_GUIDE_URL, 'https://github.com/more-than-code/bot-agent/blob/main/docs/install.md');
+	});
+
+	test('no AI product names, versions or dev and production names', () => {
+		assert.doesNotMatch(text(body), /\b(Claude|Codex|Grok|ChatGPT|Gemini|Cursor)\b|\bv\d+\.\d+|\bus1\b|\bpi[1-4]\b|caddy/i);
+	});
+});
