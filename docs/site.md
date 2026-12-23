@@ -15,13 +15,18 @@ the console's copies of these pages are no longer served there and go in a later
 
 SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
 `prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
-time and the browser runs no JavaScript of ours. The one script is GoatCounter page-view counting
+time and the browser runs no JavaScript of ours. The one script in the build is GoatCounter page-view counting
 (Joe, 2026-12-13): `src/app.html` loads GoatCounter's versioned `https://gc.zgo.at/count.v5.js` with its
 published SRI hash (`integrity`, `crossorigin="anonymous"`; DD zavn), so a changed script does not run,
 with site code `deploybot`
 (`https://deploybot.goatcounter.com/count`) on every page; it sets no cookie, and the Privacy Policy
 names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
 `version.json` files SvelteKit still emits. `build/` then holds only HTML, CSS, images and text files.
+
+Cloudflare adds one more counter to the live site: Web Analytics (`https://static.cloudflareinsights.com/beacon.min.js`), switched on
+in the Cloudflare dashboard, not in this repo (Joe, 2026-12-23). `pnpm guard` can't see it. The Privacy Policy describes it from
+Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions, Data origin and collection, Core Web Vitals, read
+2026-12-23); switching it off, or adding another counter, changes the policy too.
 
 - `/` is the landing page (`About.svelte`, `build/index.html`): what Deploybot is worth to a visitor. `/docs` (`Docs.svelte`) has the
   setup and technical basics and links to the documentation in the repos, which it never copies (Joe, 2026-12-23;
@@ -37,12 +42,13 @@ names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
   Product Kit's `LanguageLinks` (`@more-than-code/product-kit-web`, a pinned release; a `<details>` of links, so it needs no JavaScript;
   DD 18vo). A language without the page gets its nearest one: its overview. Changes to the switch go to the kit, never a copy here. `/zh-cn` is Simplified,
   written for hosts in mainland China; `/zh-tw` is Traditional, in Taiwan's terms, without the mainland advice. They are not
-  a translation of every page: the overviews (`AboutZh.svelte`, words in `about-zh.ts`) are shorter than `/`, and the guides
-  (`InstallZhCn.svelte`, `InstallZhTw.svelte`, commands in `install-zh.ts`) cover an images-only host on the hosted service.
-  bot-agent `docs/install.md` is the authority: when a command or a printed line changes there, or a claim changes on `/`,
-  change it in both here too. The registry facts carry the date they were read from the vendors' docs (`CHECKED`). Nothing was
+  a translation of every page: the overviews are the landing page (`About.svelte`) with the words of `about-zh.ts`, no video and one
+  more section (below), and the guides (`InstallZhCn.svelte`, `InstallZhTw.svelte`, commands in `install-zh.ts`) cover an
+  images-only host on the hosted service and connecting an agent, since `/docs` is in English.
+  bot-agent `docs/install.md` is the authority: when a command or a printed line changes there, or a claim changes in
+  `about-en.ts`, change it in both here too. The registry facts carry the date they were read from the vendors' docs (`CHECKED`). Nothing was
   tested on a host in mainland China, and the `/zh-cn` pages say so; take that out only after a real test. The layout has its
-  Chinese words in `+layout.svelte`, the hero cycle's are in `hero-cycle.ts`, and `src/hooks.server.ts` sets `<html lang>` at
+  Chinese words in `+layout.svelte`, and `src/hooks.server.ts` sets `<html lang>` at
   build time. This is not a translation system: that belongs in Product Kit.
 - `src/routes/404/+page.svelte` is emitted as `build/404.html`, listed in `prerender.entries` because
   nothing links to it. Pages answers every unknown path with it and status 404, keeping the URL.
@@ -70,6 +76,8 @@ the sections changes the table in the same pull request; a new rank needs Joe's 
 | `limits` | What can my agent not do? | 3 | two short lists, link to Docs |
 | `source` | Can I check it or host it myself? | 5 | two sentences, link to Docs |
 | `start` | How do I begin? | 1 | closing band, repeats the hero's buttons |
+
+The Chinese landing pages have the same sections, and `region` (what to know before starting there) after `fit`; the header links to it.
 
 The page has no command, address, part name or tool jargon; that goes on `/docs`. It never says that a person approves every
 change (the plan is confirmed through the agent), and the limit an agent can't change is the server's own list, not the catalog.
@@ -102,6 +110,11 @@ browsers without `:playing`, the browser's own controls show over the poster, wh
 Every claim in the film must match the latest release, like the rest of the page; when one stops being true, change the film
 and the text under it. Browsers and Cloudflare keep a video file for hours, so a changed film gets a new file name
 (`pitch-2.mp4`). The voice is synthesized with Kokoro (open weights, Apache 2.0); the music and effects are our own.
+
+## The link preview image
+
+`static/brand/og-image.png` (1200 × 630) is drawn from `docs/images/og-image.svg`: the brand, the headline and the value line,
+so it changes when they do. To render it, open the SVG in Chromium at 1200 × 630 with the Inter font installed and take a screenshot.
 
 ## Commands
 

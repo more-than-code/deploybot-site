@@ -61,7 +61,7 @@ describe('landing page', () => {
 	});
 
 	test('the claims keep their limits', () => {
-		assert.ok(text(section('value')).includes('If a new version fails its health check, the last good one comes back'));
+		assert.ok(text(section('value')).includes('If a new version fails the check you set for it, the last good one comes back'));
 		assert.ok(text(section('value')).includes('Illustrative interface.'));
 		assert.ok(text(section('fit')).includes('Deploybot runs what you have built; it does not build your code.'));
 		// The plan is confirmed through the agent, so the page never says a person approves each change.

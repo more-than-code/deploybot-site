@@ -17,7 +17,7 @@
 	} = $props();
 
 	const image = `${SITE_URL}/brand/og-image.png`;
-	const imageAlt = 'How Deploybot lets AI agents run your servers';
+	const imageAlt = 'Deploybot: Let AI run your servers, without the keys';
 	const url = $derived(`${SITE_URL}${path}`);
 </script>
 

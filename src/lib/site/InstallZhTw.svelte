@@ -3,7 +3,7 @@
 	// images-only host on the hosted service, without the mainland China advice of InstallZhCn. bot-agent's
 	// docs/install.md is the authority for every command and printed line (release v0.2.24).
 	import { COPY, ENROL, GUIDE_PROSE, INSTALL, REACH, STATUS, UPGRADE, VERIFY } from './install-zh';
-	import { INSTALL_GUIDE_URL, INSTALL_PROMPT_TW, RELEASES_URL, SIGN_IN_URL, ZH_CN_INSTALL_PATH, ZH_TW_PATH } from './links';
+	import { INSTALL_GUIDE_URL, INSTALL_PROMPT_TW, LLMS_PROMPT_TW, MCP_URL, RELEASES_URL, SIGN_IN_URL, ZH_CN_INSTALL_PATH, ZH_TW_PATH } from './links';
 
 	const DOWNLOAD = `mkdir -p ~/bot-agent-install && cd ~/bot-agent-install
 curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z/bot-agent-vX.Y.Z.tar.gz
@@ -102,8 +102,19 @@ curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z
 			GitHub；其他儲存庫則填網域（Host）、使用者名稱（Username）和密碼或 token（Token）。這些資料會加密儲存，不要傳給 AI。
 		</li>
 		<li>新增一個 catalog 項目，映像檔寫完整位址和標籤，例如 <code>docker.io/library/nginx:1.29-alpine</code>。</li>
-		<li>部署。也可以直接請 AI agent 來做，它會先給你看計畫，等你確認。</li>
+		<li>部署。也可以直接請 AI agent 來做：每次變更都先提出計畫，確認後才執行。</li>
 	</ol>
+
+	<h2 id="connect">6. 連接你的 AI agent</h2>
+	<p>
+		把下面這句話傳給你的 agent。它會讀一份<a href="/llms.txt">寫給 agent 的指南（英文）</a>，再用中文幫你完成剩下的步驟：
+	</p>
+	<pre class="select-all"><code>{LLMS_PROMPT_TW}</code></pre>
+	<p>
+		也可以自己在 agent 的設定裡新增一個遠端 MCP 伺服器（Streamable HTTP），網址如下。agent 會在瀏覽器裡用你的 Google
+		帳號登入，權限和你在專案裡的角色一樣。
+	</p>
+	<pre class="select-all"><code>{MCP_URL}</code></pre>
 
 	<h2 id="limits">還要注意</h2>
 	<ul>

@@ -1,11 +1,14 @@
 <script lang="ts">
-	// The landing page: what Deploybot is worth to a visitor, in the order of the ranking table in docs/site.md
-	// (tests/about-page.test.ts reads it). No commands, addresses or part names here: those are on /docs.
+	// The landing page, in English and Chinese: what Deploybot is worth to a visitor, in the order of the ranking table
+	// in docs/site.md (tests/about-page.test.ts reads it). The words are in about-en.ts and about-zh.ts.
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import XIcon from '@lucide/svelte/icons/x';
+	import { ABOUT_EN, type AboutCopy, type Card } from './about-en';
 	import { DOCS_PATH } from './links';
 	import PitchVideo from './PitchVideo.svelte';
+
+	let { copy = ABOUT_EN }: { copy?: AboutCopy } = $props();
 
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 	const button = `inline-flex min-h-11 items-center rounded-lg px-4 font-medium ${focus}`;
@@ -16,57 +19,16 @@
 	const card = 'rounded-xl border p-5';
 	const picture = 'bg-card mb-4 flex h-28 flex-col justify-center gap-2 rounded-lg p-3 text-sm sm:h-32';
 
-	const steps = [
-		{
-			title: 'Add a server',
-			body: 'At home or in the cloud. You approve it from your phone, and it needs no open door to the internet.'
-		},
-		{ title: 'Choose what may run', body: 'List the apps you want on it. Anything else is refused.' },
-		{
-			title: 'Ask your agent',
-			body: 'Deploy, restart or go back to an earlier version from your chat, or do it yourself in the browser.'
-		}
-	];
-
-	const audiences = [
-		{
-			title: 'You, with a server at home or in the cloud',
-			body: 'Hand the deploy work to your agent, and keep the server to yourself.'
-		},
-		{
-			title: 'A small team that shares servers',
-			body: 'Each person and each project gets only the access it needs, with a record of every change.'
-		}
-	];
-
-	const limits = [
-		{
-			title: 'It can',
-			icon: CheckIcon,
-			colour: 'text-status-up',
-			items: [
-				'Deploy, restart, stop and roll back your apps',
-				'Read their logs and health to find a problem',
-				'Ask you for a password or a file it needs'
-			]
-		},
-		{
-			title: "It can't",
-			icon: XIcon,
-			colour: 'text-status-down',
-			items: [
-				'Open a command line on your server',
-				'See your passwords',
-				"Change a server's limits, or do more than your own role allows"
-			]
-		}
-	];
+	const limitLists = $derived([
+		{ ...copy.limits.can, icon: CheckIcon, colour: 'text-status-up' },
+		{ ...copy.limits.cannot, icon: XIcon, colour: 'text-status-down' }
+	]);
 </script>
 
 {#snippet actions()}
 	<div class="mt-6 flex flex-wrap items-center gap-3">
-		<a class={primaryButton} href="{DOCS_PATH}#start">Get started</a>
-		<a class={outlineButton} href="{DOCS_PATH}#agent">Connect your AI agent</a>
+		<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
+		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
 	</div>
 {/snippet}
 
@@ -77,10 +39,10 @@
 	</span>
 {/snippet}
 
-{#snippet box(name: string, note: string)}
+{#snippet box(item: Card)}
 	<div class="bg-background rounded-lg border p-3">
-		<p class="font-semibold">{name}</p>
-		<p class="text-muted-foreground text-sm">{note}</p>
+		<p class="font-semibold">{item.title}</p>
+		<p class="text-muted-foreground text-sm">{item.body}</p>
 	</div>
 {/snippet}
 
@@ -92,68 +54,70 @@
 {/snippet}
 
 <section class="pt-8 pb-8 sm:pt-14" aria-labelledby="hero-title">
-	<h1 id="hero-title" class="max-w-[18ch] text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-		Let AI run your servers, without the keys.
+	<h1
+		id="hero-title"
+		class={['max-w-[18ch] text-4xl font-semibold tracking-tight text-balance sm:text-5xl', copy.title.length > 1 && 'leading-snug sm:leading-snug']}
+	>
+		{#if copy.title.length === 1}{copy.title[0]}{:else}{#each copy.title as part (part)}<span class="whitespace-nowrap">{part}</span><wbr />{/each}{/if}
 	</h1>
 	<p class="text-muted-foreground mt-4 max-w-2xl text-lg">
-		Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you
-		ask, and never holds your server keys.
+		{copy.pitch}
 	</p>
 	{@render actions()}
-	<div class="mt-9"><PitchVideo /></div>
+	{#if copy.video}<div class="mt-9"><PitchVideo /></div>{/if}
 </section>
 
 <section id="value" class="py-8" aria-labelledby="value-title">
-	<h2 id="value-title" class={h2}>What Deploybot does for you</h2>
+	<h2 id="value-title" class={h2}>{copy.value.title}</h2>
 	<div class="mt-5 grid gap-4 sm:grid-cols-2">
 		<div class={card}>
 			<div class={picture} aria-hidden="true">
-				<span class="bg-primary text-primary-foreground self-end rounded-lg px-3 py-1.5">Ship the new version.</span>
-				<span class="bg-muted self-start rounded-lg px-3 py-1.5">Done. It is live and healthy.</span>
+				<span class="bg-primary text-primary-foreground self-end rounded-lg px-3 py-1.5">{copy.value.ship.ask}</span>
+				<span class="bg-muted self-start rounded-lg px-3 py-1.5">{copy.value.ship.done}</span>
 			</div>
-			<h3 class="text-lg font-semibold">Ship by asking</h3>
+			<h3 class="text-lg font-semibold">{copy.value.ship.title}</h3>
 			<p class="text-muted-foreground mt-1">
-				Ask your agent for the new version. It deploys it to your server and tells you how it went.
+				{copy.value.ship.body}
 			</p>
 		</div>
 		<div class={card}>
 			<div class={picture} aria-hidden="true">
-				<span>Database password</span>
+				<span>{copy.value.secret.label}</span>
 				<span class="bg-background border-input rounded-lg border px-3 py-1.5 tracking-widest">••••••••••••</span>
 			</div>
-			<h3 class="text-lg font-semibold">Your passwords stay with you</h3>
+			<h3 class="text-lg font-semibold">{copy.value.secret.title}</h3>
 			<p class="text-muted-foreground mt-1">
-				When your agent needs one, you type it on a private page. The chat never sees it.
+				{copy.value.secret.body}
 			</p>
 		</div>
 		<div class={card}>
 			<div class={picture} aria-hidden="true">
-				{@render status(false, 'New version: not healthy', '2:14')}
-				{@render status(true, 'Last good version: back', '2:15')}
+				{@render status(false, copy.value.rollback.bad, '2:14')}
+				{@render status(true, copy.value.rollback.good, '2:15')}
 			</div>
-			<h3 class="text-lg font-semibold">A bad release undoes itself</h3>
+			<h3 class="text-lg font-semibold">{copy.value.rollback.title}</h3>
 			<p class="text-muted-foreground mt-1">
-				If a new version fails its health check, the last good one comes back, even while you sleep.
+				{copy.value.rollback.body}
 			</p>
 		</div>
 		<div class={card}>
 			<div class={picture} aria-hidden="true">
-				{@render status(true, 'my-website', 'on the list, runs')}
-				{@render status(false, 'unknown-app', 'not on it, refused')}
+				{@render status(true, 'my-website', copy.value.limits.on)}
+				{@render status(false, 'unknown-app', copy.value.limits.off)}
 			</div>
-			<h3 class="text-lg font-semibold">Each server sets its own limits</h3>
+			<h3 class="text-lg font-semibold">{copy.value.limits.title}</h3>
 			<p class="text-muted-foreground mt-1">
-				Every server keeps a list of what may run on it. Your agent can't change that list.
+				{copy.value.limits.body}
 			</p>
 		</div>
 	</div>
-	<p class="text-muted-foreground mt-2 text-sm">Illustrative interface.</p>
+	<p class="text-muted-foreground mt-2 text-sm">{copy.value.note}</p>
 </section>
 
 <section id="how-it-works" class="py-8" aria-labelledby="how-it-works-title">
-	<h2 id="how-it-works-title" class={h2}>How it works</h2>
+	<h2 id="how-it-works-title" class={h2}>{copy.how.title}</h2>
 	<ol class="mt-5 grid gap-4 md:grid-cols-3" role="list">
-		{#each steps as step, index (step.title)}
+		{#each copy.how.steps as step, index (step.title)}
 			<li class={card}>
 				<span
 					class="bg-primary text-primary-foreground grid size-8 place-items-center rounded-full font-semibold"
@@ -167,26 +131,26 @@
 	<div
 		class="bg-card mt-4 grid items-center gap-3 rounded-xl p-4 text-center md:grid-cols-[1fr_6rem_1fr_6rem_1fr] md:p-6"
 		role="img"
-		aria-label="You work in your AI agent or your browser. Both sign in to Deploybot as you. Deploybot runs the apps on your list on your own servers."
+		aria-label={copy.how.picture.label}
 	>
 		<div class="grid gap-3">
-			{@render box('Your AI agent', 'you ask in chat')}
-			{@render box('Your browser', 'you see and decide')}
+			{@render box(copy.how.picture.agent)}
+			{@render box(copy.how.picture.browser)}
 		</div>
-		{@render arrow('signed in as you')}
+		{@render arrow(copy.how.picture.signedIn)}
 		<div class="bg-primary text-primary-foreground rounded-lg px-3 py-6">
 			<p class="font-semibold">Deploybot</p>
-			<p class="text-sm">checks your role and your list</p>
+			<p class="text-sm">{copy.how.picture.middle}</p>
 		</div>
-		{@render arrow('runs your apps')}
-		{@render box('Your servers', 'home server, VPS, cloud')}
+		{@render arrow(copy.how.picture.runs)}
+		{@render box(copy.how.picture.servers)}
 	</div>
 </section>
 
 <section id="fit" class="py-8" aria-labelledby="fit-title">
-	<h2 id="fit-title" class={h2}>Who it is for</h2>
+	<h2 id="fit-title" class={h2}>{copy.fit.title}</h2>
 	<div class="mt-5 grid gap-4 sm:grid-cols-2">
-		{#each audiences as audience (audience.title)}
+		{#each copy.fit.cards as audience (audience.title)}
 			<div class={card}>
 				<h3 class="text-lg font-semibold">{audience.title}</h3>
 				<p class="text-muted-foreground mt-1">{audience.body}</p>
@@ -194,15 +158,30 @@
 		{/each}
 	</div>
 	<p class="text-muted-foreground mt-4 max-w-2xl">
-		It suits you best when your app is already packaged as a container image. Deploybot runs what you have built; it does
-		not build your code.
+		{copy.fit.note}
 	</p>
 </section>
 
+{#if copy.region}
+	<section id="region" class="py-8" aria-labelledby="region-title">
+		<h2 id="region-title" class={h2}>{copy.region.title}</h2>
+		<p class="text-muted-foreground mt-3 max-w-2xl">{copy.region.note}</p>
+		<div class="mt-5 grid gap-4 sm:grid-cols-2">
+			{#each copy.region.cards as item (item.title)}
+				<div class={card}>
+					<h3 class="text-lg font-semibold">{item.title}</h3>
+					<p class="text-muted-foreground mt-1">{item.body}</p>
+				</div>
+			{/each}
+		</div>
+		<p class="mt-2"><a class={[linkClass, 'inline-flex min-h-11 items-center']} href={copy.region.link.href}>{copy.region.link.text}</a></p>
+	</section>
+{/if}
+
 <section id="limits" class="py-8" aria-labelledby="limits-title">
-	<h2 id="limits-title" class={h2}>What your agent can and can't do</h2>
+	<h2 id="limits-title" class={h2}>{copy.limits.title}</h2>
 	<div class="mt-5 grid gap-4 sm:grid-cols-2">
-		{#each limits as list (list.title)}
+		{#each limitLists as list (list.title)}
 			<div class={card}>
 				<h3 class="text-lg font-semibold">{list.title}</h3>
 				<ul class="mt-3 grid gap-2.5" role="list">
@@ -215,19 +194,19 @@
 			</div>
 		{/each}
 	</div>
-	<p class="mt-2"><a class={[linkClass, 'inline-flex min-h-11 items-center']} href="{DOCS_PATH}#safety">How Deploybot keeps this safe</a></p>
+	<p class="mt-2"><a class={[linkClass, 'inline-flex min-h-11 items-center']} href="{DOCS_PATH}#safety">{copy.limits.link}</a></p>
 </section>
 
 <section id="source" class="py-8" aria-labelledby="source-title">
-	<h2 id="source-title" class={h2}>Open source</h2>
+	<h2 id="source-title" class={h2}>{copy.source.title}</h2>
 	<p class="text-muted-foreground mt-3 max-w-2xl">
-		Use the hosted service, or run all of Deploybot on your own server. The code is public, so you can check what it does.
-		<a class={linkClass} href="{DOCS_PATH}#parts">See the parts and how to host it</a>
+		{copy.source.body}
+		<a class={linkClass} href="{DOCS_PATH}#parts">{copy.source.link}</a>
 	</p>
 </section>
 
 <section id="start" class="bg-card mt-8 rounded-xl p-6 sm:p-8" aria-labelledby="start-title">
-	<h2 id="start-title" class={h2}>Start with one server</h2>
-	<p class="text-muted-foreground mt-2">Add a server, choose one app, and ask your agent to deploy it.</p>
+	<h2 id="start-title" class={h2}>{copy.closing.title}</h2>
+	<p class="text-muted-foreground mt-2">{copy.closing.body}</p>
 	{@render actions()}
 </section>

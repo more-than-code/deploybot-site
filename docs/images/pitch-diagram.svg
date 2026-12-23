@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 496" role="img" aria-labelledby="t d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
   <title id="t">How Deploybot lets AI agents run your servers</title>
-  <desc id="d">People use the web console in a browser. Any MCP client, such as a coding agent, a chat app or your own script, connects to Deploybot over MCP, signed in as you. Deploybot acts with your project role, runs only what your catalog allows, and asks for a confirm step. Deploybot itself is hosted or self-hosted. Your servers run bot-agent, which dials out to Deploybot, so no ports are open. The agent never gets SSH keys or cloud tokens for the servers.</desc>
+  <desc id="d">People use the web console in a browser. Any MCP client, such as a coding agent, a chat app or your own script, connects to Deploybot over MCP, signed in as you. Deploybot acts with your project role, runs only what your catalog allows, and plans every change before it runs. Deploybot itself is hosted or self-hosted. Your servers run bot-agent, which dials out to Deploybot, so no ports are open. The agent never gets SSH keys or cloud tokens for the servers.</desc>
   <style>
     .bg { fill: #f8fafd; }
     .card { fill: #ffffff; stroke: #d5dde6; }
@@ -76,8 +76,8 @@
     <text class="muted" x="410" y="214" font-size="12">Approved programs, images</text>
     <rect class="soft" x="366" y="232" width="228" height="50" rx="10"/>
     <g class="line" transform="translate(378 247) scale(0.8333)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g>
-    <text class="ink" x="410" y="254" font-size="15" font-weight="600">3 · Confirm step</text>
-    <text class="muted" x="410" y="272" font-size="12">Plan first, then you confirm</text>
+    <text class="ink" x="410" y="254" font-size="15" font-weight="600">3 · Plan, then confirm</text>
+    <text class="muted" x="410" y="272" font-size="12">Nothing runs before the plan</text>
   </g>
 
   <!-- Servers -->

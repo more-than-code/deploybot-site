@@ -1,0 +1,134 @@
+// The words of the landing page (About.svelte), in English. The Chinese ones are in about-zh.ts and make the same
+// claims; change them together. No commands, addresses or part names here: those are on /docs.
+import { DOCS_PATH } from './links.ts';
+
+export type Card = { title: string; body: string };
+export type AboutCopy = {
+	/** The heading in parts that never break inside, so a phone doesn't split a Chinese word; one part in English. */
+	title: string[];
+	pitch: string;
+	/** The two buttons, in the hero and the closing band. */
+	start: { text: string; href: string };
+	agent: { text: string; href: string };
+	/** The pitch video has an English voice, so only the English page shows it. */
+	video: boolean;
+	value: {
+		title: string;
+		ship: Card & { ask: string; done: string };
+		secret: Card & { label: string };
+		rollback: Card & { bad: string; good: string };
+		limits: Card & { on: string; off: string };
+		note: string;
+	};
+	how: {
+		title: string;
+		steps: Card[];
+		picture: { label: string; agent: Card; browser: Card; signedIn: string; middle: string; runs: string; servers: Card };
+	};
+	fit: { title: string; cards: Card[]; note: string };
+	/** What to know before starting in this language's region; none in English. */
+	region?: { title: string; note: string; cards: Card[]; link: { text: string; href: string } };
+	limits: { title: string; can: { title: string; items: string[] }; cannot: { title: string; items: string[] }; link: string };
+	source: { title: string; body: string; link: string };
+	closing: Card;
+};
+
+export const ABOUT_EN: AboutCopy = {
+	title: ['Let AI run your servers, without the keys.'],
+	pitch:
+		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, and never holds your server keys.',
+	start: { text: 'Get started', href: `${DOCS_PATH}#start` },
+	agent: { text: 'Connect your AI agent', href: `${DOCS_PATH}#agent` },
+	video: true,
+	value: {
+		title: 'What Deploybot does for you',
+		ship: {
+			title: 'Ship by asking',
+			body: 'Ask your agent for the new version. It deploys it to your server and tells you how it went.',
+			ask: 'Ship the new version.',
+			done: 'Done. It is live and healthy.'
+		},
+		secret: {
+			title: 'Your passwords stay with you',
+			body: 'When your agent needs one, you type it on a private page. The chat never sees it.',
+			label: 'Database password'
+		},
+		rollback: {
+			title: 'A bad release undoes itself',
+			body: 'If a new version fails the check you set for it, the last good one comes back, even while you sleep.',
+			bad: 'New version: not healthy',
+			good: 'Last good version: back'
+		},
+		limits: {
+			title: 'Only what you allowed can run',
+			body: "Every server keeps its own list of what may run on it. Your agent can't change that list.",
+			on: 'on the list, runs',
+			off: 'not on it, refused'
+		},
+		note: 'Illustrative interface.'
+	},
+	how: {
+		title: 'How it works',
+		steps: [
+			{
+				title: 'Add a server',
+				body: 'At home or in the cloud. You approve it from your phone.'
+			},
+			{ title: 'Choose what may run', body: 'List the apps you want on it. Anything else is refused.' },
+			{
+				title: 'Ask your agent',
+				body: 'Deploy, restart or undo from your chat, or in your browser.'
+			}
+		],
+		picture: {
+			label:
+				'You work in your AI agent or your browser. Both sign in to Deploybot as you. Deploybot runs the apps on your list on your own servers.',
+			agent: { title: 'Your AI agent', body: 'you ask in chat' },
+			browser: { title: 'Your browser', body: 'you see and decide' },
+			signedIn: 'signed in as you',
+			middle: 'checks your role and your list',
+			runs: 'runs your apps',
+			servers: { title: 'Your servers', body: 'at home, rented or in the cloud' }
+		}
+	},
+	fit: {
+		title: 'Who it is for',
+		cards: [
+			{
+				title: 'You, with a server at home or in the cloud',
+				body: 'Hand the deploy work to your agent, and keep the server to yourself. It needs no door open to the internet.'
+			},
+			{
+				title: 'A small team that shares servers',
+				body: 'Each person and each project gets only the access it needs, with a record of every change.'
+			}
+		],
+		note: 'It suits you best when your app is already a container image: a packaged copy that is ready to run. Deploybot runs what you have built; it does not build your code.'
+	},
+	limits: {
+		title: "What your agent can and can't do",
+		can: {
+			title: 'It can',
+			items: [
+				'Deploy, restart, stop and roll back your apps',
+				'Read their logs and health to find a problem',
+				'Ask you for a password or a file it needs'
+			]
+		},
+		cannot: {
+			title: "It can't",
+			items: [
+				'Open a command line on your server',
+				'Approve a new server, or change who has access',
+				'Do more than your own role allows'
+			]
+		},
+		link: 'How Deploybot keeps this safe'
+	},
+	source: {
+		title: 'Check the code or host it yourself',
+		body: 'Use the hosted service, or run all of Deploybot on your own server. It is open source, so anyone can check what it does.',
+		link: 'See the parts and how to host it'
+	},
+	closing: { title: 'Start with one server', body: 'Add a server, choose one app, and ask your agent to deploy it.' }
+};

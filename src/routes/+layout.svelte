@@ -99,7 +99,7 @@
 	const rowLink = `hover:text-primary inline-flex min-h-11 items-center gap-2 rounded-sm whitespace-nowrap max-[641px]:hidden ${focus}`;
 	const menuLink = `flex min-h-12 items-center gap-2 rounded-sm font-medium ${focus}`;
 	const link =
-		'rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+		'inline-flex items-center rounded-sm underline underline-offset-4 max-[641px]:min-h-11 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 </script>
 
 <a
@@ -163,7 +163,7 @@
 		{@render children()}
 	</main>
 	<footer class="text-muted-foreground mx-auto w-[calc(100%-2rem)] max-w-[62rem] border-t py-6 text-sm">
-		<nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label={t.site}>
+		<nav class="flex flex-wrap gap-x-5 gap-y-2 max-[641px]:gap-y-0" aria-label={t.site}>
 			<a class={link} href={DOCS_PATH}>{t.docs}</a>
 			<a class={link} href="/llms.txt">{t.llms}</a>
 			<a class={link} href={DD_WORKER_GUIDE_PATH}>{t.worker}</a>

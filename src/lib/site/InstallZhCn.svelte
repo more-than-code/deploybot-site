@@ -4,7 +4,7 @@
 	// v0.2.24), and this page covers the usual images-only host. The registry facts come from each vendor's
 	// own docs on the date in CHECKED; recheck them when you change that date.
 	import { COPY, ENROL, GUIDE_PROSE, INSTALL, REACH, STATUS, UPGRADE, VERIFY } from './install-zh';
-	import { INSTALL_GUIDE_URL, INSTALL_PROMPT_CN, RELEASES_URL, SIGN_IN_URL, ZH_CN_PATH } from './links';
+	import { INSTALL_GUIDE_URL, INSTALL_PROMPT_CN, LLMS_PROMPT_CN, MCP_URL, RELEASES_URL, SIGN_IN_URL, ZH_CN_PATH } from './links';
 
 	const CHECKED = '2026-12-22';
 
@@ -145,13 +145,24 @@ docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
 			<code>ccr.ccs.tencentyun.com</code>），Username 填用户名，Token 填第 1 步说的密码。密码会加密保存，不要发给 AI。
 		</li>
 		<li>新建一个 catalog 条目，镜像写完整地址和标签，例如 <code>ccr.ccs.tencentyun.com/&lt;命名空间&gt;/nginx:1.29-alpine</code>。</li>
-		<li>部署。也可以直接让 AI agent 来做，它会先给你看计划，等你确认。</li>
+		<li>部署。也可以直接让 AI agent 来做：每次变更都先给出计划，确认后才执行。</li>
 	</ol>
 	<p>
 		<strong>已知限制：</strong>从代码看，对阿里云 ACR 的私有镜像，Deploybot 可能列不出标签，部署前的检查可能只显示
 		<code>the registry could not be checked</code>；我们还没有实际验证。腾讯云 TCR 和华为云 SWR 也没有测试过，可能会遇到同样的情况。遇到时手动填写标签就行。真正的拉取由 host
 		用你保存的登录信息完成，不依赖这项检查。
 	</p>
+
+	<h2 id="connect">6. 连接你的 AI agent</h2>
+	<p>
+		把下面这句话发给你的 agent。它会读一份<a href="/llms.txt">写给 agent 的指南（英文）</a>，再用中文帮你完成剩下的步骤：
+	</p>
+	<pre class="select-all"><code>{LLMS_PROMPT_CN}</code></pre>
+	<p>
+		也可以自己在 agent 的设置里添加一个远程 MCP 服务器（Streamable HTTP），地址如下。agent 会在浏览器里用你的 Google
+		账号登录，权限和你在项目里的角色一样。
+	</p>
+	<pre class="select-all"><code>{MCP_URL}</code></pre>
 
 	<h2 id="limits">还要注意</h2>
 	<ul>
