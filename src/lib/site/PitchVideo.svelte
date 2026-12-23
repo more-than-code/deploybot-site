@@ -27,9 +27,9 @@
 			<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" /><path d="M39 28v44l36-22z" /></svg>
 		</div>
 	</div>
-	<details class="mt-3">
+	<details class="mt-3 max-[641px]:mt-0">
 		<summary
-			class="text-primary focus-visible:outline-ring cursor-pointer text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+			class="text-primary focus-visible:outline-ring cursor-pointer text-sm font-medium max-[641px]:py-3 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
 			>Read what the video says</summary
 		>
 		<p id="video-text" class="text-muted-foreground mt-2 max-w-3xl text-sm">

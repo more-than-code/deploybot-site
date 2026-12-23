@@ -106,6 +106,11 @@ Every claim in the film must match the latest release, like the rest of the page
 and the text under it. Browsers and Cloudflare keep a video file for hours, so a changed film gets a new file name
 (`pitch-2.mp4`). The voice is synthesized with Kokoro (open weights, Apache 2.0); the music and effects are our own.
 
+## The link preview image
+
+`static/brand/og-image.png` (1200 × 630) is drawn from `docs/images/og-image.svg`: the brand, the headline and the value line,
+so it changes when they do. To render it, open the SVG in Chromium at 1200 × 630 with the Inter font installed and take a screenshot.
+
 ## Commands
 
 Node 22 or newer (`.node-version` pins 22 for Pages) and pnpm 10.

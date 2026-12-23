@@ -55,13 +55,13 @@ export const ABOUT_EN: AboutCopy = {
 		},
 		rollback: {
 			title: 'A bad release undoes itself',
-			body: 'If a new version fails its health check, the last good one comes back, even while you sleep.',
+			body: 'If a new version fails the check you set for it, the last good one comes back, even while you sleep.',
 			bad: 'New version: not healthy',
 			good: 'Last good version: back'
 		},
 		limits: {
-			title: 'Each server sets its own limits',
-			body: "Every server keeps a list of what may run on it. Your agent can't change that list.",
+			title: 'Only what you allowed can run',
+			body: "Every server keeps its own list of what may run on it. Your agent can't change that list.",
 			on: 'on the list, runs',
 			off: 'not on it, refused'
 		},
@@ -72,12 +72,12 @@ export const ABOUT_EN: AboutCopy = {
 		steps: [
 			{
 				title: 'Add a server',
-				body: 'At home or in the cloud. You approve it from your phone, and it needs no open door to the internet.'
+				body: 'At home or in the cloud. You approve it from your phone.'
 			},
 			{ title: 'Choose what may run', body: 'List the apps you want on it. Anything else is refused.' },
 			{
 				title: 'Ask your agent',
-				body: 'Deploy, restart or go back to an earlier version from your chat, or do it yourself in the browser.'
+				body: 'Deploy, restart or undo from your chat, or in your browser.'
 			}
 		],
 		picture: {
@@ -88,7 +88,7 @@ export const ABOUT_EN: AboutCopy = {
 			signedIn: 'signed in as you',
 			middle: 'checks your role and your list',
 			runs: 'runs your apps',
-			servers: { title: 'Your servers', body: 'home server, VPS, cloud' }
+			servers: { title: 'Your servers', body: 'at home, rented or in the cloud' }
 		}
 	},
 	fit: {
@@ -96,14 +96,14 @@ export const ABOUT_EN: AboutCopy = {
 		cards: [
 			{
 				title: 'You, with a server at home or in the cloud',
-				body: 'Hand the deploy work to your agent, and keep the server to yourself.'
+				body: 'Hand the deploy work to your agent, and keep the server to yourself. It needs no door open to the internet.'
 			},
 			{
 				title: 'A small team that shares servers',
 				body: 'Each person and each project gets only the access it needs, with a record of every change.'
 			}
 		],
-		note: 'It suits you best when your app is already packaged as a container image. Deploybot runs what you have built; it does not build your code.'
+		note: 'It suits you best when your app is already a container image: a packaged copy that is ready to run. Deploybot runs what you have built; it does not build your code.'
 	},
 	limits: {
 		title: "What your agent can and can't do",
@@ -119,15 +119,15 @@ export const ABOUT_EN: AboutCopy = {
 			title: "It can't",
 			items: [
 				'Open a command line on your server',
-				'See your passwords',
-				"Change a server's limits, or do more than your own role allows"
+				'Approve a new server, or change who has access',
+				'Do more than your own role allows'
 			]
 		},
 		link: 'How Deploybot keeps this safe'
 	},
 	source: {
-		title: 'Open source',
-		body: 'Use the hosted service, or run all of Deploybot on your own server. The code is public, so you can check what it does.',
+		title: 'Check the code or host it yourself',
+		body: 'Use the hosted service, or run all of Deploybot on your own server. It is open source, so anyone can check what it does.',
 		link: 'See the parts and how to host it'
 	},
 	closing: { title: 'Start with one server', body: 'Add a server, choose one app, and ask your agent to deploy it.' }
