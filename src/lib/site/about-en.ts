@@ -3,6 +3,15 @@
 import { DOCS_PATH } from './links.ts';
 
 export type Card = { title: string; body: string };
+/** One release told twice: the steps that are ready, the one that waits, and who does it. */
+export type Picture = {
+	ai: string;
+	ready: string[];
+	deploy: string;
+	before: { title: string; who: string; line: string };
+	after: { title: string; line: string };
+	note: string;
+};
 export type AboutCopy = {
 	/** The heading in parts that never break inside, so a phone doesn't split a Chinese word; one part in English. */
 	title: string[];
@@ -12,8 +21,8 @@ export type AboutCopy = {
 	agent: { text: string; href: string };
 	/** Beside the buttons: what a visitor must know before starting. The Terms describe the early access period. */
 	needs: string;
-	/** The pitch video has an English voice, so only the English page shows it. */
-	video: boolean;
+	/** The picture under the hero's text. None in English, which has the pitch video; its voice is English. */
+	picture?: Picture;
 	value: {
 		title: string;
 		ship: Card & { ask: string; done: string };
@@ -38,11 +47,10 @@ export type AboutCopy = {
 export const ABOUT_EN: AboutCopy = {
 	title: ['Let AI run your servers, without the keys.'],
 	pitch:
-		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, and never holds your server keys.',
+		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, without your server keys, the logins that open everything on a server.',
 	start: { text: 'Get started', href: `${DOCS_PATH}#start` },
 	agent: { text: 'Connect your AI agent', href: `${DOCS_PATH}#agent` },
 	needs: 'For Linux servers. Early access.',
-	video: true,
 	value: {
 		title: 'What Deploybot does for you',
 		ship: {
@@ -75,7 +83,7 @@ export const ABOUT_EN: AboutCopy = {
 		steps: [
 			{
 				title: 'Add a server',
-				body: 'At home or in the cloud. You approve it from your phone.'
+				body: 'At home or in the cloud. You run the setup once, then approve it from your phone.'
 			},
 			{ title: 'Choose your apps', body: 'Pick the apps this server may run. You can add more later.' },
 			{
@@ -103,7 +111,7 @@ export const ABOUT_EN: AboutCopy = {
 			},
 			{
 				title: 'A small team that shares servers',
-				body: 'Each person and each project gets only the access it needs, with a record of every change.'
+				body: 'Each person and each project gets only the access it needs, with a record of every change made through Deploybot.'
 			}
 		],
 		note: 'It suits you best when your app is already a container image: a packaged copy that is ready to run. Deploybot runs what you have built; it does not build your code.'
@@ -121,7 +129,7 @@ export const ABOUT_EN: AboutCopy = {
 		cannot: {
 			title: "It can't",
 			items: [
-				'Open a command line on your server',
+				'Open a command line on your server through Deploybot',
 				'Approve a new server, or change who has access',
 				'Do more than your own role allows'
 			]
@@ -133,5 +141,5 @@ export const ABOUT_EN: AboutCopy = {
 		body: 'Use the hosted service, or run all of Deploybot on your own server. It is open source, so anyone can check what it does.',
 		link: 'See the parts and how to host it'
 	},
-	closing: { title: 'Start with one server', body: 'Add a server, choose one app, and ask your agent to deploy it.' }
+	closing: { title: 'Start with one server', body: 'Try it with a small app first, and move the rest when you are ready.' }
 };

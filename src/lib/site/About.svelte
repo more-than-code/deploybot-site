@@ -6,6 +6,7 @@
 	import XIcon from '@lucide/svelte/icons/x';
 	import { ABOUT_EN, type AboutCopy, type Card } from './about-en';
 	import { DOCS_PATH } from './links';
+	import HeroPicture from './HeroPicture.svelte';
 	import PitchVideo from './PitchVideo.svelte';
 
 	let { copy = ABOUT_EN }: { copy?: AboutCopy } = $props();
@@ -61,7 +62,7 @@
 		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
 		<p class="text-muted-foreground text-sm">{copy.needs}</p>
 	</div>
-	{#if copy.video}<div class="mt-9"><PitchVideo /></div>{/if}
+	<div class="mt-9">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo />{/if}</div>
 </section>
 
 <section id="value" class="py-8" aria-labelledby="value-title">

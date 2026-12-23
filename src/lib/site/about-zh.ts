@@ -7,11 +7,18 @@ import { ZH_CN_INSTALL_PATH, ZH_TW_INSTALL_PATH } from './links.ts';
 
 export const ABOUT_CN: AboutCopy = {
 	title: ['让 AI 管理你的', '服务器，', '不用交出', '密钥。'],
-	pitch: '你的 AI agent 已经会写代码了。有了 Deploybot，它还能帮你上线：你说一声，它就部署到你自己的服务器上，而且始终拿不到服务器的密钥。',
+	pitch: '你的 AI agent 已经会写代码了。有了 Deploybot，它还能帮你上线：你说一声，它就部署到你自己的服务器上，不需要服务器的密钥，也就是能打开服务器上一切的登录凭证。',
 	start: { text: '开始使用', href: ZH_CN_INSTALL_PATH },
 	agent: { text: '连接你的 AI agent', href: `${ZH_CN_INSTALL_PATH}#connect` },
 	needs: '适用于 Linux 服务器，目前是早期试用阶段。',
-	video: false,
+	picture: {
+		ai: '你的 AI',
+		ready: ['代码写好了', '测试通过了'],
+		deploy: '部署上线',
+		before: { title: '现在', who: '等你动手', line: '交出密钥不放心，只好每次自己来。' },
+		after: { title: '有了 Deploybot', line: '你说一声就行，不用交出密钥。' },
+		note: '示意图。'
+	},
 	value: {
 		title: 'Deploybot 能帮你做什么',
 		ship: {
@@ -42,7 +49,7 @@ export const ABOUT_CN: AboutCopy = {
 	how: {
 		title: '怎么用',
 		steps: [
-			{ title: '添加一台服务器', body: '家里的或云上的都行。用手机就能批准。' },
+			{ title: '添加一台服务器', body: '家里的或云上的都行。安装只需做一次，然后用手机批准。' },
 			{ title: '选好应用', body: '选择这台服务器能运行的应用，以后还可以再加。' },
 			{ title: '让 agent 去做', body: '在聊天里部署、重启或回滚，也可以在浏览器里操作。' }
 		],
@@ -60,7 +67,7 @@ export const ABOUT_CN: AboutCopy = {
 		title: '适合谁用',
 		cards: [
 			{ title: '家里或云上有一台服务器的你', body: '把部署的活交给 agent，服务器仍由你掌控，也不需要对公网开放端口。' },
-			{ title: '共用服务器的小团队', body: '每个人、每个项目只有自己需要的权限，每次变更都有记录。' }
+			{ title: '共用服务器的小团队', body: '每个人、每个项目只有自己需要的权限，通过 Deploybot 做的每次变更都有记录。' }
 		],
 		note: '如果你的应用已经打包成容器镜像（打包好、可以直接运行的应用），用起来最合适。Deploybot 运行你构建好的东西，不负责构建代码。'
 	},
@@ -70,15 +77,15 @@ export const ABOUT_CN: AboutCopy = {
 		cards: [
 			{ title: '登录需要能访问 Google', body: '目前只支持 Google 账号登录，所以你的浏览器要能访问 Google。服务器本身不需要。' },
 			{ title: '不需要公网 IP', body: '服务器会主动连接海外的 Deploybot 服务端，断线后自动重连。' },
-			{ title: '镜像最好放在国内', body: 'Docker Hub 和 ghcr.io 在国内可能很慢或连不上，建议改用阿里云、腾讯云或华为云的镜像仓库。' },
+			{ title: '镜像最好放在国内', body: '镜像就是打包好的应用。海外存放镜像的网站（如 Docker Hub、ghcr.io）在国内可能很慢或连不上，建议放在阿里云、腾讯云或华为云。' },
 			{ title: '安装包可以先下载再上传', body: '服务器打不开 GitHub 时，可以在别的电脑下载后传过去。安装时不会再联网下载。' }
 		],
-		link: { text: '选择镜像仓库', href: `${ZH_CN_INSTALL_PATH}#images` }
+		link: { text: '选择存放镜像的地方', href: `${ZH_CN_INSTALL_PATH}#images` }
 	},
 	limits: {
 		title: '你的 agent 能做什么，不能做什么',
 		can: { title: '能', items: ['部署、重启、停止和回滚你的应用', '查看日志和健康状态，帮你找问题', '需要密码或文件时，请你来提供'] },
-		cannot: { title: '不能', items: ['在你的服务器上打开命令行', '批准新服务器，或更改谁有访问权限', '做超出你角色权限的事'] },
+		cannot: { title: '不能', items: ['通过 Deploybot 在你的服务器上打开命令行', '批准新服务器，或更改谁有访问权限', '做超出你角色权限的事'] },
 		link: 'Deploybot 如何保证安全（英文）'
 	},
 	source: {
@@ -86,16 +93,23 @@ export const ABOUT_CN: AboutCopy = {
 		body: '可以用我们托管的服务，也可以把整套 Deploybot 部署在自己的服务器上。它是开源的，做了什么谁都能查。',
 		link: '查看组成部分和自己部署的方法（英文）'
 	},
-	closing: { title: '先从一台服务器开始', body: '添加一台服务器，选一个应用，让你的 agent 去部署。' }
+	closing: { title: '先从一台服务器开始', body: '先拿一个小应用试试，放心了再把其他的搬过来。' }
 };
 
 export const ABOUT_TW: AboutCopy = {
 	title: ['讓 AI 管理你的', '伺服器，', '不必交出', '金鑰。'],
-	pitch: '你的 AI agent 已經會寫程式了。有了 Deploybot，它還能幫你上線：你說一聲，它就部署到你自己的伺服器上，而且始終拿不到伺服器的金鑰。',
+	pitch: '你的 AI agent 已經會寫程式了。有了 Deploybot，它還能幫你上線：你說一聲，它就部署到你自己的伺服器上，不需要伺服器的金鑰，也就是能打開伺服器上一切的登入憑證。',
 	start: { text: '開始使用', href: ZH_TW_INSTALL_PATH },
 	agent: { text: '連接你的 AI agent', href: `${ZH_TW_INSTALL_PATH}#connect` },
 	needs: '適用於 Linux 伺服器，目前是搶先體驗階段。',
-	video: false,
+	picture: {
+		ai: '你的 AI',
+		ready: ['程式碼寫好了', '測試通過了'],
+		deploy: '部署上線',
+		before: { title: '現在', who: '等你動手', line: '交出金鑰不放心，只好每次自己來。' },
+		after: { title: '有了 Deploybot', line: '你說一聲就行，不必交出金鑰。' },
+		note: '示意圖。'
+	},
 	value: {
 		title: 'Deploybot 能幫你做什麼',
 		ship: {
@@ -126,7 +140,7 @@ export const ABOUT_TW: AboutCopy = {
 	how: {
 		title: '怎麼用',
 		steps: [
-			{ title: '新增一台伺服器', body: '家裡的或雲端的都可以。用手機就能核准。' },
+			{ title: '新增一台伺服器', body: '家裡的或雲端的都可以。安裝只需做一次，然後用手機核准。' },
 			{ title: '選好應用程式', body: '選擇這台伺服器能執行的應用程式，以後還可以再加。' },
 			{ title: '請 agent 去做', body: '在聊天中部署、重新啟動或還原，也可以在瀏覽器裡操作。' }
 		],
@@ -144,7 +158,7 @@ export const ABOUT_TW: AboutCopy = {
 		title: '適合誰用',
 		cards: [
 			{ title: '家裡或雲端有一台伺服器的你', body: '把部署工作交給 agent，伺服器仍由你掌控，也不必對外開放連接埠。' },
-			{ title: '共用伺服器的小團隊', body: '每個人、每個專案只有自己需要的權限，每次變更都有紀錄。' }
+			{ title: '共用伺服器的小團隊', body: '每個人、每個專案只有自己需要的權限，透過 Deploybot 做的每次變更都有紀錄。' }
 		],
 		note: '如果你的應用程式已經打包成容器映像檔（打包好、可以直接執行的應用程式），用起來最合適。Deploybot 執行你建置好的東西，不負責建置程式碼。'
 	},
@@ -154,7 +168,7 @@ export const ABOUT_TW: AboutCopy = {
 		cards: [
 			{ title: '目前只能用 Google 帳號登入', body: '你的瀏覽器要能登入 Google。伺服器本身不需要連到 Google。' },
 			{ title: '不需要公用 IP', body: '伺服器會主動連線到 Deploybot，斷線後自動重新連線。' },
-			{ title: '映像檔由伺服器自己拉取', body: 'Docker Hub、ghcr.io 和其他映像檔儲存庫都可以用，只要在你允許的清單上。' },
+			{ title: '映像檔由伺服器自己下載', body: '映像檔就是打包好的應用程式。放在 Docker Hub、ghcr.io 或其他存放映像檔的網站都可以，只要在你允許的清單上。' },
 			{ title: '安裝時不會連網下載', body: '安裝套件下載後可以先驗證再安裝，也可以從別台電腦傳過去。' }
 		],
 		link: { text: '看安裝需求', href: `${ZH_TW_INSTALL_PATH}#need` }
@@ -162,7 +176,7 @@ export const ABOUT_TW: AboutCopy = {
 	limits: {
 		title: '你的 agent 能做什麼，不能做什麼',
 		can: { title: '能', items: ['部署、重新啟動、停止和還原你的應用程式', '查看日誌和健康狀態，幫你找問題', '需要密碼或檔案時，請你提供'] },
-		cannot: { title: '不能', items: ['在你的伺服器上開啟命令列', '核准新的伺服器，或更改誰有存取權限', '做超出你角色權限的事'] },
+		cannot: { title: '不能', items: ['透過 Deploybot 在你的伺服器上開啟命令列', '核准新的伺服器，或更改誰有存取權限', '做超出你角色權限的事'] },
 		link: 'Deploybot 如何確保安全（英文）'
 	},
 	source: {
@@ -170,5 +184,5 @@ export const ABOUT_TW: AboutCopy = {
 		body: '可以使用我們代管的服務，也可以把整套 Deploybot 架設在自己的伺服器上。它是開放原始碼，做了什麼誰都能查。',
 		link: '查看組成部分和自行架設的方法（英文）'
 	},
-	closing: { title: '先從一台伺服器開始', body: '新增一台伺服器，選一個應用程式，請你的 agent 去部署。' }
+	closing: { title: '先從一台伺服器開始', body: '先拿一個小應用程式試試，放心了再把其他的搬過來。' }
 };

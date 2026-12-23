@@ -45,7 +45,7 @@ describe('SEO site', () => {
 				page: AboutPage,
 				title: 'Deploybot: Let AI run your servers, without the keys',
 				description:
-					'Ask your AI agent to deploy to your own servers. It never holds your server keys, and each server keeps its own list of what may run. Open source; hosted or self-hosted.',
+					'Ask your AI agent to deploy to your own servers, without your server keys. Each server keeps its own list of what may run. Open source; hosted or self-hosted.',
 				url: 'https://deploybot.dev/'
 			},
 			{
@@ -79,7 +79,7 @@ describe('SEO site', () => {
 				page: ZhCnPage,
 				title: 'Deploybot：让 AI 管理你的服务器，不用交出密钥',
 				description:
-					'让 AI agent 把应用部署到你自己的服务器，它始终拿不到服务器的密钥，每台服务器都有自己的运行清单。开源，可使用托管服务或自己部署。',
+					'让 AI agent 把应用部署到你自己的服务器，不需要服务器的密钥，每台服务器都有自己的运行清单。开源，可使用托管服务或自己部署。',
 				url: 'https://deploybot.dev/zh-cn'
 			},
 			{
@@ -93,7 +93,7 @@ describe('SEO site', () => {
 				page: ZhTwPage,
 				title: 'Deploybot：讓 AI 管理你的伺服器，不必交出金鑰',
 				description:
-					'讓 AI agent 把應用程式部署到你自己的伺服器，它始終拿不到伺服器的金鑰，每台伺服器都有自己的執行清單。開放原始碼，可使用代管服務或自行架設。',
+					'讓 AI agent 把應用程式部署到你自己的伺服器，不需要伺服器的金鑰，每台伺服器都有自己的執行清單。開放原始碼，可使用代管服務或自行架設。',
 				url: 'https://deploybot.dev/zh-tw'
 			},
 			{

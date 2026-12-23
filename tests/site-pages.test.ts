@@ -179,12 +179,14 @@ describe('site pages', () => {
 			assert.equal(hrefs(body).filter((h) => h === guide).length, 2, 'the hero and the closing band');
 			assert.equal(hrefs(body).filter((h) => h === `${guide}#connect`).length, 1, 'the hero');
 			assert.ok(text(body).includes(google), google);
-			// The landing page's sections, with what to know about the region after fit; no video, whose voice is English.
+			// The landing page's sections, with what to know about the region after fit; a still picture in place of the video, whose voice is English.
 			const ids = (html: string) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
 			const english = ids(render(AboutPage).body);
 			english.splice(english.indexOf('fit') + 1, 0, 'region');
 			assert.deepEqual(ids(body), english);
 			assert.equal(body.includes('<video'), false);
+			assert.equal(body.match(/<figure data-hero-picture/g)?.length, 1);
+			assert.ok(body.indexOf('data-hero-picture') < body.indexOf('<section id="value"'), 'in the hero');
 			// The plan is confirmed through the agent, so the page never says a person confirms each change; no setup detail.
 			assert.doesNotMatch(text(body), /确认|確認|MCP|SSH|token|catalog/i);
 			assert.doesNotMatch(body, /<(pre|code|table)\b/);

@@ -43,7 +43,8 @@ describe('Docs page', () => {
 		for (const line of [
 			'Nothing runs until the plan is confirmed.',
 			"Each host has its own root-owned list of allowed images, projects and commands. Agents can't change it.",
-			'With a health check set, a failed deploy goes back to the previous container.'
+			"When a container's new version fails its health check, the previous one comes back, unless you turned that off.",
+			'A first deploy, a job or a systemd program has no automatic rollback.'
 		]) {
 			assert.ok(safety.includes(line), line);
 		}
