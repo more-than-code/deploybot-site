@@ -47,7 +47,7 @@ export type AboutCopy = {
 export const ABOUT_EN: AboutCopy = {
 	title: ['Let AI run your servers, without the keys.'],
 	pitch:
-		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, and never holds your server keys.',
+		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, and never holds your server keys, the logins that open everything on a server.',
 	start: { text: 'Get started', href: `${DOCS_PATH}#start` },
 	agent: { text: 'Connect your AI agent', href: `${DOCS_PATH}#agent` },
 	needs: 'For Linux servers. Early access.',
@@ -83,7 +83,7 @@ export const ABOUT_EN: AboutCopy = {
 		steps: [
 			{
 				title: 'Add a server',
-				body: 'At home or in the cloud. You approve it from your phone.'
+				body: 'At home or in the cloud. You run the setup once, then approve it from your phone.'
 			},
 			{ title: 'Choose your apps', body: 'Pick the apps this server may run. You can add more later.' },
 			{
@@ -141,5 +141,5 @@ export const ABOUT_EN: AboutCopy = {
 		body: 'Use the hosted service, or run all of Deploybot on your own server. It is open source, so anyone can check what it does.',
 		link: 'See the parts and how to host it'
 	},
-	closing: { title: 'Start with one server', body: 'Add a server, choose one app, and ask your agent to deploy it.' }
+	closing: { title: 'Start with one server', body: 'Try it with a small app first, and move the rest when you are ready.' }
 };

@@ -7,7 +7,7 @@ import { ZH_CN_INSTALL_PATH, ZH_TW_INSTALL_PATH } from './links.ts';
 
 export const ABOUT_CN: AboutCopy = {
 	title: ['让 AI 管理你的', '服务器，', '不用交出', '密钥。'],
-	pitch: '你的 AI agent 已经会写代码了。有了 Deploybot，它还能帮你上线：你说一声，它就部署到你自己的服务器上，而且始终拿不到服务器的密钥。',
+	pitch: '你的 AI agent 已经会写代码了。有了 Deploybot，它还能帮你上线：你说一声，它就部署到你自己的服务器上，而且始终拿不到服务器的密钥，也就是能打开服务器上一切的登录凭证。',
 	start: { text: '开始使用', href: ZH_CN_INSTALL_PATH },
 	agent: { text: '连接你的 AI agent', href: `${ZH_CN_INSTALL_PATH}#connect` },
 	needs: '适用于 Linux 服务器，目前是早期试用阶段。',
@@ -49,7 +49,7 @@ export const ABOUT_CN: AboutCopy = {
 	how: {
 		title: '怎么用',
 		steps: [
-			{ title: '添加一台服务器', body: '家里的或云上的都行。用手机就能批准。' },
+			{ title: '添加一台服务器', body: '家里的或云上的都行。安装只需做一次，然后用手机批准。' },
 			{ title: '选好应用', body: '选择这台服务器能运行的应用，以后还可以再加。' },
 			{ title: '让 agent 去做', body: '在聊天里部署、重启或回滚，也可以在浏览器里操作。' }
 		],
@@ -93,12 +93,12 @@ export const ABOUT_CN: AboutCopy = {
 		body: '可以用我们托管的服务，也可以把整套 Deploybot 部署在自己的服务器上。它是开源的，做了什么谁都能查。',
 		link: '查看组成部分和自己部署的方法（英文）'
 	},
-	closing: { title: '先从一台服务器开始', body: '添加一台服务器，选一个应用，让你的 agent 去部署。' }
+	closing: { title: '先从一台服务器开始', body: '先拿一个小应用试试，放心了再把其他的搬过来。' }
 };
 
 export const ABOUT_TW: AboutCopy = {
 	title: ['讓 AI 管理你的', '伺服器，', '不必交出', '金鑰。'],
-	pitch: '你的 AI agent 已經會寫程式了。有了 Deploybot，它還能幫你上線：你說一聲，它就部署到你自己的伺服器上，而且始終拿不到伺服器的金鑰。',
+	pitch: '你的 AI agent 已經會寫程式了。有了 Deploybot，它還能幫你上線：你說一聲，它就部署到你自己的伺服器上，而且始終拿不到伺服器的金鑰，也就是能打開伺服器上一切的登入憑證。',
 	start: { text: '開始使用', href: ZH_TW_INSTALL_PATH },
 	agent: { text: '連接你的 AI agent', href: `${ZH_TW_INSTALL_PATH}#connect` },
 	needs: '適用於 Linux 伺服器，目前是搶先體驗階段。',
@@ -140,7 +140,7 @@ export const ABOUT_TW: AboutCopy = {
 	how: {
 		title: '怎麼用',
 		steps: [
-			{ title: '新增一台伺服器', body: '家裡的或雲端的都可以。用手機就能核准。' },
+			{ title: '新增一台伺服器', body: '家裡的或雲端的都可以。安裝只需做一次，然後用手機核准。' },
 			{ title: '選好應用程式', body: '選擇這台伺服器能執行的應用程式，以後還可以再加。' },
 			{ title: '請 agent 去做', body: '在聊天中部署、重新啟動或還原，也可以在瀏覽器裡操作。' }
 		],
@@ -184,5 +184,5 @@ export const ABOUT_TW: AboutCopy = {
 		body: '可以使用我們代管的服務，也可以把整套 Deploybot 架設在自己的伺服器上。它是開放原始碼，做了什麼誰都能查。',
 		link: '查看組成部分和自行架設的方法（英文）'
 	},
-	closing: { title: '先從一台伺服器開始', body: '新增一台伺服器，選一個應用程式，請你的 agent 去部署。' }
+	closing: { title: '先從一台伺服器開始', body: '先拿一個小應用程式試試，放心了再把其他的搬過來。' }
 };
