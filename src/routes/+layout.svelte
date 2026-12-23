@@ -111,8 +111,8 @@
 	<header class="bg-background relative border-b max-[641px]:sticky max-[641px]:top-0 max-[641px]:z-20">
 		<nav class="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4" aria-label={t.main}>
 			<a class={['flex min-h-11 min-w-0 items-center rounded-sm', focus]} href={t.home} aria-label="Deploybot">
-				<img src="/brand/lockup-light.svg" alt="" class="h-6 w-auto max-[359px]:h-5 dark:hidden" />
-				<img src="/brand/lockup-dark.svg" alt="" class="hidden h-6 w-auto max-[359px]:h-5 dark:block" />
+				<img src="/brand/lockup-light.svg" alt="" class="h-7 w-auto max-[359px]:h-6 dark:hidden" />
+				<img src="/brand/lockup-dark.svg" alt="" class="hidden h-7 w-auto max-[359px]:h-6 dark:block" />
 			</a>
 			<div class="flex items-center gap-2 min-[641px]:gap-5">
 				{#each t.nav as item (item.href)}

@@ -28,8 +28,8 @@ test('the manifest names Deploybot, starts on the site and its icons ship', () =
 test('the header shows the lockup for each theme and names the link Deploybot', () => {
 	const layout = read('src/routes/+layout.svelte');
 	assert.match(layout, /href={t\.home}\s+aria-label="Deploybot"/);
-	assert.match(layout, /src="\/brand\/lockup-light\.svg" alt="" class="h-6 w-auto max-\[359px\]:h-5 dark:hidden"/);
-	assert.match(layout, /src="\/brand\/lockup-dark\.svg" alt="" class="hidden h-6 w-auto max-\[359px\]:h-5 dark:block"/);
+	assert.match(layout, /src="\/brand\/lockup-light\.svg" alt="" class="h-7 w-auto max-\[359px\]:h-6 dark:hidden"/);
+	assert.match(layout, /src="\/brand\/lockup-dark\.svg" alt="" class="hidden h-7 w-auto max-\[359px\]:h-6 dark:block"/);
 	for (const file of ['lockup-light.svg', 'lockup-dark.svg'])
 		assert.ok(existsSync(new URL(`../static/brand/${file}`, import.meta.url)), file);
 });
@@ -39,8 +39,15 @@ test('the brand SVGs are plain shapes: no mask, clip or filter a browser can fai
 	for (const file of ['favicon.svg', 'lockup-light.svg', 'lockup-dark.svg']) {
 		const svg = read(`static/brand/${file}`);
 		assert.match(svg, /<path /, file);
-		assert.doesNotMatch(svg, /<(mask|clipPath|filter|rect|use)\b|url\(/, file);
+		assert.doesNotMatch(svg, /<(mask|clipPath|filter|use)\b|url\(/, file);
 	}
+});
+
+test('one drawing: each lockup holds the mark of favicon.svg, shape for shape', () => {
+	const mark = read('static/brand/favicon.svg').match(/<(?:rect|path) [^>]*>/g) ?? [];
+	assert.equal(mark.length, 8);
+	for (const file of ['lockup-light.svg', 'lockup-dark.svg'])
+		assert.deepEqual((read(`static/brand/${file}`).match(/<(?:rect|path) [^>]*>/g) ?? []).slice(0, mark.length), mark, file);
 });
 
 test('static/favicon.ico is an ICO that embeds the brand PNGs', () => {
