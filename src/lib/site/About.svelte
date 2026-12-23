@@ -25,13 +25,6 @@
 	]);
 </script>
 
-{#snippet actions()}
-	<div class="mt-6 flex flex-wrap items-center gap-3">
-		<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
-		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
-	</div>
-{/snippet}
-
 {#snippet status(good: boolean, name: string, state: string)}
 	<span class="flex items-center gap-2">
 		<span class={['size-2.5 shrink-0 rounded-full', good ? 'bg-status-up' : 'bg-status-down']}></span>
@@ -56,14 +49,18 @@
 <section class="pt-8 pb-8 sm:pt-14" aria-labelledby="hero-title">
 	<h1
 		id="hero-title"
-		class={['max-w-[18ch] text-4xl font-semibold tracking-tight text-balance sm:text-5xl', copy.title.length > 1 && 'leading-snug sm:leading-snug']}
+		class={['text-4xl font-semibold tracking-tight text-balance max-lg:max-w-[18ch] sm:text-5xl', copy.title.length > 1 && 'leading-snug sm:leading-snug']}
 	>
 		{#if copy.title.length === 1}{copy.title[0]}{:else}{#each copy.title as part (part)}<span class="whitespace-nowrap">{part}</span><wbr />{/each}{/if}
 	</h1>
 	<p class="text-muted-foreground mt-4 max-w-2xl text-lg">
 		{copy.pitch}
 	</p>
-	{@render actions()}
+	<div class="mt-6 flex flex-wrap items-center gap-3">
+		<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
+		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
+		<p class="text-muted-foreground text-sm">{copy.needs}</p>
+	</div>
 	{#if copy.video}<div class="mt-9"><PitchVideo /></div>{/if}
 </section>
 
@@ -208,5 +205,5 @@
 <section id="start" class="bg-card mt-8 rounded-xl p-6 sm:p-8" aria-labelledby="start-title">
 	<h2 id="start-title" class={h2}>{copy.closing.title}</h2>
 	<p class="text-muted-foreground mt-2">{copy.closing.body}</p>
-	{@render actions()}
+	<p class="mt-6"><a class={primaryButton} href={copy.start.href}>{copy.start.text}</a></p>
 </section>

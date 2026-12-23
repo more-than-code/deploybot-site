@@ -48,6 +48,8 @@ describe('landing page', () => {
 		assert.match(hero, /<h1\b[^>]*>\s*Let AI run your servers, without the keys\.\s*<\/h1>/);
 		assert.ok(text(hero).includes('it deploys to your own servers when you ask, and never holds your server keys.'));
 		assert.deepEqual([...hero.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start', '/docs#agent']);
+		assert.ok(text(hero).includes('For Linux servers. Early access.'), 'what to know before starting');
+		assert.deepEqual([...section('start').matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start'], 'the closing band');
 		assert.ok(hero.indexOf('<video') > hero.indexOf('/docs#agent'), 'the video is under the actions');
 	});
 

@@ -10,12 +10,13 @@ export const ABOUT_CN: AboutCopy = {
 	pitch: '你的 AI agent 已经会写代码了。有了 Deploybot，它还能帮你上线：你说一声，它就部署到你自己的服务器上，而且始终拿不到服务器的密钥。',
 	start: { text: '开始使用', href: ZH_CN_INSTALL_PATH },
 	agent: { text: '连接你的 AI agent', href: `${ZH_CN_INSTALL_PATH}#connect` },
+	needs: '适用于 Linux 服务器，目前是早期试用阶段。',
 	video: false,
 	value: {
 		title: 'Deploybot 能帮你做什么',
 		ship: {
 			title: '说一声就能上线',
-			body: '告诉 agent 你要上线新版本，它会部署到你的服务器，再告诉你结果。',
+			body: '告诉 agent 你要上线新版本，它会先列出计划，部署到你的服务器，再告诉你结果。',
 			ask: '把新版本上线。',
 			done: '好了，已上线，运行正常。'
 		},
@@ -42,15 +43,15 @@ export const ABOUT_CN: AboutCopy = {
 		title: '怎么用',
 		steps: [
 			{ title: '添加一台服务器', body: '家里的或云上的都行。用手机就能批准。' },
-			{ title: '选好能运行什么', body: '列出你想在上面运行的应用，其他的一律拒绝。' },
+			{ title: '选好应用', body: '选择这台服务器能运行的应用，以后还可以再加。' },
 			{ title: '让 agent 去做', body: '在聊天里部署、重启或回滚，也可以在浏览器里操作。' }
 		],
 		picture: {
-			label: '你在 AI agent 或浏览器里操作，两者都以你的身份登录 Deploybot。Deploybot 在你自己的服务器上运行清单里的应用。',
+			label: '你在 AI agent 或浏览器里操作，两者都以你的身份登录 Deploybot。Deploybot 在你自己的服务器上运行你选好的应用。',
 			agent: { title: '你的 AI agent', body: '你在聊天里提要求' },
 			browser: { title: '你的浏览器', body: '你来查看和决定' },
 			signedIn: '以你的身份',
-			middle: '检查你的角色和清单',
+			middle: '检查你的权限',
 			runs: '运行你的应用',
 			servers: { title: '你的服务器', body: '家里的、租用的或云上的' }
 		}
@@ -93,12 +94,13 @@ export const ABOUT_TW: AboutCopy = {
 	pitch: '你的 AI agent 已經會寫程式了。有了 Deploybot，它還能幫你上線：你說一聲，它就部署到你自己的伺服器上，而且始終拿不到伺服器的金鑰。',
 	start: { text: '開始使用', href: ZH_TW_INSTALL_PATH },
 	agent: { text: '連接你的 AI agent', href: `${ZH_TW_INSTALL_PATH}#connect` },
+	needs: '適用於 Linux 伺服器，目前是搶先體驗階段。',
 	video: false,
 	value: {
 		title: 'Deploybot 能幫你做什麼',
 		ship: {
 			title: '說一聲就能上線',
-			body: '告訴 agent 你要上線新版本，它會部署到你的伺服器，再告訴你結果。',
+			body: '告訴 agent 你要上線新版本，它會先列出計畫，部署到你的伺服器，再告訴你結果。',
 			ask: '把新版本上線。',
 			done: '好了，已上線，運作正常。'
 		},
@@ -125,15 +127,15 @@ export const ABOUT_TW: AboutCopy = {
 		title: '怎麼用',
 		steps: [
 			{ title: '新增一台伺服器', body: '家裡的或雲端的都可以。用手機就能核准。' },
-			{ title: '選好能執行什麼', body: '列出你想在上面執行的應用程式，其他的一律拒絕。' },
+			{ title: '選好應用程式', body: '選擇這台伺服器能執行的應用程式，以後還可以再加。' },
 			{ title: '請 agent 去做', body: '在聊天中部署、重新啟動或還原，也可以在瀏覽器裡操作。' }
 		],
 		picture: {
-			label: '你在 AI agent 或瀏覽器裡操作，兩者都以你的身分登入 Deploybot。Deploybot 在你自己的伺服器上執行清單裡的應用程式。',
+			label: '你在 AI agent 或瀏覽器裡操作，兩者都以你的身分登入 Deploybot。Deploybot 在你自己的伺服器上執行你選好的應用程式。',
 			agent: { title: '你的 AI agent', body: '你在聊天中提出要求' },
 			browser: { title: '你的瀏覽器', body: '你來查看和決定' },
 			signedIn: '以你的身分',
-			middle: '檢查你的角色和清單',
+			middle: '檢查你的權限',
 			runs: '執行你的應用程式',
 			servers: { title: '你的伺服器', body: '家裡的、租用的或雲端的' }
 		}

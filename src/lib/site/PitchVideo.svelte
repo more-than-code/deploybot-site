@@ -6,7 +6,7 @@
 </script>
 
 <div class="mt-2 min-w-0 lg:col-span-2">
-	<div class="player bg-card relative isolate overflow-hidden rounded-xl border">
+	<div data-hero-picture class="player bg-card relative isolate overflow-hidden rounded-xl border">
 		<!-- Every line the voice speaks is also on screen, and the text below repeats it, so there is no caption track. -->
 		<!-- preload="metadata": with "none", Chrome ignores a click on the picture and its play button. -->
 		<!-- svelte-ignore a11y_media_has_caption -->
@@ -17,14 +17,14 @@
 			preload="metadata"
 			width="1920"
 			height="1080"
-			poster="/video/pitch-1-cover.webp"
+			poster="/video/pitch-2-cover.webp"
 			aria-label="Why let AI deploy with Deploybot, in about a minute"
 			aria-describedby="video-text"
 		>
-			<source src="/video/pitch-1.mp4" type="video/mp4" />
+			<source src="/video/pitch-2.mp4" type="video/mp4" />
 		</video>
 		<div class="cover" aria-hidden="true">
-			<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" /><path d="M39 28v44l36-22z" /></svg>
+			<span class="play"><svg viewBox="0 0 100 100"><path d="M22 8v84l70-42z" /></svg><span>Watch<span class="max-sm:hidden">{' the video'}</span></span><span class="length">1:05</span></span>
 		</div>
 	</div>
 	<details class="mt-3 max-[641px]:mt-0">
@@ -59,7 +59,7 @@
 			position: absolute;
 			inset: 0;
 			z-index: 1;
-			background: url('/video/pitch-1-cover.webp') center / cover;
+			background: url('/video/pitch-2-cover.webp') center / cover;
 			pointer-events: none;
 			transition: visibility 0s 1000000s;
 		}
@@ -89,17 +89,29 @@
 			}
 		}
 	}
-	svg {
+	/* Under the headline of the cover picture, so it is on the first screen and covers nothing. */
+	.play {
 		position: absolute;
-		inset: 0;
-		margin: auto;
-		width: 11%;
-		overflow: visible;
+		top: 52%;
+		left: 5.8%;
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+		border-radius: 999px;
+		padding: 0.7em 1.2em;
+		background: var(--primary);
+		color: var(--primary-foreground);
+		font-size: clamp(0.75rem, 1.9vw, 1.125rem);
+		font-weight: 600;
+		line-height: 1.3;
+		white-space: nowrap;
 	}
-	circle {
-		fill: var(--primary);
+	.length {
+		font-variant-numeric: tabular-nums;
+		font-weight: 400;
 	}
-	path {
-		fill: var(--primary-foreground);
+	svg {
+		width: 0.9em;
+		fill: currentColor;
 	}
 </style>

@@ -75,7 +75,7 @@ the sections changes the table in the same pull request; a new rank needs Joe's 
 | `fit` | Is it for me? | 3 | two cards and one line on what it does not do |
 | `limits` | What can my agent not do? | 3 | two short lists, link to Docs |
 | `source` | Can I check it or host it myself? | 5 | two sentences, link to Docs |
-| `start` | How do I begin? | 1 | closing band, repeats the hero's buttons |
+| `start` | How do I begin? | 1 | closing band, repeats the hero's first button |
 
 The Chinese landing pages have the same sections, and `region` (what to know before starting there) after `fit`; the header links to it.
 
@@ -95,7 +95,7 @@ The family Site header, the same on every page (the 404 included); `pnpm guard` 
 | Main product repo | `https://github.com/more-than-code/bot-control-plane` |
 | Page links, in order | Docs. Chinese pages: their overview's "before you start" section and their install guide |
 | Sign in | `https://console.deploybot.dev/signin` |
-| Exceptions | The language switch, before Sign in; on phones the languages are the last row of Menu. The brand is the lockup picture, which holds the mark and the name |
+| Exceptions | The language switch, before Sign in (Joe asked for it, 2026-12-22); on phones the languages are the last row of Menu. The brand is the lockup picture, which holds the mark and the name |
 
 Above 640 px everything is in one row; at 640 px and below the row is the brand, Sign in and Menu, and stays at the top.
 
@@ -109,7 +109,9 @@ browsers without `:playing`, the browser's own controls show over the poster, wh
 
 Every claim in the film must match the latest release, like the rest of the page; when one stops being true, change the film
 and the text under it. Browsers and Cloudflare keep a video file for hours, so a changed film gets a new file name
-(`pitch-2.mp4`). The voice is synthesized with Kokoro (open weights, Apache 2.0); the music and effects are our own.
+(`pitch-3.mp4`). The film's first frame is the cover picture, a full scene, so play starts without a jump: a new cover
+means a new opening. The play button lies on the cover's empty left side, with the length, and shows on the first screen at
+1280x800. The voice is synthesized with Kokoro (open weights, Apache 2.0); the music and effects are our own.
 
 ## The link preview image
 
