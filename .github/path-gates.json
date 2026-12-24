@@ -18,7 +18,7 @@
     },
     {
       "name": "all",
-      "paths": [".github/**", "scripts/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".node-version", ".gitignore", "skill-forge.json"],
+      "paths": [".github/**", "scripts/**", "site-check.config.mjs", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".node-version", ".gitignore", "skill-forge.json"],
       "skip": []
     }
   ]

@@ -148,17 +148,6 @@ describe('SEO site', () => {
 		assert.equal(heads.includes('Home Lab'), false);
 	});
 
-	test('static/brand/og-image.png is a PNG whose size matches the og:image tags', () => {
-		const png = readFileSync(join(root, 'static/brand/og-image.png'));
-		assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-		assert.equal(png.subarray(12, 16).toString('ascii'), 'IHDR');
-		const { head } = render(AboutPage);
-		assert.equal(png.readUInt32BE(16), 1200);
-		assert.equal(png.readUInt32BE(20), 630);
-		assert.equal(meta(head, 'og:image:width'), String(png.readUInt32BE(16)));
-		assert.equal(meta(head, 'og:image:height'), String(png.readUInt32BE(20)));
-	});
-
 	test('sitemap.xml lists exactly the nine apex pages, with no lastmod', () => {
 		const xml = read('static/sitemap.xml');
 		assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
@@ -176,9 +165,5 @@ describe('SEO site', () => {
 			'https://deploybot.dev/zh-tw/install'
 		]);
 		assert.equal(xml.includes('lastmod'), false);
-	});
-
-	test('robots.txt names the apex sitemap', () => {
-		assert.ok(read('static/robots.txt').split('\n').includes('Sitemap: https://deploybot.dev/sitemap.xml'));
 	});
 });

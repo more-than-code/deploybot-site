@@ -1,5 +1,7 @@
 // Guard over the built output (umbrella docs/spec-site-pages.md §3.1, §3.2): run after `pnpm build`
-// with `pnpm guard`. It checks build/, the exact files Wrangler uploads.
+// with `pnpm guard`, after Product Kit's `site-check` (site-check.config.mjs), which checks scripts,
+// addresses, links, link previews, robots.txt, sitemap.xml, llms.txt and 404.html. Here is only what
+// this site promises beyond that. It checks build/, the exact files Pages publishes.
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -8,25 +10,6 @@ import { fileURLToPath } from 'node:url';
 
 const BUILD = fileURLToPath(new URL('../build', import.meta.url));
 const BINARY = /\.(png|webp|ico|mp4)$/i;
-
-/** GoatCounter page-view counting (Joe, 2026-12-13): the one script any page may load. */
-const GOATCOUNTER_ENDPOINT = 'https://deploybot.goatcounter.com/count';
-/** A versioned script with its published SRI hash (DD zavn): a change on GoatCounter's side is refused. */
-const GOATCOUNTER_SRC = 'https://gc.zgo.at/count.v5.js';
-const GOATCOUNTER_INTEGRITY = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
-const GOATCOUNTER_TAG = `<script data-goatcounter="${GOATCOUNTER_ENDPOINT}" async src="${GOATCOUNTER_SRC}" crossorigin="anonymous" integrity="${GOATCOUNTER_INTEGRITY}"></script>`;
-
-/** URLs a built file may contain besides our own hosts (all present on the site before the move). */
-const ALLOWED_OTHER = [
-	'http://www.w3.org/2000/svg', // SVG namespace in the brand SVGs and inline diagrams
-	'http://www.sitemaps.org/schemas/sitemap/0.9', // sitemap namespace
-	'https://www.privacy.org.nz', // the Privacy Policy's regulator link
-	GOATCOUNTER_ENDPOINT,
-	GOATCOUNTER_SRC
-];
-/** Our hosts, https only. api2 and console2 are retired and refused below. */
-const OUR_HOSTS = new Set(['deploybot.dev', 'console.deploybot.dev', 'mcp.deploybot.dev', 'api.deploybot.dev']);
-const GITHUB_PREFIX = 'https://github.com/more-than-code/';
 
 type Built = { rel: string; text: string };
 let built: Built[] = [];
@@ -52,34 +35,8 @@ before(() => {
 });
 
 describe('built site guard', () => {
-	test('the expected pages and files exist', () => {
-		for (const rel of ['index.html', 'docs.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', 'zh-cn.html', 'zh-cn/install.html', 'zh-tw.html', 'zh-tw/install.html', '404.html', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
-			assert.ok(existsSync(join(BUILD, rel)), rel);
-		}
-		for (const rel of ['manifest.webmanifest', 'favicon.ico', '_redirects', '_headers', 'brand/og-image.png']) {
-			assert.ok(existsSync(join(BUILD, rel)), rel);
-		}
-		assert.equal(existsSync(join(BUILD, 'about.html')), false, '/about is a redirect, not a page');
-	});
-
-	test('no client JavaScript but GoatCounter: no .js file, no other <script>, no __data.json or version.json', () => {
-		const hits = built
-			.filter(
-				(f) =>
-					/\.m?js$/.test(f.rel) ||
-					/(^|\/)(__data\.json|version\.json)$/.test(f.rel) ||
-					/<script\b/i.test(f.text.replace(GOATCOUNTER_TAG, '')) ||
-					/javascript:/i.test(f.text) ||
-					/modulepreload/.test(f.text)
-			)
-			.map((f) => f.rel);
-		assert.deepEqual(hits, []);
-	});
-
-	test('every page loads GoatCounter exactly once', () => {
-		for (const f of pages) {
-			assert.equal(f.text.split(GOATCOUNTER_TAG).length - 1, 1, f.rel);
-		}
+	test('favicon.ico is built: browsers ask for it by name, so no page links to it', () => {
+		assert.ok(existsSync(join(BUILD, 'favicon.ico')));
 	});
 
 	test('the Chinese pages say so in <html lang>; every other page is English', () => {
@@ -94,21 +51,6 @@ describe('built site guard', () => {
 			assert.doesNotMatch(f.text, /<meta[^>]*name="robots"/i, f.rel);
 			assert.equal(f.text.includes('noindex'), false, f.rel);
 		}
-	});
-
-	test('every URL is ours, the public repos, or a documented link', () => {
-		const hits: string[] = [];
-		// _headers holds host patterns (https://:project.pages.dev/*), checked exactly below.
-		for (const f of built.filter((f) => f.rel !== '_headers')) {
-			for (const raw of f.text.match(/https?:\/\/[^\s"'<>)`\\]+/g) ?? []) {
-				const url = raw.replace(/[.,;:]+$/, '');
-				if (ALLOWED_OTHER.includes(url)) continue;
-				if (url.startsWith(GITHUB_PREFIX)) continue;
-				if (url.startsWith('https://') && OUR_HOSTS.has(new URL(url).hostname)) continue;
-				hits.push(`${f.rel}: ${url}`);
-			}
-		}
-		assert.deepEqual(hits, []);
 	});
 
 	test('no api2 or console2, no dev-branch links', () => {
@@ -126,18 +68,13 @@ describe('built site guard', () => {
 		}
 	});
 
-	test('the home page is About with its title and canonical; the 404 page says "Page not found"', () => {
+	test('the home page is About with its title; the 404 page says "Page not found"', () => {
 		const index = file('index.html');
 		assert.ok(index.includes('<title>Deploybot: Let AI run your servers, without the keys</title>'));
-		assert.ok(index.includes('<link rel="canonical" href="https://deploybot.dev/"/>'));
 		const notFound = file('404.html');
 		assert.ok(notFound.includes('<title>Page not found · Deploybot</title>'));
 		assert.match(notFound, /<h1\b[^>]*>Page not found<\/h1>/);
 		assert.equal(notFound.includes('rel="canonical"'), false);
-		// Absolute asset URLs: Pages serves 404.html for /a/b/c, so a relative ./_app path would break.
-		for (const href of notFound.match(/(?:href|src)="([^"]+)"/g) ?? []) {
-			assert.doesNotMatch(href, /="\.\.?\//, href);
-		}
 	});
 
 	test('the hero has the pitch video: the whole cover is one control that opens the player, and nothing plays before that', () => {
@@ -200,34 +137,16 @@ describe('built site guard', () => {
 		}
 	});
 
-	test('setup detail is on /docs, not on the home page; every link between them reaches its anchor', () => {
+	test('setup detail is on /docs, not on the home page, which links to four sections of it', () => {
 		const home = file('index.html');
 		const docs = file('docs.html');
 		for (const word of ['mcp.deploybot.dev', 'llms.txt and help me', '<pre', 'install.sh']) assert.equal(home.includes(word), false, word);
 		assert.ok(docs.includes('https://mcp.deploybot.dev/mcp') && docs.includes('llms.txt and help me'));
 		const anchors = new Set([...home.matchAll(/href="\/docs#([^"]+)"/g)].map((m) => m[1] ?? ''));
 		assert.deepEqual([...anchors].sort(), ['agent', 'parts', 'safety', 'start']);
-		for (const id of anchors) assert.ok(docs.includes(`id="${id}"`), id);
 	});
 
-	test('sitemap.xml has exactly the nine apex URLs; robots.txt names it', () => {
-		const locs = [...file('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
-		assert.deepEqual(locs, [
-			'https://deploybot.dev/',
-			'https://deploybot.dev/docs',
-			'https://deploybot.dev/guides/defect-drainer-worker',
-			'https://deploybot.dev/privacy',
-			'https://deploybot.dev/terms',
-			'https://deploybot.dev/zh-cn',
-			'https://deploybot.dev/zh-cn/install',
-			'https://deploybot.dev/zh-tw',
-			'https://deploybot.dev/zh-tw/install'
-		]);
-		assert.ok(file('robots.txt').split('\n').includes('Sitemap: https://deploybot.dev/sitemap.xml'));
-	});
-
-	test('llms.txt starts with "# Deploybot"; the manifest starts on /', () => {
-		assert.ok(file('llms.txt').startsWith('# Deploybot\n'));
+	test('the manifest starts on /', () => {
 		assert.equal(JSON.parse(file('manifest.webmanifest')).start_url, '/');
 	});
 

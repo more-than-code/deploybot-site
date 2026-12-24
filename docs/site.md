@@ -20,8 +20,8 @@ time and the browser runs no JavaScript of ours. The one script in the build is 
 published SRI hash (`integrity`, `crossorigin="anonymous"`; DD zavn), so a changed script does not run,
 with site code `deploybot`
 (`https://deploybot.goatcounter.com/count`) on every page; it sets no cookie, and the Privacy Policy
-names it. `scripts/postbuild.mjs` deletes the `.js`, `__data.json` and
-`version.json` files SvelteKit still emits. `build/` then holds only HTML, CSS, images and text files.
+names it. After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
+`version.json` file SvelteKit emits. `build/` then holds only HTML, CSS, images and text files.
 
 Cloudflare adds one more counter to the live site: Web Analytics (`https://static.cloudflareinsights.com/beacon.min.js`), switched on
 in the Cloudflare dashboard, not in this repo (Joe, 2026-12-23). `pnpm guard` can't see it. The Privacy Policy describes it from
@@ -127,8 +127,8 @@ Node 22 or newer (`.node-version` pins 22 for Pages) and pnpm 10.
 pnpm install --frozen-lockfile
 pnpm check          # svelte-check, warnings fail
 pnpm test           # source tests (node --test); needs the console, see parity below
-pnpm build          # vite build + postbuild prune -> build/
-pnpm guard          # tests/guard.build.ts over build/
+pnpm build          # vite build + site-check prune -> build/
+pnpm guard          # site-check, then tests/guard.build.ts, over build/
 ```
 
 `pnpm dev` and `pnpm preview` use `127.0.0.1:5190`. Local preview does not apply `_redirects` or
@@ -151,13 +151,18 @@ pnpm guard          # tests/guard.build.ts over build/
   no `#hex`, `rgb(`, `oklch(` or `color-mix(in oklch` literal and no inline colour style in any `.svelte`
   file under `src/`, nor in `src/app.css` outside the light and dark token blocks. `src/app.html` (its
   `theme-color` metas) is the only file not scanned.
-- `guard.build.ts` (`pnpm guard`, needs `build/`): no `.js` file and no `<script>` but the GoatCounter
-  tag, which every page has exactly once; no robots meta; every URL
-  is on `deploybot.dev`, `console.deploybot.dev`, `mcp.deploybot.dev`, `api.deploybot.dev` or under
-  `github.com/more-than-code/`, apart from links the site already had: `https://www.privacy.org.nz`
-  (Privacy), the SVG and sitemap XML namespaces, and the two GoatCounter URLs; no `api2`/`console2`; no `/tree/dev` or `/blob/dev`
-  links; the sitemap's nine URLs; the header record above on every page; no MCP address or prompt on `/`, and its links into `/docs` reach their anchors; `<html lang>` is `zh-CN` or `zh-TW` on the Chinese pages and `en` elsewhere; the robots `Sitemap:` line; `llms.txt` starts with `# Deploybot`;
-  `_redirects` and `_headers` exactly as below; `404.html` exists with absolute asset URLs.
+- `site-check` (first half of `pnpm guard`, needs `build/`): Product Kit's shared check for landing page sites
+  (`@more-than-code/product-kit-site-check`, a pinned release), with this site's settings in `site-check.config.mjs`:
+  the GoatCounter tag, exactly once on every page, and the addresses the files may name (our hosts,
+  `github.com/more-than-code/` and the Privacy Policy's `https://www.privacy.org.nz`). It fails on any other script,
+  `.js` file or address, a link or `#section` that is not built, a page without its canonical link, link-preview tags or
+  1200 × 630 picture, a relative address on the 404 page, and a `robots.txt`, `sitemap.xml`, `llms.txt` or `404.html`
+  that is missing or does not match the pages. A new entry in the settings is reviewed like code. Never copy or patch
+  the checker here: a bug or missing option goes to the DD project "Product Kit".
+- `guard.build.ts` (second half of `pnpm guard`): what only this site promises. No robots meta; no
+  `api2`/`console2`; no `/tree/dev` or `/blob/dev` links; the header record above on every page; the video; no MCP
+  address or prompt on `/`; `<html lang>` is `zh-CN` or `zh-TW` on the Chinese pages and `en` elsewhere; the 404 page's
+  wording and no canonical; `favicon.ico`; the manifest's start page; `_redirects` and `_headers` exactly as below.
 
 ## Pages files (`static/_redirects`, `static/_headers`)
 

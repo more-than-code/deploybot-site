@@ -6,16 +6,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "pnpm updated && vite build && node scripts/postbuild.mjs",
+    "build": "pnpm updated && vite build && site-check prune",
     "preview": "vite preview",
     "check": "pnpm updated && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "prepare": "svelte-kit sync || echo ''",
     "test": "pnpm updated && node --import ./tests/register.mjs --test tests/*.test.ts",
-    "guard": "node --import ./tests/register.mjs --test tests/guard.build.ts",
+    "guard": "site-check && node --import ./tests/register.mjs --test tests/guard.build.ts",
     "updated": "node scripts/site-updated.mjs"
   },
   "devDependencies": {
     "@lucide/svelte": "1.23.0",
+    "@more-than-code/product-kit-site-check": "https://github.com/more-than-code/product-kit/releases/download/site-check/v0.1.0/more-than-code-product-kit-site-check-0.1.0.tgz",
     "@more-than-code/product-kit-web": "https://github.com/more-than-code/product-kit/releases/download/web/v0.32.0/more-than-code-product-kit-web-0.32.0.tgz",
     "@sveltejs/adapter-static": "3.0.10",
     "@sveltejs/kit": "2.70.3",
