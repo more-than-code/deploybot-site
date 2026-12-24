@@ -10,6 +10,7 @@ at the repo root). Read `docs/site.md` first; the release path is `docs/spec-sit
   `github.com/more-than-code/` (the tests and `pnpm guard` enforce it).
 - The header's language switch is Product Kit's `LanguageLinks` (`@more-than-code/product-kit-web`, pinned in
   `package.json`). Never copy or patch it here: file the change in the DD project "Product Kit" and adopt the new tag.
+- `pnpm guard` starts with Product Kit's `site-check` (settings: `site-check.config.mjs`), pinned and frozen the same way.
 - Theme tokens and brand files stay equal to bot-control-plane's `console/` (`tests/parity.test.ts`).
 - Work on your own branch and open pull requests into `main`, the only long-lived branch (no `dev`
   here, Joe 2026-12-05). Merging into `main` deploys production; each `claude/*` branch builds a
