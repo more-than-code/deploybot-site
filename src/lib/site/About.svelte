@@ -12,79 +12,112 @@
 	let { copy = ABOUT_EN }: { copy?: AboutCopy } = $props();
 
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
-	const button = `inline-flex min-h-11 items-center rounded-lg px-4 font-medium ${focus}`;
+	const button = `sg-btn inline-flex min-h-12 items-center px-6 font-semibold ${focus}`;
 	const primaryButton = `bg-primary text-primary-foreground hover:bg-primary/80 ${button}`;
-	const outlineButton = `bg-background hover:bg-muted border ${button}`;
-	const linkClass = `text-primary rounded-sm underline underline-offset-4 ${focus}`;
-	const h2 = 'text-2xl font-semibold tracking-tight sm:text-3xl';
-	const card = 'rounded-xl border p-5';
-	const picture = 'bg-card mb-4 flex h-28 flex-col justify-center gap-2 rounded-lg p-3 text-sm sm:h-32';
+	const outlineButton = `border-input hover:bg-muted border ${button}`;
+	const linkClass = `text-signal-soft rounded-sm underline underline-offset-4 ${focus}`;
+	const h2 = 'sg-display sg-h2 mt-5';
+	const section = 'sg-rise py-14 sm:py-20';
+	const card = 'bg-card/80 border-r border-b p-5 sm:p-7';
+	const cards = 'mt-10 grid border-t border-l';
+	const number = 'text-signal-soft font-mono text-xs tracking-[0.285em]';
+	const picture = 'bg-background mb-5 flex h-28 flex-col justify-center gap-2 border p-3 font-mono text-sm sm:h-32';
 
 	const limitLists = $derived([
 		{ ...copy.limits.can, icon: CheckIcon, colour: 'text-status-up' },
 		{ ...copy.limits.cannot, icon: XIcon, colour: 'text-status-down' }
 	]);
+
+	// The headline as the letters the page types: words that never break inside, each letter with its place in the order.
+	// English splits at its spaces; Chinese keeps the parts the copy gives.
+	const headline = $derived(copy.title.join(''));
+	const typed = $derived.by(() => {
+		const spaced = copy.title.length === 1;
+		const words = spaced ? (copy.title[0] ?? '').split(' ') : copy.title;
+		let index = 0;
+		const out = words.map((word) => [...word].map((letter) => ({ letter, index: index++ })));
+		return { words: out, spaced, count: index };
+	});
+	const ticker = $derived([copy.value.ship.title, copy.value.secret.title, copy.value.rollback.title, copy.value.limits.title]);
+	const pad = (n: number) => String(n).padStart(2, '0');
 </script>
 
 {#snippet status(good: boolean, name: string, state: string)}
 	<span class="flex items-center gap-2">
-		<span class={['size-2.5 shrink-0 rounded-full', good ? 'bg-status-up' : 'bg-status-down']}></span>
+		<span class={['size-2 shrink-0', good ? 'bg-status-up' : 'bg-status-down']}></span>
 		{name}<span class="text-muted-foreground ml-auto text-right">{state}</span>
 	</span>
 {/snippet}
 
 {#snippet box(item: Card)}
-	<div class="bg-background rounded-lg border p-3">
+	<div class="bg-background border p-4">
 		<p class="font-semibold">{item.title}</p>
 		<p class="text-muted-foreground text-sm">{item.body}</p>
 	</div>
 {/snippet}
 
 {#snippet arrow(label: string)}
-	<div class="text-muted-foreground flex flex-col items-center gap-1 text-sm">
+	<div class="text-muted-foreground flex flex-col items-center gap-2 font-mono text-xs">
 		{label}
-		<ArrowRightIcon class="text-primary size-6 max-md:rotate-90" />
+		<span class="flex w-full items-center justify-center">
+			<span class="sg-wire max-md:hidden"></span>
+			<ArrowRightIcon class="text-signal size-5 shrink-0 max-md:rotate-90" />
+		</span>
 	</div>
 {/snippet}
 
-<section class="pt-8 pb-8 sm:pt-14" aria-labelledby="hero-title">
-	<h1
-		id="hero-title"
-		class={['text-4xl font-semibold tracking-tight text-balance max-lg:max-w-[18ch] sm:text-5xl', copy.title.length > 1 && 'leading-snug sm:leading-snug']}
-	>
-		{#if copy.title.length === 1}{copy.title[0]}{:else}{#each copy.title as part (part)}<span class="whitespace-nowrap">{part}</span><wbr />{/each}{/if}
+{#snippet label(index: number)}
+	<p class="sg-label" aria-hidden="true">{pad(index)} / 06</p>
+{/snippet}
+
+<section class="pt-10 pb-10 sm:pt-16" aria-labelledby="hero-title">
+	<p class="sg-label">{copy.needs}</p>
+	<h1 id="hero-title" class="sg-display sg-type mt-6 max-w-[16ch]" aria-label={headline}>
+		<span aria-hidden="true"
+			>{#each typed.words as word, at (at)}<span class="whitespace-nowrap"
+					>{#each word as { letter, index } (index)}<b
+							class={[index === typed.count - 1 && /[.。]/.test(letter) && 'dot', index % 7 === 3 && 'slip', 'inline-block']}
+							style="--i: {index}">{letter}</b
+						>{/each}{#if at === typed.words.length - 1}<i style="--i: {typed.count}"></i>{/if}</span
+				>{#if at < typed.words.length - 1}{#if typed.spaced}{' '}{:else}<wbr />{/if}{/if}{/each}</span
+		>
 	</h1>
-	<p class="text-muted-foreground mt-4 max-w-2xl text-lg">
+	<p class="text-muted-foreground mt-7 max-w-2xl text-lg sm:text-xl">
 		{copy.pitch}
 	</p>
-	<div class="mt-6 flex flex-wrap items-center gap-3">
+	<div class="mt-8 flex flex-wrap items-center gap-3">
 		<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
 		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
-		<p class="text-muted-foreground text-sm">{copy.needs}</p>
 	</div>
-	<div class="mt-9">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo />{/if}</div>
+	<div class="mt-10">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo />{/if}</div>
+	<div class="sg-ticker mt-10" aria-hidden="true">
+		<div>
+			{#each [0, 1, 2, 3] as copyOf (copyOf)}{#each ticker as words (words)}<span data-words={words}></span>{/each}{/each}
+		</div>
+	</div>
 </section>
 
-<section id="value" class="py-8" aria-labelledby="value-title">
+<section id="value" class={section} aria-labelledby="value-title">
+	{@render label(1)}
 	<h2 id="value-title" class={h2}>{copy.value.title}</h2>
-	<div class="mt-5 grid gap-4 sm:grid-cols-2">
+	<div class={[cards, 'sm:grid-cols-2']}>
 		<div class={card}>
 			<div class={picture} aria-hidden="true">
-				<span class="bg-primary text-primary-foreground self-end rounded-lg px-3 py-1.5">{copy.value.ship.ask}</span>
-				<span class="bg-muted self-start rounded-lg px-3 py-1.5">{copy.value.ship.done}</span>
+				<span class="bg-primary text-primary-foreground self-end px-3 py-1.5">{copy.value.ship.ask}</span>
+				<span class="bg-muted self-start px-3 py-1.5">{copy.value.ship.done}</span>
 			</div>
-			<h3 class="text-lg font-semibold">{copy.value.ship.title}</h3>
-			<p class="text-muted-foreground mt-1">
+			<h3 class="text-xl font-semibold">{copy.value.ship.title}</h3>
+			<p class="text-muted-foreground mt-2">
 				{copy.value.ship.body}
 			</p>
 		</div>
 		<div class={card}>
 			<div class={picture} aria-hidden="true">
 				<span>{copy.value.secret.label}</span>
-				<span class="bg-background border-input rounded-lg border px-3 py-1.5 tracking-widest">••••••••••••</span>
+				<span class="border-input border px-3 py-1.5 tracking-widest">••••••••••••</span>
 			</div>
-			<h3 class="text-lg font-semibold">{copy.value.secret.title}</h3>
-			<p class="text-muted-foreground mt-1">
+			<h3 class="text-xl font-semibold">{copy.value.secret.title}</h3>
+			<p class="text-muted-foreground mt-2">
 				{copy.value.secret.body}
 			</p>
 		</div>
@@ -93,8 +126,8 @@
 				{@render status(false, copy.value.rollback.bad, '2:14')}
 				{@render status(true, copy.value.rollback.good, '2:15')}
 			</div>
-			<h3 class="text-lg font-semibold">{copy.value.rollback.title}</h3>
-			<p class="text-muted-foreground mt-1">
+			<h3 class="text-xl font-semibold">{copy.value.rollback.title}</h3>
+			<p class="text-muted-foreground mt-2">
 				{copy.value.rollback.body}
 			</p>
 		</div>
@@ -103,31 +136,29 @@
 				{@render status(true, 'my-website', copy.value.limits.on)}
 				{@render status(false, 'unknown-app', copy.value.limits.off)}
 			</div>
-			<h3 class="text-lg font-semibold">{copy.value.limits.title}</h3>
-			<p class="text-muted-foreground mt-1">
+			<h3 class="text-xl font-semibold">{copy.value.limits.title}</h3>
+			<p class="text-muted-foreground mt-2">
 				{copy.value.limits.body}
 			</p>
 		</div>
 	</div>
-	<p class="text-muted-foreground mt-2 text-sm">{copy.value.note}</p>
+	<p class="text-muted-foreground mt-3 text-sm">{copy.value.note}</p>
 </section>
 
-<section id="how-it-works" class="py-8" aria-labelledby="how-it-works-title">
+<section id="how-it-works" class={section} aria-labelledby="how-it-works-title">
+	{@render label(2)}
 	<h2 id="how-it-works-title" class={h2}>{copy.how.title}</h2>
-	<ol class="mt-5 grid gap-4 md:grid-cols-3" role="list">
+	<ol class="mt-10 border-b" role="list">
 		{#each copy.how.steps as step, index (step.title)}
-			<li class={card}>
-				<span
-					class="bg-primary text-primary-foreground grid size-8 place-items-center rounded-full font-semibold"
-					aria-hidden="true">{index + 1}</span
-				>
-				<h3 class="mt-3 text-lg font-semibold">{step.title}</h3>
-				<p class="text-muted-foreground mt-1">{step.body}</p>
+			<li class="grid gap-x-8 gap-y-2 border-t py-6 md:grid-cols-[4rem_1fr_1.3fr] md:items-baseline">
+				<span class={number} aria-hidden="true">{pad(index + 1)}</span>
+				<h3 class="text-2xl font-semibold tracking-tight">{step.title}</h3>
+				<p class="text-muted-foreground">{step.body}</p>
 			</li>
 		{/each}
 	</ol>
 	<div
-		class="bg-card mt-4 grid items-center gap-3 rounded-xl p-4 text-center md:grid-cols-[1fr_6rem_1fr_6rem_1fr] md:p-6"
+		class="bg-card/80 mt-10 grid items-center gap-3 border p-4 text-center md:grid-cols-[1fr_8rem_1fr_8rem_1fr] md:p-8"
 		role="img"
 		aria-label={copy.how.picture.label}
 	>
@@ -136,39 +167,41 @@
 			{@render box(copy.how.picture.browser)}
 		</div>
 		{@render arrow(copy.how.picture.signedIn)}
-		<div class="bg-primary text-primary-foreground rounded-lg px-3 py-6">
-			<p class="font-semibold">Deploybot</p>
-			<p class="text-sm">{copy.how.picture.middle}</p>
+		<div class="bg-primary text-primary-foreground px-3 py-8">
+			<p class="sg-display text-2xl">Deploybot</p>
+			<p class="mt-1 text-sm">{copy.how.picture.middle}</p>
 		</div>
 		{@render arrow(copy.how.picture.runs)}
 		{@render box(copy.how.picture.servers)}
 	</div>
 </section>
 
-<section id="fit" class="py-8" aria-labelledby="fit-title">
+<section id="fit" class={section} aria-labelledby="fit-title">
+	{@render label(3)}
 	<h2 id="fit-title" class={h2}>{copy.fit.title}</h2>
-	<div class="mt-5 grid gap-4 sm:grid-cols-2">
-		{#each copy.fit.cards as audience (audience.title)}
+	<div class={[cards, 'sm:grid-cols-2']}>
+		{#each copy.fit.cards as audience, index (audience.title)}
 			<div class={card}>
-				<h3 class="text-lg font-semibold">{audience.title}</h3>
-				<p class="text-muted-foreground mt-1">{audience.body}</p>
+				<span class={number} aria-hidden="true">{pad(index + 1)}</span>
+				<h3 class="mt-3 text-xl font-semibold">{audience.title}</h3>
+				<p class="text-muted-foreground mt-2">{audience.body}</p>
 			</div>
 		{/each}
 	</div>
-	<p class="text-muted-foreground mt-4 max-w-2xl">
+	<p class="text-muted-foreground mt-5 max-w-2xl">
 		{copy.fit.note}
 	</p>
 </section>
 
 {#if copy.region}
-	<section id="region" class="py-8" aria-labelledby="region-title">
+	<section id="region" class={section} aria-labelledby="region-title">
 		<h2 id="region-title" class={h2}>{copy.region.title}</h2>
-		<p class="text-muted-foreground mt-3 max-w-2xl">{copy.region.note}</p>
-		<div class="mt-5 grid gap-4 sm:grid-cols-2">
+		<p class="text-muted-foreground mt-5 max-w-2xl">{copy.region.note}</p>
+		<div class={[cards, 'sm:grid-cols-2']}>
 			{#each copy.region.cards as item (item.title)}
 				<div class={card}>
-					<h3 class="text-lg font-semibold">{item.title}</h3>
-					<p class="text-muted-foreground mt-1">{item.body}</p>
+					<h3 class="text-xl font-semibold">{item.title}</h3>
+					<p class="text-muted-foreground mt-2">{item.body}</p>
 				</div>
 			{/each}
 		</div>
@@ -176,13 +209,14 @@
 	</section>
 {/if}
 
-<section id="limits" class="py-8" aria-labelledby="limits-title">
+<section id="limits" class={section} aria-labelledby="limits-title">
+	{@render label(4)}
 	<h2 id="limits-title" class={h2}>{copy.limits.title}</h2>
-	<div class="mt-5 grid gap-4 sm:grid-cols-2">
+	<div class={[cards, 'sm:grid-cols-2']}>
 		{#each limitLists as list (list.title)}
 			<div class={card}>
-				<h3 class="text-lg font-semibold">{list.title}</h3>
-				<ul class="mt-3 grid gap-2.5" role="list">
+				<h3 class="text-xl font-semibold">{list.title}</h3>
+				<ul class="mt-4 grid gap-3" role="list">
 					{#each list.items as item (item)}
 						<li class="flex gap-2.5">
 							<list.icon class={['mt-0.5 size-5 shrink-0', list.colour]} aria-hidden="true" />{item}
@@ -195,16 +229,20 @@
 	<p class="mt-2"><a class={[linkClass, 'inline-flex min-h-11 items-center']} href="{DOCS_PATH}#safety">{copy.limits.link}</a></p>
 </section>
 
-<section id="source" class="py-8" aria-labelledby="source-title">
+<section id="source" class={section} aria-labelledby="source-title">
+	{@render label(5)}
 	<h2 id="source-title" class={h2}>{copy.source.title}</h2>
-	<p class="text-muted-foreground mt-3 max-w-2xl">
+	<p class="text-muted-foreground mt-6 max-w-2xl text-lg">
 		{copy.source.body}
 		<a class={linkClass} href="{DOCS_PATH}#parts">{copy.source.link}</a>
 	</p>
 </section>
 
-<section id="start" class="bg-card mt-8 rounded-xl p-6 sm:p-8" aria-labelledby="start-title">
+<section id="start" class="sg-rise mt-10 overflow-hidden border-t pt-14 sm:pt-20" aria-labelledby="start-title">
+	{@render label(6)}
 	<h2 id="start-title" class={h2}>{copy.closing.title}</h2>
-	<p class="text-muted-foreground mt-2">{copy.closing.body}</p>
-	<p class="mt-6"><a class={primaryButton} href={copy.start.href}>{copy.start.text}</a></p>
+	<p class="text-muted-foreground mt-5 text-lg">{copy.closing.body}</p>
+	<p class="mt-8"><a class={primaryButton} href={copy.start.href}>{copy.start.text}</a></p>
+	<div class="sg-bars mt-14" aria-hidden="true"></div>
+	<p class="sg-display sg-poster-name mt-8" aria-hidden="true">Deploybot</p>
 </section>

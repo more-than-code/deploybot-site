@@ -172,3 +172,411 @@
 		scroll-padding-top: 5rem;
 	}
 }
+
+/* The site's own look ("signal", docs/site.md "Look"): a near-black page, off-white text and one accent, on every page
+   and in both system themes. <html data-look="signal"> (src/app.html) switches it on. The console's tokens above stay
+   equal to the console's; this block gives them the site's values and adds the few the look needs. The only colour
+   literals outside the two token blocks above are here (tests/colour-literals.test.ts). */
+:root[data-look='signal'] {
+	color-scheme: dark;
+	--radius: 0rem;
+	--background: #030303;
+	--foreground: #fbfaf8;
+	--card: #0b0b0b;
+	--card-foreground: #fbfaf8;
+	--popover: #0b0b0b;
+	--popover-foreground: #fbfaf8;
+	--primary: #fbfaf8;
+	--primary-foreground: #030303;
+	--secondary: #161616;
+	--secondary-foreground: #fbfaf8;
+	--muted: #161616;
+	--muted-foreground: #c6c3c2;
+	--accent: #1c1c1c;
+	--accent-foreground: #fbfaf8;
+	--destructive: #f0625f;
+	--border: #2c2c2c;
+	--input: #76726f;
+	--ring: #9db9ff;
+	--status-online: #6fcf8a;
+	--status-offline: #8c8987;
+	--status-asleep: #d9a441;
+	--status-revoked: #f0625f;
+	--status-up: #6fcf8a;
+	--status-down: #f0625f;
+	--status-unknown: #8c8987;
+	--info: #5b8cff;
+	--warning: #d9a441;
+	--success: #6fcf8a;
+	--signal: #5b8cff;
+	--signal-soft: #9db9ff;
+	--signal-ink: #030303;
+	--signal-dim: #8c8987;
+	--signal-glitch: #54c6cc;
+}
+
+@theme inline {
+	--color-signal: var(--signal);
+	--color-signal-soft: var(--signal-soft);
+	--color-signal-dim: var(--signal-dim);
+	--font-display: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* Under the look the header always shows the lockup drawn for a dark page. */
+:root[data-look='signal'] img[src$='lockup-light.svg'] {
+	display: none;
+}
+:root[data-look='signal'] img[src$='lockup-dark.svg'] {
+	display: block;
+}
+
+/* Falling digits and scan lines behind every page (SignalRain.svelte). CSS only; the digits are in a data attribute, so
+   they are not page text. */
+.sg-rain {
+	position: fixed;
+	inset: 0;
+	z-index: -10;
+	overflow: hidden;
+	pointer-events: none;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	line-height: 1.9;
+	color: var(--signal-dim);
+}
+.sg-rain::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		repeating-linear-gradient(0deg, color-mix(in srgb, var(--foreground) 5%, transparent) 0 1px, transparent 1px 4px),
+		linear-gradient(180deg, transparent 0 40%, color-mix(in srgb, var(--foreground) 5%, transparent) 50%, transparent 60% 100%);
+	background-size:
+		auto,
+		100% 220%;
+	animation: sg-sweep 9s linear infinite;
+}
+.sg-rain span {
+	position: absolute;
+	top: 0;
+	width: 1ch;
+	white-space: pre;
+	opacity: 0.34;
+	transform: translateY(-100%);
+	animation: sg-fall linear infinite;
+	will-change: transform;
+}
+.sg-rain span::before {
+	content: attr(data-digits);
+}
+.sg-rain span.ok {
+	color: var(--status-up);
+	opacity: 0.5;
+}
+.sg-rain span.hot {
+	color: var(--signal);
+	opacity: 0.6;
+}
+@media (max-width: 800px) {
+	.sg-rain span:nth-child(even) {
+		display: none;
+	}
+}
+@keyframes sg-fall {
+	from {
+		transform: translateY(-100%);
+	}
+	to {
+		transform: translateY(100vh);
+	}
+}
+@keyframes sg-sweep {
+	from {
+		background-position:
+			0 0,
+			0 120%;
+	}
+	to {
+		background-position:
+			0 0,
+			0 -120%;
+	}
+}
+
+/* Headings: heavy, tight, and closed by a small accent square, which reads as a full stop in any language. */
+.sg-display {
+	font-family: var(--font-display);
+	font-weight: 700;
+	letter-spacing: -0.06em;
+	line-height: 0.95;
+}
+.sg-display:lang(zh) {
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+.sg-h2 {
+	font-size: clamp(2rem, 5.2vw, 4.25rem);
+	text-wrap: balance;
+}
+.sg-h2::after,
+.sg-poster-name::after {
+	content: '';
+	display: inline-block;
+	width: 0.16em;
+	height: 0.16em;
+	margin-left: 0.07em;
+	background: var(--signal);
+}
+/* The small spaced label above a heading, behind an accent square. */
+.sg-label {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.285em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
+}
+.sg-label::before {
+	content: '';
+	width: 0.7rem;
+	height: 0.7rem;
+	background: var(--signal);
+}
+
+/* The hero's headline is typed letter by letter; each letter carries its cursor for its own moment, and the last
+   cursor stays and blinks. Every letter has its place from the start, so nothing moves while it types. */
+.sg-type {
+	font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+}
+.sg-type b {
+	position: relative;
+	font-weight: inherit;
+	opacity: 0;
+	animation: sg-letter 1ms linear forwards;
+	animation-delay: calc(var(--i) * 55ms + 250ms);
+}
+.sg-type b::after,
+.sg-type i {
+	content: '';
+	position: absolute;
+	top: 0.12em;
+	left: 100%;
+	width: 0.42em;
+	height: 0.74em;
+	margin-left: 0.04em;
+	background: var(--foreground);
+	opacity: 0;
+}
+.sg-type b::after {
+	animation: sg-cursor 55ms steps(1, end);
+	animation-delay: calc(var(--i) * 55ms + 250ms);
+}
+.sg-type i {
+	position: relative;
+	display: inline-block;
+	top: 0.02em;
+	left: 0;
+	animation: sg-blink 1.1s steps(1, end) infinite;
+	animation-delay: calc(var(--i) * 55ms + 250ms);
+}
+.sg-type .dot {
+	color: var(--signal);
+}
+/* Now and then one letter slips sideways in two colours. */
+.sg-type b.slip {
+	animation:
+		sg-letter 1ms linear forwards,
+		sg-slip 6.5s steps(1, end) infinite;
+	animation-delay:
+		calc(var(--i) * 55ms + 250ms),
+		calc(var(--i) * 310ms + 4s);
+}
+@keyframes sg-letter {
+	to {
+		opacity: 1;
+	}
+}
+@keyframes sg-cursor {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+@keyframes sg-blink {
+	0% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0;
+	}
+}
+@keyframes sg-slip {
+	0%,
+	3%,
+	100% {
+		text-shadow: none;
+		transform: none;
+	}
+	1% {
+		text-shadow:
+			-0.05em 0 var(--signal-glitch),
+			0.05em 0 var(--destructive);
+		transform: translateX(0.03em) skewX(-8deg);
+	}
+	2% {
+		text-shadow:
+			0.04em 0 var(--signal-glitch),
+			-0.04em 0 var(--destructive);
+		transform: translateX(-0.02em);
+	}
+}
+
+/* Buttons are pills; a hover makes them jump once. */
+.sg-btn {
+	border-radius: 999px;
+}
+.sg-btn:hover {
+	animation: sg-jitter 0.24s steps(1, end) 1;
+}
+@keyframes sg-jitter {
+	0%,
+	100% {
+		transform: none;
+		clip-path: none;
+	}
+	25% {
+		transform: translate(2px, -1px);
+		clip-path: inset(0 0 38% 0);
+	}
+	50% {
+		transform: translate(-2px, 1px);
+		clip-path: inset(30% 0 0 0);
+	}
+	75% {
+		transform: translate(1px, 0);
+	}
+}
+
+/* The strip of words that runs under the hero: the four value titles again, so they are in a data attribute and
+   are not page text twice. */
+.sg-ticker {
+	overflow: hidden;
+	border-block: 1px solid var(--border);
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
+}
+.sg-ticker > div {
+	display: flex;
+	width: max-content;
+	animation: sg-ticker 48s linear infinite;
+}
+.sg-ticker span {
+	display: flex;
+	align-items: center;
+	gap: 2.5rem;
+	padding: 1.15rem 0 1.15rem 2.5rem;
+	white-space: nowrap;
+}
+.sg-ticker span::before {
+	content: attr(data-words);
+}
+.sg-ticker span::after {
+	content: '';
+	width: 0.45rem;
+	height: 0.45rem;
+	background: var(--signal);
+}
+@keyframes sg-ticker {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* A row of bars, like a barcode, as a divider. */
+.sg-bars {
+	height: 3.25rem;
+	background:
+		repeating-linear-gradient(90deg, var(--foreground) 0 2px, transparent 2px 7px),
+		repeating-linear-gradient(90deg, var(--foreground) 0 1px, transparent 1px 11px),
+		repeating-linear-gradient(90deg, var(--foreground) 0 4px, transparent 4px 29px),
+		repeating-linear-gradient(90deg, var(--background) 0 9px, transparent 9px 17px);
+	opacity: 0.85;
+	mask-image: repeating-linear-gradient(90deg, black 0 61px, transparent 61px 67px, black 67px 173px, transparent 173px 190px);
+}
+
+/* The line between two boxes of the how-it-works picture, with a light that runs along it. */
+.sg-wire {
+	height: 1px;
+	width: 100%;
+	background:
+		linear-gradient(90deg, transparent, var(--signal) 50%, transparent) 0 0 / 40% 100% no-repeat,
+		var(--border);
+	animation: sg-wire 2.8s linear infinite;
+}
+@keyframes sg-wire {
+	from {
+		background-position:
+			-70% 0,
+			0 0;
+	}
+	to {
+		background-position:
+			170% 0,
+			0 0;
+	}
+}
+
+/* Sections fade and rise as they scroll into view, where the browser can tie an animation to scrolling. */
+@supports (animation-timeline: view()) {
+	.sg-rise {
+		animation: sg-rise linear both;
+		animation-timeline: view();
+		animation-range: entry 0% entry 40%;
+	}
+}
+@keyframes sg-rise {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
+/* The closing poster: the product's name, very large. */
+.sg-poster-name {
+	font-size: clamp(3.5rem, 17.5vw, 15rem);
+	line-height: 0.8;
+	letter-spacing: -0.076em;
+	white-space: nowrap;
+	padding-bottom: 0.14em; /* room for the y, which the tight line would cut */
+}
+
+/* Visitors who ask for less motion get a still page: the headline is simply there, nothing falls, runs or jumps. */
+@media (prefers-reduced-motion: reduce) {
+	.sg-rain span,
+	.sg-rain::after,
+	.sg-ticker > div,
+	.sg-wire,
+	.sg-rise,
+	.sg-btn:hover,
+	.sg-type b,
+	.sg-type b.slip,
+	.sg-type b::after,
+	.sg-type i {
+		animation: none;
+	}
+	.sg-rain span {
+		transform: translateY(var(--rest));
+	}
+	.sg-type b {
+		opacity: 1;
+	}
+	.sg-type i {
+		opacity: 1;
+	}
+}

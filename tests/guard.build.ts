@@ -42,7 +42,7 @@ describe('built site guard', () => {
 	test('the Chinese pages say so in <html lang>; every other page is English', () => {
 		for (const f of pages) {
 			const lang = /^zh-cn[./]/.test(f.rel) ? 'zh-CN' : /^zh-tw[./]/.test(f.rel) ? 'zh-TW' : 'en';
-			assert.ok(f.text.includes(`<html lang="${lang}">`), f.rel);
+			assert.ok(f.text.includes(`<html lang="${lang}" data-look="signal">`), f.rel);
 		}
 	});
 
