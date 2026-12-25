@@ -21,6 +21,8 @@ export type AboutCopy = {
 	agent: { text: string; href: string };
 	/** Beside the buttons: what a visitor must know before starting. The Terms describe the early access period. */
 	needs: string;
+	/** The switch under the running strip that stops everything that moves. */
+	pause: string;
 	/** The picture under the hero's text. None in English, which has the pitch video; its voice is English. */
 	picture?: Picture;
 	value: {
@@ -51,6 +53,7 @@ export const ABOUT_EN: AboutCopy = {
 	start: { text: 'Get started', href: `${DOCS_PATH}#start` },
 	agent: { text: 'Connect your AI agent', href: `${DOCS_PATH}#agent` },
 	needs: 'For Linux servers. Early access.',
+	pause: 'Pause the motion',
 	value: {
 		title: 'What Deploybot does for you',
 		ship: {

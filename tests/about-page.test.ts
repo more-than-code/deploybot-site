@@ -13,6 +13,7 @@ const body = render(AboutPage).body.replace(/<!--[\s\S]*?-->/g, '');
 
 function text(html: string): string {
 	return html
+		.replace(/<\/?[bi]\b[^>]*>/g, '') // the headline's letters, typed one by one, are one text
 		.replace(/<[^>]+>/g, ' ')
 		.replaceAll('&amp;', '&')
 		.replaceAll('&#39;', "'")
@@ -45,7 +46,10 @@ describe('landing page', () => {
 	test('the hero: one h1 with the headline, the value line, two actions into Docs, then the video', () => {
 		assert.equal(body.match(/<h1\b/g)?.length, 1);
 		const hero = body.slice(0, body.indexOf('<section id="value"'));
-		assert.match(hero, /<h1\b[^>]*>\s*Let AI run your servers, without the keys\.\s*<\/h1>/);
+		// The headline is typed letter by letter: the h1 names itself in full, and its letters, hidden from screen readers, spell the same.
+		const h1 = hero.match(/<h1\b[^>]*>[\s\S]*<\/h1>/)?.[0] ?? '';
+		assert.match(h1, /^<h1\b[^>]*aria-label="Let AI run your servers, without the keys\."[^>]*><span aria-hidden="true">/);
+		assert.equal(text(h1), 'Let AI run your servers, without the keys.');
 		assert.ok(text(hero).includes('it deploys to your own servers when you ask, without your server keys, the logins that open everything on a server.'));
 		assert.deepEqual([...hero.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start', '/docs#agent']);
 		assert.ok(text(hero).includes('For Linux servers. Early access.'), 'what to know before starting');
