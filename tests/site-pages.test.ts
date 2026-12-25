@@ -280,8 +280,8 @@ describe('site pages', () => {
 	test('the Privacy Policy says how long GoatCounter holds an IP address, and never that it keeps none', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.doesNotMatch(words, /does not keep your IP address/);
-		assert.match(words, /holds your IP address and browser details in memory for up to 8 hours after your last visit/);
-		assert.match(words, /When GoatCounter restarts, it saves them to its database for a short time/);
+		assert.match(words, /holds your IP address and browser details in memory for less than a day after your last visit/);
+		assert.match(words, /When GoatCounter restarts, it saves some of them to its database for a short time/);
 	});
 
 	test('the site layout has header, main and footer with the sign-in and footer links', () => {
