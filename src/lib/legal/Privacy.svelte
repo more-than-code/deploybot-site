@@ -38,8 +38,11 @@
 		<li>
 			<strong>Site visits.</strong> On deploybot.dev we count page views with GoatCounter: the page
 			address, the referring site, the browser and screen size, and the country worked out from your
-			IP address. GoatCounter sets no cookies and does not keep your IP address. We also use
-			Cloudflare Web Analytics, which measures page views and how fast pages load: the page address,
+			IP address. GoatCounter sets no cookies. To avoid counting you twice, it holds your IP address
+			and browser details in memory for up to 8 hours after your last visit. When GoatCounter
+			restarts, it saves them to its database for a short time and deletes them from there when it
+			starts again. It does not store your IP address with the visit counts. We also use Cloudflare
+			Web Analytics, which measures page views and how fast pages load: the page address,
 			the referring site, your country, browser, operating system and type of device. Cloudflare says
 			it uses no cookies or browser storage, and does not fingerprint visitors or track them across
 			websites.
