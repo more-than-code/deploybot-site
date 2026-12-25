@@ -1,7 +1,7 @@
 // No colour literals outside the theme tokens: the console's rule (console/tests/components-reuse.test.ts,
 // COLOUR and STYLE_COLOUR, same regexes) over every .svelte file in src/, and over src/app.css outside
-// the token blocks: the console's light and dark ones and the site's own look (docs/site.md, "Look"). The only
-// exception is src/app.html (its theme-color meta), which is not scanned.
+// the light and dark token blocks. The only exception is src/app.html (its theme-color metas), which is
+// not scanned.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -47,9 +47,9 @@ test('svelte files in src/ have no colour literals or inline colour styles', () 
 	assert.deepEqual(violations, [], violations.join('\n'));
 });
 
-test('src/app.css has colour literals only in the token blocks: light, dark and the site look', () => {
+test('src/app.css has colour literals only in the light and dark token blocks', () => {
 	const css = readFileSync(join(SRC, 'app.css'), 'utf8');
-	const rest = withoutBlock(withoutBlock(withoutBlock(css, ':root {'), '@media (prefers-color-scheme: dark) {'), ":root[data-look='signal'] {");
+	const rest = withoutBlock(withoutBlock(css, ':root {'), '@media (prefers-color-scheme: dark) {');
 	assert.ok(css.includes('oklch(') && !rest.includes('oklch('), 'the token blocks were found and blanked');
 	const violations = scan(rest, 'app.css');
 	assert.deepEqual(violations, [], violations.join('\n'));

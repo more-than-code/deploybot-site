@@ -82,6 +82,29 @@ The Chinese landing pages have the same sections, and `region` (what to know bef
 The page has no command, address, part name or tool jargon; that goes on `/docs`. It never says that a person approves every
 change (the plan is confirmed through the agent), and the limit an agent can't change is the server's own list, not the catalog.
 
+## Look
+
+The site's look follows the Marketing OS landing page (Joe, 2026-12-25; DD rk5g): falling digits and scan lines behind
+every page, a headline typed with a block cursor, small spaced labels behind an accent square, very large tight
+headings closed by a small square, a running strip of the four value titles under the hero, numbered rows on hairlines,
+a light that runs along the lines of the how-it-works picture, pill buttons that jump once on hover, sections that fade
+and rise as they scroll in, and a closing poster with the product's name very large over a row of bars.
+
+- Colours stay the console's, light and dark as the visitor's system asks (Joe chose this over an always-black page
+  after comparing both, 2026-12-25). The look adds three names in `src/app.css` (`--signal`, `--signal-dim`,
+  `--signal-glitch`), each pointing at a console token, so the site has no colour of its own and the parity test holds.
+- Everything is CSS (`src/app.css`, the `.sg-*` classes) and markup (`About.svelte`, `SignalRain.svelte`): no client
+  JavaScript. The rain's digits come from a fixed seed, so every build is the same, and they and the strip's words are in
+  data attributes, so they are not page text. The headline's letters are hidden from screen readers; the `h1` names
+  itself in full with `aria-label`.
+- A visitor who asks for less motion (`prefers-reduced-motion`) gets a still page: the headline is simply there, and
+  nothing falls, runs, rises or jumps. Sections rise only where the browser can tie an animation to scrolling
+  (`animation-timeline: view()`); elsewhere they are simply shown.
+- The code is our own. Marketing OS's repository is private, so nothing is copied from it, and its pictures and video
+  are not used.
+- To see a whole page in one screenshot, give the browser a viewport as tall as the page: a full-page capture leaves the
+  sections that have not scrolled in invisible.
+
 ## Header
 
 The family Site header, the same on every page (the 404 included); `pnpm guard` checks it against this record.

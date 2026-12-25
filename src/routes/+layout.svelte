@@ -97,7 +97,7 @@
 
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 	// The phone boundary is 640 px: above it the links are in the row, at or below it in the Menu.
-	const rowLink = `hover:text-signal-soft inline-flex min-h-11 items-center gap-2 rounded-sm whitespace-nowrap max-[641px]:hidden ${focus}`;
+	const rowLink = `hover:text-signal inline-flex min-h-11 items-center gap-2 rounded-sm whitespace-nowrap max-[641px]:hidden ${focus}`;
 	const menuLink = `flex min-h-12 items-center gap-2 rounded-sm font-medium ${focus}`;
 	const link =
 		'inline-flex items-center rounded-sm underline underline-offset-4 max-[641px]:min-h-11 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -148,7 +148,7 @@
 							{#each languages as l (l.id)}
 								<li>
 									<a
-										class={[menuLink, 'aria-[current]:text-signal-soft']}
+										class={[menuLink, 'aria-[current]:text-signal']}
 										href={l.href}
 										lang={l.id}
 										hreflang={l.id}

@@ -15,12 +15,12 @@
 	const button = `sg-btn inline-flex min-h-12 items-center px-6 font-semibold ${focus}`;
 	const primaryButton = `bg-primary text-primary-foreground hover:bg-primary/80 ${button}`;
 	const outlineButton = `border-input hover:bg-muted border ${button}`;
-	const linkClass = `text-signal-soft rounded-sm underline underline-offset-4 ${focus}`;
+	const linkClass = `text-signal rounded-sm underline underline-offset-4 ${focus}`;
 	const h2 = 'sg-display sg-h2 mt-5';
 	const section = 'sg-rise py-14 sm:py-20';
 	const card = 'bg-card/80 border-r border-b p-5 sm:p-7';
 	const cards = 'mt-10 grid border-t border-l';
-	const number = 'text-signal-soft font-mono text-xs tracking-[0.285em]';
+	const number = 'text-signal font-mono text-xs tracking-[0.285em]';
 	const picture = 'bg-background mb-5 flex h-28 flex-col justify-center gap-2 border p-3 font-mono text-sm sm:h-32';
 
 	const limitLists = $derived([

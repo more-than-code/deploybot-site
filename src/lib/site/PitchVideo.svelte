@@ -83,9 +83,8 @@
 		gap: 0.6em;
 		border-radius: 999px;
 		padding: 0.7em 1.2em;
-		/* The film is light, so the button takes the look's accent, not its off-white. */
-		background: var(--signal);
-		color: var(--signal-ink);
+		background: var(--primary);
+		color: var(--primary-foreground);
 		font-size: clamp(0.75rem, 1.9vw, 1.125rem);
 		font-weight: 600;
 		line-height: 1.3;

@@ -173,61 +173,18 @@
 	}
 }
 
-/* The site's own look ("signal", docs/site.md "Look"): a near-black page, off-white text and one accent, on every page
-   and in both system themes. <html data-look="signal"> (src/app.html) switches it on. The console's tokens above stay
-   equal to the console's; this block gives them the site's values and adds the few the look needs. The only colour
-   literals outside the two token blocks above are here (tests/colour-literals.test.ts). */
-:root[data-look='signal'] {
-	color-scheme: dark;
-	--radius: 0rem;
-	--background: #030303;
-	--foreground: #fbfaf8;
-	--card: #0b0b0b;
-	--card-foreground: #fbfaf8;
-	--popover: #0b0b0b;
-	--popover-foreground: #fbfaf8;
-	--primary: #fbfaf8;
-	--primary-foreground: #030303;
-	--secondary: #161616;
-	--secondary-foreground: #fbfaf8;
-	--muted: #161616;
-	--muted-foreground: #c6c3c2;
-	--accent: #1c1c1c;
-	--accent-foreground: #fbfaf8;
-	--destructive: #f0625f;
-	--border: #2c2c2c;
-	--input: #76726f;
-	--ring: #9db9ff;
-	--status-online: #6fcf8a;
-	--status-offline: #8c8987;
-	--status-asleep: #d9a441;
-	--status-revoked: #f0625f;
-	--status-up: #6fcf8a;
-	--status-down: #f0625f;
-	--status-unknown: #8c8987;
-	--info: #5b8cff;
-	--warning: #d9a441;
-	--success: #6fcf8a;
-	--signal: #5b8cff;
-	--signal-soft: #9db9ff;
-	--signal-ink: #030303;
-	--signal-dim: #8c8987;
-	--signal-glitch: #54c6cc;
+/* The site's own look ("signal", docs/site.md "Look"): the console's colours above, in light and dark as the visitor's
+   system asks, with falling digits, a typed headline and large headings. These are the few names the look adds; each
+   points at a console token, so there is no colour of the site's own. */
+:root {
+	--signal: var(--primary);
+	--signal-dim: var(--muted-foreground);
+	--signal-glitch: var(--chart-2);
 }
 
 @theme inline {
 	--color-signal: var(--signal);
-	--color-signal-soft: var(--signal-soft);
-	--color-signal-dim: var(--signal-dim);
 	--font-display: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-}
-
-/* Under the look the header always shows the lockup drawn for a dark page. */
-:root[data-look='signal'] img[src$='lockup-light.svg'] {
-	display: none;
-}
-:root[data-look='signal'] img[src$='lockup-dark.svg'] {
-	display: block;
 }
 
 /* Falling digits and scan lines behind every page (SignalRain.svelte). CSS only; the digits are in a data attribute, so
