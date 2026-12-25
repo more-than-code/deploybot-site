@@ -21,7 +21,7 @@
 	const section = 'fx-enter py-14 sm:py-20';
 	const card = 'bg-card/80 border-r border-b p-5 sm:p-7';
 	const cards = 'mt-10 grid border-t border-l';
-	const number = 'text-fx font-mono text-xs tracking-[0.24em]';
+	const number = 'text-fx font-mono text-xs tracking-[0.21em]';
 	const picture = 'bg-background mb-5 flex h-28 flex-col justify-center gap-2 border p-3 font-mono text-sm sm:h-32';
 
 	const limitLists = $derived([

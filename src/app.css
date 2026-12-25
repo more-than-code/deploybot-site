@@ -299,7 +299,7 @@
 	gap: 0.9rem;
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
-	letter-spacing: 0.24em;
+	letter-spacing: 0.21em;
 	text-transform: uppercase;
 	color: var(--muted-foreground);
 }
@@ -513,19 +513,26 @@
 
 /* The closing poster: the product's name, very large. */
 .fx-wordmark {
-	font-size: clamp(3.5rem, 17.5vw, 15rem);
+	font-size: clamp(3.5rem, 16vw, 12.5rem);
 	line-height: 0.9;
-	letter-spacing: -0.065em;
+	letter-spacing: -0.055em;
 	white-space: nowrap;
-	padding-bottom: 0.24em; /* room for the tails of p and y, which the box would cut */
+	padding-bottom: 0.26em; /* room for the tails of p and y, which the box would cut */
 }
 
 /* The visitor's own switch, under the strip: everything that moves for ever stops where it is. */
-:root:has(.fx-pause:checked) :is(.fx-digits span, .fx-digits::after, .fx-strip > div, .fx-trace, .fx-typed b, .fx-typed i) {
+:root:has(.fx-pause:checked) :is(.fx-digits span, .fx-strip > div, .fx-trace),
+:root:has(.fx-pause:checked) .fx-digits::after {
 	animation-play-state: paused;
 }
-
-/* On paper nothing moves: every section and the whole headline are there, and the digits and the strip are not. */
+/* A browser restores the tick on Back, before the typing starts: paused shows the whole headline. */
+:root:has(.fx-pause:checked) .fx-typed :is(b, i),
+:root:has(.fx-pause:checked) .fx-typed b::after {
+	animation: none;
+}
+:root:has(.fx-pause:checked) .fx-typed :is(b, i) {
+	opacity: 1;
+}
 @media print {
 	.fx-digits,
 	.fx-strip,
