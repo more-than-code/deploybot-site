@@ -11,6 +11,7 @@ export const ABOUT_CN: AboutCopy = {
 	start: { text: '开始使用', href: ZH_CN_INSTALL_PATH },
 	agent: { text: '连接你的 AI agent', href: `${ZH_CN_INSTALL_PATH}#connect` },
 	needs: '适用于 Linux 服务器，目前是早期试用阶段。',
+	pause: '暂停动画',
 	picture: {
 		ai: '你的 AI',
 		ready: ['代码写好了', '测试通过了'],
@@ -102,6 +103,7 @@ export const ABOUT_TW: AboutCopy = {
 	start: { text: '開始使用', href: ZH_TW_INSTALL_PATH },
 	agent: { text: '連接你的 AI agent', href: `${ZH_TW_INSTALL_PATH}#connect` },
 	needs: '適用於 Linux 伺服器，目前是搶先體驗階段。',
+	pause: '暫停動畫',
 	picture: {
 		ai: '你的 AI',
 		ready: ['程式碼寫好了', '測試通過了'],

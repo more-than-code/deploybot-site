@@ -5,7 +5,6 @@
 	import type { Snippet } from 'svelte';
 	import { LanguageLinks } from '@more-than-code/product-kit-web/i18n';
 	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
-	import SignalRain from '$lib/site/SignalRain.svelte';
 	import { APP_REPO_URL, DOCS_PATH, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL, ZH_CN_INSTALL_PATH, ZH_CN_PATH, ZH_TW_INSTALL_PATH, ZH_TW_PATH } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
 
@@ -97,7 +96,7 @@
 
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 	// The phone boundary is 640 px: above it the links are in the row, at or below it in the Menu.
-	const rowLink = `hover:text-signal inline-flex min-h-11 items-center gap-2 rounded-sm whitespace-nowrap max-[641px]:hidden ${focus}`;
+	const rowLink = `hover:text-primary inline-flex min-h-11 items-center gap-2 rounded-sm whitespace-nowrap max-[641px]:hidden ${focus}`;
 	const menuLink = `flex min-h-12 items-center gap-2 rounded-sm font-medium ${focus}`;
 	const link =
 		'inline-flex items-center rounded-sm underline underline-offset-4 max-[641px]:min-h-11 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -107,11 +106,10 @@
 	class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2"
 	href="#content">{t.skip}</a
 >
-<div class="relative isolate flex min-h-dvh flex-col">
-	<SignalRain />
+<div class="flex min-h-dvh flex-col">
 	<!-- At 640 px and below the row stays at the top; Menu is a <details>, so it needs no JavaScript. -->
-	<header class="bg-background/85 relative border-b backdrop-blur-sm max-[641px]:sticky max-[641px]:top-0 max-[641px]:z-20">
-		<nav class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4" aria-label={t.main}>
+	<header class="bg-background relative border-b max-[641px]:sticky max-[641px]:top-0 max-[641px]:z-20">
+		<nav class="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-3 px-4" aria-label={t.main}>
 			<a class={['flex min-h-11 min-w-0 items-center rounded-sm', focus]} href={t.home} aria-label="Deploybot">
 				<img src="/brand/lockup-light.svg" alt="" class="h-7 w-auto max-[359px]:h-6 dark:hidden" />
 				<img src="/brand/lockup-dark.svg" alt="" class="hidden h-7 w-auto max-[359px]:h-6 dark:block" />
@@ -125,7 +123,7 @@
 				<LanguageLinks {languages} current={tags[lang]} label={t.language} class="max-[641px]:hidden" />
 				<a
 					class={[
-						'sg-btn bg-primary text-primary-foreground hover:bg-primary/80 inline-flex min-h-11 shrink-0 items-center px-5 font-medium max-[359px]:px-3',
+						'bg-primary text-primary-foreground hover:bg-primary/80 inline-flex min-h-11 shrink-0 items-center rounded-lg px-4 font-medium max-[359px]:px-3',
 						focus
 					]}
 					href={SIGN_IN_URL}>{t.signIn}</a
@@ -133,7 +131,7 @@
 				<details class="min-[641px]:hidden">
 					<summary
 						class={[
-							'sg-btn border-input flex min-h-11 cursor-pointer list-none items-center border px-4 font-medium max-[359px]:px-2.5 [&::-webkit-details-marker]:hidden',
+							'border-input flex min-h-11 cursor-pointer list-none items-center rounded-lg border px-3 font-medium max-[359px]:px-2.5 [&::-webkit-details-marker]:hidden',
 							focus
 						]}>{t.menu}</summary
 					>
@@ -148,7 +146,7 @@
 							{#each languages as l (l.id)}
 								<li>
 									<a
-										class={[menuLink, 'aria-[current]:text-signal']}
+										class={[menuLink, 'aria-[current]:text-primary']}
 										href={l.href}
 										lang={l.id}
 										hreflang={l.id}
@@ -162,10 +160,10 @@
 			</div>
 		</nav>
 	</header>
-	<main id="content" class="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 pb-12">
+	<main id="content" class="mx-auto w-full max-w-5xl min-w-0 flex-1 px-4 pb-12">
 		{@render children()}
 	</main>
-	<footer class="text-muted-foreground mx-auto w-[calc(100%-2rem)] max-w-[70rem] border-t py-6 text-sm">
+	<footer class="text-muted-foreground mx-auto w-[calc(100%-2rem)] max-w-[62rem] border-t py-6 text-sm">
 		<nav class="flex flex-wrap gap-x-5 gap-y-2 max-[641px]:gap-y-0" aria-label={t.site}>
 			<a class={link} href={DOCS_PATH}>{t.docs}</a>
 			<a class={link} href="/llms.txt">{t.llms}</a>

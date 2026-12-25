@@ -8,19 +8,20 @@
 	import { DOCS_PATH } from './links';
 	import HeroPicture from './HeroPicture.svelte';
 	import PitchVideo from './PitchVideo.svelte';
+	import DigitRain from './DigitRain.svelte';
 
 	let { copy = ABOUT_EN }: { copy?: AboutCopy } = $props();
 
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
-	const button = `sg-btn inline-flex min-h-12 items-center px-6 font-semibold ${focus}`;
+	const button = `fx-jumpy inline-flex min-h-12 items-center rounded-lg px-6 font-semibold ${focus}`;
 	const primaryButton = `bg-primary text-primary-foreground hover:bg-primary/80 ${button}`;
 	const outlineButton = `border-input hover:bg-muted border ${button}`;
-	const linkClass = `text-signal rounded-sm underline underline-offset-4 ${focus}`;
-	const h2 = 'sg-display sg-h2 mt-5';
-	const section = 'sg-rise py-14 sm:py-20';
+	const linkClass = `text-fx rounded-sm underline underline-offset-4 ${focus}`;
+	const h2 = 'fx-heavy fx-title mt-5';
+	const section = 'fx-enter py-14 sm:py-20';
 	const card = 'bg-card/80 border-r border-b p-5 sm:p-7';
 	const cards = 'mt-10 grid border-t border-l';
-	const number = 'text-signal font-mono text-xs tracking-[0.285em]';
+	const number = 'text-fx font-mono text-xs tracking-[0.24em]';
 	const picture = 'bg-background mb-5 flex h-28 flex-col justify-center gap-2 border p-3 font-mono text-sm sm:h-32';
 
 	const limitLists = $derived([
@@ -38,8 +39,10 @@
 		const out = words.map((word) => [...word].map((letter) => ({ letter, index: index++ })));
 		return { words: out, spaced, count: index };
 	});
-	const ticker = $derived([copy.value.ship.title, copy.value.secret.title, copy.value.rollback.title, copy.value.limits.title]);
+	const strip = $derived([copy.value.ship.title, copy.value.secret.title, copy.value.rollback.title, copy.value.limits.title]);
 	const pad = (n: number) => String(n).padStart(2, '0');
+	// The numbered sections this page really has; the Chinese pages have one more.
+	const numbered = $derived(['value', 'how-it-works', 'fit', ...(copy.region ? ['region'] : []), 'limits', 'source', 'start']);
 </script>
 
 {#snippet status(good: boolean, name: string, state: string)}
@@ -60,45 +63,52 @@
 	<div class="text-muted-foreground flex flex-col items-center gap-2 font-mono text-xs">
 		{label}
 		<span class="flex w-full items-center justify-center">
-			<span class="sg-wire max-md:hidden"></span>
-			<ArrowRightIcon class="text-signal size-5 shrink-0 max-md:rotate-90" />
+			<span class="fx-trace max-md:hidden"></span>
+			<ArrowRightIcon class="text-fx size-5 shrink-0 max-md:rotate-90" />
 		</span>
 	</div>
 {/snippet}
 
-{#snippet label(index: number)}
-	<p class="sg-label" aria-hidden="true">{pad(index)} / 06</p>
+{#snippet label(id: string)}
+	<p class="fx-eyebrow" aria-hidden="true">{pad(numbered.indexOf(id) + 1)} / {pad(numbered.length)}</p>
 {/snippet}
 
-<section class="pt-10 pb-10 sm:pt-16" aria-labelledby="hero-title">
-	<p class="sg-label">{copy.needs}</p>
-	<h1 id="hero-title" class="sg-display sg-type mt-6 max-w-[16ch]" aria-label={headline}>
+<DigitRain />
+
+<section class="pt-6 pb-8 sm:pt-8" aria-labelledby="hero-title">
+	<p class="fx-eyebrow">{copy.needs}</p>
+	<h1 id="hero-title" class="fx-heavy fx-typed mt-4" aria-label={headline}>
 		<span aria-hidden="true"
 			>{#each typed.words as word, at (at)}<span class="whitespace-nowrap"
 					>{#each word as { letter, index } (index)}<b
-							class={[index === typed.count - 1 && /[.。]/.test(letter) && 'dot', index % 7 === 3 && 'slip', 'inline-block']}
+							class={[index === typed.count - 1 && /[.。]/.test(letter) && 'stop', index % 7 === 3 && 'flick', 'inline-block']}
 							style="--i: {index}">{letter}</b
 						>{/each}{#if at === typed.words.length - 1}<i style="--i: {typed.count}"></i>{/if}</span
 				>{#if at < typed.words.length - 1}{#if typed.spaced}{' '}{:else}<wbr />{/if}{/if}{/each}</span
 		>
 	</h1>
-	<p class="text-muted-foreground mt-7 max-w-2xl text-lg sm:text-xl">
+	<p class="text-muted-foreground mt-4 max-w-4xl text-lg">
 		{copy.pitch}
 	</p>
-	<div class="mt-8 flex flex-wrap items-center gap-3">
+	<div class="mt-5 flex flex-wrap items-center gap-3">
 		<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
 		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
 	</div>
-	<div class="mt-10">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo />{/if}</div>
-	<div class="sg-ticker mt-10" aria-hidden="true">
+	<div class="mt-5">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo />{/if}</div>
+	<div class="fx-strip mt-8" aria-hidden="true">
 		<div>
-			{#each [0, 1, 2, 3] as copyOf (copyOf)}{#each ticker as words (words)}<span data-words={words}></span>{/each}{/each}
+			{#each [0, 1, 2, 3] as copyOf (copyOf)}{#each strip as words (words)}<span data-words={words}></span>{/each}{/each}
 		</div>
 	</div>
+	<p class="fx-pause-row text-muted-foreground mt-1 flex justify-end text-sm">
+		<label class={['inline-flex min-h-11 cursor-pointer items-center gap-2', focus.replaceAll('focus-visible:', 'has-focus-visible:')]}
+			><input type="checkbox" class="fx-pause accent-primary size-4" />{copy.pause}</label
+		>
+	</p>
 </section>
 
 <section id="value" class={section} aria-labelledby="value-title">
-	{@render label(1)}
+	{@render label('value')}
 	<h2 id="value-title" class={h2}>{copy.value.title}</h2>
 	<div class={[cards, 'sm:grid-cols-2']}>
 		<div class={card}>
@@ -146,7 +156,7 @@
 </section>
 
 <section id="how-it-works" class={section} aria-labelledby="how-it-works-title">
-	{@render label(2)}
+	{@render label('how-it-works')}
 	<h2 id="how-it-works-title" class={h2}>{copy.how.title}</h2>
 	<ol class="mt-10 border-b" role="list">
 		{#each copy.how.steps as step, index (step.title)}
@@ -168,7 +178,7 @@
 		</div>
 		{@render arrow(copy.how.picture.signedIn)}
 		<div class="bg-primary text-primary-foreground px-3 py-8">
-			<p class="sg-display text-2xl">Deploybot</p>
+			<p class="fx-heavy text-2xl">Deploybot</p>
 			<p class="mt-1 text-sm">{copy.how.picture.middle}</p>
 		</div>
 		{@render arrow(copy.how.picture.runs)}
@@ -177,7 +187,7 @@
 </section>
 
 <section id="fit" class={section} aria-labelledby="fit-title">
-	{@render label(3)}
+	{@render label('fit')}
 	<h2 id="fit-title" class={h2}>{copy.fit.title}</h2>
 	<div class={[cards, 'sm:grid-cols-2']}>
 		{#each copy.fit.cards as audience, index (audience.title)}
@@ -195,6 +205,7 @@
 
 {#if copy.region}
 	<section id="region" class={section} aria-labelledby="region-title">
+		{@render label('region')}
 		<h2 id="region-title" class={h2}>{copy.region.title}</h2>
 		<p class="text-muted-foreground mt-5 max-w-2xl">{copy.region.note}</p>
 		<div class={[cards, 'sm:grid-cols-2']}>
@@ -210,7 +221,7 @@
 {/if}
 
 <section id="limits" class={section} aria-labelledby="limits-title">
-	{@render label(4)}
+	{@render label('limits')}
 	<h2 id="limits-title" class={h2}>{copy.limits.title}</h2>
 	<div class={[cards, 'sm:grid-cols-2']}>
 		{#each limitLists as list (list.title)}
@@ -230,7 +241,7 @@
 </section>
 
 <section id="source" class={section} aria-labelledby="source-title">
-	{@render label(5)}
+	{@render label('source')}
 	<h2 id="source-title" class={h2}>{copy.source.title}</h2>
 	<p class="text-muted-foreground mt-6 max-w-2xl text-lg">
 		{copy.source.body}
@@ -238,11 +249,11 @@
 	</p>
 </section>
 
-<section id="start" class="sg-rise mt-10 overflow-hidden border-t pt-14 sm:pt-20" aria-labelledby="start-title">
-	{@render label(6)}
+<section id="start" class="fx-enter mt-10 overflow-hidden border-t pt-14 sm:pt-20" aria-labelledby="start-title">
+	{@render label('start')}
 	<h2 id="start-title" class={h2}>{copy.closing.title}</h2>
 	<p class="text-muted-foreground mt-5 text-lg">{copy.closing.body}</p>
 	<p class="mt-8"><a class={primaryButton} href={copy.start.href}>{copy.start.text}</a></p>
-	<div class="sg-bars mt-14" aria-hidden="true"></div>
-	<p class="sg-display sg-poster-name mt-8" aria-hidden="true">Deploybot</p>
+	<div class="fx-bars mt-14" aria-hidden="true"></div>
+	<p class="fx-heavy fx-wordmark mt-8" aria-hidden="true">Deploybot</p>
 </section>

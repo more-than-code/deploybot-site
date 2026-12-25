@@ -173,23 +173,24 @@
 	}
 }
 
-/* The site's own look ("signal", docs/site.md "Look"): the console's colours above, in light and dark as the visitor's
+/* The landing page's look (docs/site.md "Look"): the console's colours above, in light and dark as the visitor's
    system asks, with falling digits, a typed headline and large headings. These are the few names the look adds; each
    points at a console token, so there is no colour of the site's own. */
 :root {
-	--signal: var(--primary);
-	--signal-dim: var(--muted-foreground);
-	--signal-glitch: var(--chart-2);
+	--fx: var(--primary);
+	--fx-dim: var(--muted-foreground);
+	--fx-flicker: var(--chart-2);
 }
 
 @theme inline {
-	--color-signal: var(--signal);
+	--color-fx: var(--fx);
 	--font-display: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
 }
 
-/* Falling digits and scan lines behind every page (SignalRain.svelte). CSS only; the digits are in a data attribute, so
-   they are not page text. */
-.sg-rain {
+/* Falling digits and scan lines behind the landing page (DigitRain.svelte). CSS only; the digits are in a data
+   attribute, so they are not page text. They are clear in the empty margins and faint behind the column that holds
+   the text, so text over a digit keeps its contrast. */
+.fx-digits {
 	position: fixed;
 	inset: 0;
 	z-index: -10;
@@ -198,9 +199,17 @@
 	font-family: var(--font-mono);
 	font-size: 0.8125rem;
 	line-height: 1.9;
-	color: var(--signal-dim);
+	color: var(--fx-dim);
+	--behind-text: color-mix(in srgb, black 28%, transparent);
+	mask-image: linear-gradient(
+		90deg,
+		black calc(50% - 34rem),
+		var(--behind-text) calc(50% - 32rem),
+		var(--behind-text) calc(50% + 32rem),
+		black calc(50% + 34rem)
+	);
 }
-.sg-rain::after {
+.fx-digits::after {
 	content: '';
 	position: absolute;
 	inset: 0;
@@ -210,35 +219,35 @@
 	background-size:
 		auto,
 		100% 220%;
-	animation: sg-sweep 9s linear infinite;
+	animation: fx-sweep 9s linear infinite;
 }
-.sg-rain span {
+.fx-digits span {
 	position: absolute;
 	top: 0;
 	width: 1ch;
 	white-space: pre;
 	opacity: 0.34;
 	transform: translateY(-100%);
-	animation: sg-fall linear infinite;
+	animation: fx-fall linear infinite;
 	will-change: transform;
 }
-.sg-rain span::before {
+.fx-digits span::before {
 	content: attr(data-digits);
 }
-.sg-rain span.ok {
+.fx-digits span.ok {
 	color: var(--status-up);
 	opacity: 0.5;
 }
-.sg-rain span.hot {
-	color: var(--signal);
+.fx-digits span.hot {
+	color: var(--fx);
 	opacity: 0.6;
 }
 @media (max-width: 800px) {
-	.sg-rain span:nth-child(even) {
+	.fx-digits span:nth-child(even) {
 		display: none;
 	}
 }
-@keyframes sg-fall {
+@keyframes fx-fall {
 	from {
 		transform: translateY(-100%);
 	}
@@ -246,7 +255,7 @@
 		transform: translateY(100vh);
 	}
 }
-@keyframes sg-sweep {
+@keyframes fx-sweep {
 	from {
 		background-position:
 			0 0,
@@ -260,101 +269,102 @@
 }
 
 /* Headings: heavy, tight, and closed by a small accent square, which reads as a full stop in any language. */
-.sg-display {
+.fx-heavy {
 	font-family: var(--font-display);
 	font-weight: 700;
 	letter-spacing: -0.06em;
 	line-height: 0.95;
 }
-.sg-display:lang(zh) {
+.fx-heavy:lang(zh) {
 	letter-spacing: -0.02em;
 	line-height: 1.2;
 }
-.sg-h2 {
+.fx-title {
 	font-size: clamp(2rem, 5.2vw, 4.25rem);
 	text-wrap: balance;
 }
-.sg-h2::after,
-.sg-poster-name::after {
+.fx-title::after,
+.fx-wordmark::after {
 	content: '';
 	display: inline-block;
 	width: 0.16em;
 	height: 0.16em;
 	margin-left: 0.07em;
-	background: var(--signal);
+	background: var(--fx);
 }
 /* The small spaced label above a heading, behind an accent square. */
-.sg-label {
+.fx-eyebrow {
 	display: flex;
 	align-items: center;
 	gap: 0.9rem;
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
-	letter-spacing: 0.285em;
+	letter-spacing: 0.24em;
 	text-transform: uppercase;
 	color: var(--muted-foreground);
 }
-.sg-label::before {
+.fx-eyebrow::before {
 	content: '';
 	width: 0.7rem;
 	height: 0.7rem;
-	background: var(--signal);
+	background: var(--fx);
 }
 
 /* The hero's headline is typed letter by letter; each letter carries its cursor for its own moment, and the last
    cursor stays and blinks. Every letter has its place from the start, so nothing moves while it types. */
-.sg-type {
-	font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+.fx-typed {
+	font-size: clamp(2.125rem, 5.2vw, 3.75rem);
+	text-wrap: balance;
 }
-.sg-type b {
+.fx-typed b {
 	position: relative;
 	font-weight: inherit;
 	opacity: 0;
-	animation: sg-letter 1ms linear forwards;
+	animation: fx-letter 1ms linear forwards;
 	animation-delay: calc(var(--i) * 55ms + 250ms);
 }
-.sg-type b::after,
-.sg-type i {
+.fx-typed b::after,
+.fx-typed i {
 	content: '';
 	position: absolute;
 	top: 0.12em;
 	left: 100%;
-	width: 0.42em;
-	height: 0.74em;
-	margin-left: 0.04em;
+	width: 0.46em;
+	height: 0.76em;
+	margin-left: 0.05em;
 	background: var(--foreground);
 	opacity: 0;
 }
-.sg-type b::after {
-	animation: sg-cursor 55ms steps(1, end);
+.fx-typed b::after {
+	animation: fx-caret 55ms steps(1, end);
 	animation-delay: calc(var(--i) * 55ms + 250ms);
 }
-.sg-type i {
+.fx-typed i {
 	position: relative;
 	display: inline-block;
 	top: 0.02em;
 	left: 0;
-	animation: sg-blink 1.1s steps(1, end) infinite;
+	animation: fx-caret-blink 1.1s steps(1, end) infinite;
 	animation-delay: calc(var(--i) * 55ms + 250ms);
 }
-.sg-type .dot {
-	color: var(--signal);
+.fx-typed .stop {
+	color: var(--fx);
 }
 /* Now and then one letter slips sideways in two colours. */
-.sg-type b.slip {
+.fx-typed b.flick {
 	animation:
-		sg-letter 1ms linear forwards,
-		sg-slip 6.5s steps(1, end) infinite;
+		fx-letter 1ms linear forwards,
+		fx-flicker 6.5s steps(1, end) infinite;
 	animation-delay:
 		calc(var(--i) * 55ms + 250ms),
 		calc(var(--i) * 310ms + 4s);
 }
-@keyframes sg-letter {
+@keyframes fx-letter {
 	to {
 		opacity: 1;
 	}
 }
-@keyframes sg-cursor {
+@keyframes fx-caret {
 	from {
 		opacity: 1;
 	}
@@ -362,7 +372,7 @@
 		opacity: 0;
 	}
 }
-@keyframes sg-blink {
+@keyframes fx-caret-blink {
 	0% {
 		opacity: 1;
 	}
@@ -370,7 +380,7 @@
 		opacity: 0;
 	}
 }
-@keyframes sg-slip {
+@keyframes fx-flicker {
 	0%,
 	3%,
 	100% {
@@ -379,26 +389,23 @@
 	}
 	1% {
 		text-shadow:
-			-0.05em 0 var(--signal-glitch),
+			-0.05em 0 var(--fx-flicker),
 			0.05em 0 var(--destructive);
 		transform: translateX(0.03em) skewX(-8deg);
 	}
 	2% {
 		text-shadow:
-			0.04em 0 var(--signal-glitch),
+			0.04em 0 var(--fx-flicker),
 			-0.04em 0 var(--destructive);
 		transform: translateX(-0.02em);
 	}
 }
 
-/* Buttons are pills; a hover makes them jump once. */
-.sg-btn {
-	border-radius: 999px;
+/* A hover makes the page's buttons jump once. Their shape stays the header button's. */
+.fx-jumpy:hover {
+	animation: fx-jump 0.24s steps(1, end) 1;
 }
-.sg-btn:hover {
-	animation: sg-jitter 0.24s steps(1, end) 1;
-}
-@keyframes sg-jitter {
+@keyframes fx-jump {
 	0%,
 	100% {
 		transform: none;
@@ -419,7 +426,7 @@
 
 /* The strip of words that runs under the hero: the four value titles again, so they are in a data attribute and
    are not page text twice. */
-.sg-ticker {
+.fx-strip {
 	overflow: hidden;
 	border-block: 1px solid var(--border);
 	font-family: var(--font-mono);
@@ -428,35 +435,35 @@
 	text-transform: uppercase;
 	color: var(--muted-foreground);
 }
-.sg-ticker > div {
+.fx-strip > div {
 	display: flex;
 	width: max-content;
-	animation: sg-ticker 48s linear infinite;
+	animation: fx-strip 60s linear infinite;
 }
-.sg-ticker span {
+.fx-strip span {
 	display: flex;
 	align-items: center;
 	gap: 2.5rem;
 	padding: 1.15rem 0 1.15rem 2.5rem;
 	white-space: nowrap;
 }
-.sg-ticker span::before {
+.fx-strip span::before {
 	content: attr(data-words);
 }
-.sg-ticker span::after {
+.fx-strip span::after {
 	content: '';
 	width: 0.45rem;
 	height: 0.45rem;
-	background: var(--signal);
+	background: var(--fx);
 }
-@keyframes sg-ticker {
+@keyframes fx-strip {
 	to {
 		transform: translateX(-50%);
 	}
 }
 
 /* A row of bars, like a barcode, as a divider. */
-.sg-bars {
+.fx-bars {
 	height: 3.25rem;
 	background:
 		repeating-linear-gradient(90deg, var(--foreground) 0 2px, transparent 2px 7px),
@@ -468,15 +475,15 @@
 }
 
 /* The line between two boxes of the how-it-works picture, with a light that runs along it. */
-.sg-wire {
+.fx-trace {
 	height: 1px;
 	width: 100%;
 	background:
-		linear-gradient(90deg, transparent, var(--signal) 50%, transparent) 0 0 / 40% 100% no-repeat,
+		linear-gradient(90deg, transparent, var(--fx) 50%, transparent) 0 0 / 40% 100% no-repeat,
 		var(--border);
-	animation: sg-wire 2.8s linear infinite;
+	animation: fx-trace 2.8s linear infinite;
 }
-@keyframes sg-wire {
+@keyframes fx-trace {
 	from {
 		background-position:
 			-70% 0,
@@ -491,13 +498,13 @@
 
 /* Sections fade and rise as they scroll into view, where the browser can tie an animation to scrolling. */
 @supports (animation-timeline: view()) {
-	.sg-rise {
-		animation: sg-rise linear both;
+	.fx-enter {
+		animation: fx-enter linear both;
 		animation-timeline: view();
 		animation-range: entry 0% entry 40%;
 	}
 }
-@keyframes sg-rise {
+@keyframes fx-enter {
 	from {
 		opacity: 0;
 		transform: translateY(24px);
@@ -505,35 +512,58 @@
 }
 
 /* The closing poster: the product's name, very large. */
-.sg-poster-name {
+.fx-wordmark {
 	font-size: clamp(3.5rem, 17.5vw, 15rem);
-	line-height: 0.8;
-	letter-spacing: -0.076em;
+	line-height: 0.9;
+	letter-spacing: -0.065em;
 	white-space: nowrap;
-	padding-bottom: 0.14em; /* room for the y, which the tight line would cut */
+	padding-bottom: 0.24em; /* room for the tails of p and y, which the box would cut */
+}
+
+/* The visitor's own switch, under the strip: everything that moves for ever stops where it is. */
+:root:has(.fx-pause:checked) :is(.fx-digits span, .fx-digits::after, .fx-strip > div, .fx-trace, .fx-typed b, .fx-typed i) {
+	animation-play-state: paused;
+}
+
+/* On paper nothing moves: every section and the whole headline are there, and the digits and the strip are not. */
+@media print {
+	.fx-digits,
+	.fx-strip,
+	.fx-pause-row {
+		display: none;
+	}
+	.fx-enter,
+	.fx-typed b,
+	.fx-typed b::after,
+	.fx-typed i {
+		animation: none;
+	}
+	.fx-typed b {
+		opacity: 1;
+	}
 }
 
 /* Visitors who ask for less motion get a still page: the headline is simply there, nothing falls, runs or jumps. */
 @media (prefers-reduced-motion: reduce) {
-	.sg-rain span,
-	.sg-rain::after,
-	.sg-ticker > div,
-	.sg-wire,
-	.sg-rise,
-	.sg-btn:hover,
-	.sg-type b,
-	.sg-type b.slip,
-	.sg-type b::after,
-	.sg-type i {
+	.fx-digits span,
+	.fx-digits::after,
+	.fx-strip > div,
+	.fx-trace,
+	.fx-enter,
+	.fx-jumpy:hover,
+	.fx-typed b,
+	.fx-typed b.flick,
+	.fx-typed b::after,
+	.fx-typed i {
 		animation: none;
 	}
-	.sg-rain span {
+	.fx-digits span {
 		transform: translateY(var(--rest));
 	}
-	.sg-type b {
+	.fx-typed b {
 		opacity: 1;
 	}
-	.sg-type i {
+	.fx-typed i {
 		opacity: 1;
 	}
 }

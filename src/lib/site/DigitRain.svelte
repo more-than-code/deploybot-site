@@ -1,6 +1,6 @@
 <script lang="ts">
-	// The falling digits behind every page, part of the site's look (docs/site.md, "Look"). HTML and CSS only: each
-	// column is one element that falls for ever at its own speed (app.css, .sg-rain). The digits come from a fixed seed,
+	// The falling digits behind the landing page, part of its look (docs/site.md, "Look"). HTML and CSS only: each
+	// column is one element that falls for ever at its own speed (app.css, .fx-digits). The digits come from a fixed seed,
 	// so every build draws the same rain, and they sit in a data attribute, so they are not page text.
 	let seed = 20261225;
 	const random = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
@@ -20,7 +20,7 @@
 	});
 </script>
 
-<div class="sg-rain" aria-hidden="true">
+<div class="fx-digits" aria-hidden="true">
 	{#each columns as column (column.left)}
 		<span
 			class={column.tone}

@@ -84,24 +84,32 @@ change (the plan is confirmed through the agent), and the limit an agent can't c
 
 ## Look
 
-The site's look follows the Marketing OS landing page (Joe, 2026-12-25; DD rk5g): falling digits and scan lines behind
-every page, a headline typed with a block cursor, small spaced labels behind an accent square, very large tight
-headings closed by a small square, a running strip of the four value titles under the hero, numbered rows on hairlines,
-a light that runs along the lines of the how-it-works picture, pill buttons that jump once on hover, sections that fade
-and rise as they scroll in, and a closing poster with the product's name very large over a row of bars.
+The landing page, in each language, takes its style from the Marketing OS landing page (Joe, 2026-12-25; DD rk5g):
+falling digits and scan lines behind the page, a headline typed with a block cursor, small spaced labels behind an
+accent square, very large tight headings closed by a small square, a running strip of the four value titles under the
+hero, numbered rows on hairlines, a light that runs along the lines of the how-it-works picture, buttons that jump once
+on hover, sections that fade and rise as they scroll in, and a closing poster with the product's name very large over
+a row of bars.
 
+- Only the landing page. Docs, the guides, Privacy, Terms and the 404 page are for reading and stay plain; the header
+  and footer are the same on every page (Joe, 2026-12-25).
 - Colours stay the console's, light and dark as the visitor's system asks (Joe chose this over an always-black page
-  after comparing both, 2026-12-25). The look adds three names in `src/app.css` (`--signal`, `--signal-dim`,
-  `--signal-glitch`), each pointing at a console token, so the site has no colour of its own and the parity test holds.
-- Everything is CSS (`src/app.css`, the `.sg-*` classes) and markup (`About.svelte`, `SignalRain.svelte`): no client
-  JavaScript. The rain's digits come from a fixed seed, so every build is the same, and they and the strip's words are in
-  data attributes, so they are not page text. The headline's letters are hidden from screen readers; the `h1` names
-  itself in full with `aria-label`.
-- A visitor who asks for less motion (`prefers-reduced-motion`) gets a still page: the headline is simply there, and
-  nothing falls, runs, rises or jumps. Sections rise only where the browser can tie an animation to scrolling
-  (`animation-timeline: view()`); elsewhere they are simply shown.
-- The code is our own. Marketing OS's repository is private, so nothing is copied from it, and its pictures and video
-  are not used.
+  after comparing both, 2026-12-25). The look adds three names in `src/app.css` (`--fx`, `--fx-dim`, `--fx-flicker`),
+  each pointing at a console token, so the site has no colour of its own and the parity test holds.
+- Everything is CSS (`src/app.css`, the `.fx-*` classes) and markup (`About.svelte`, `DigitRain.svelte`): no client
+  JavaScript. The digits come from a fixed seed, so every build is the same, and they and the strip's words are in data
+  attributes, so they are not page text. The headline's letters are hidden from screen readers; the `h1` names itself
+  in full with `aria-label`.
+- The digits are clear only in the empty margins beside the text column and faint behind it (a mask on `.fx-digits`),
+  so text over a digit keeps its contrast. On a phone the column is the whole screen, so they are faint everywhere.
+- The text above the hero's video stays short enough that the play button is on the first screen at 1280x800,
+  1024x768 and 1366x768 ("The hero's video"). A larger headline or wider gaps there push it off: measure after a change.
+- Motion has three stops. A visitor who asks for less motion (`prefers-reduced-motion`) gets a still page. The
+  "Pause the motion" box under the strip stops what moves for ever (`:has(.fx-pause:checked)`). On paper
+  (`@media print`) every section and the whole headline are there, without the digits and the strip. Sections rise only
+  where the browser can tie an animation to scrolling (`animation-timeline: view()`); elsewhere they are simply shown.
+- The idea is Marketing OS's; the code, class names and values are our own, and none of its pictures or video is used.
+  Its repository is private: do not copy from it or from its stylesheet.
 - To see a whole page in one screenshot, give the browser a viewport as tall as the page: a full-page capture leaves the
   sections that have not scrolled in invisible.
 
