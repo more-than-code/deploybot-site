@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "pnpm updated && vite build && site-check prune",
+    "build": "pnpm updated && vite build && site-check prune && site-check count",
     "preview": "vite preview",
     "check": "pnpm updated && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "prepare": "svelte-kit sync || echo ''",
@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@lucide/svelte": "1.23.0",
-    "@more-than-code/product-kit-site-check": "https://github.com/more-than-code/product-kit/releases/download/site-check/v0.1.0/more-than-code-product-kit-site-check-0.1.0.tgz",
+    "@more-than-code/product-kit-site-check": "https://github.com/more-than-code/product-kit/releases/download/site-check/v0.2.0/more-than-code-product-kit-site-check-0.2.0.tgz",
     "@more-than-code/product-kit-web": "https://github.com/more-than-code/product-kit/releases/download/web/v0.32.0/more-than-code-product-kit-web-0.32.0.tgz",
     "@sveltejs/adapter-static": "3.0.10",
     "@sveltejs/kit": "2.70.3",

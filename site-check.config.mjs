@@ -4,12 +4,8 @@
 /** @type {import('@more-than-code/product-kit-site-check').Settings} */
 export default {
 	origin: 'https://deploybot.dev',
-	scripts: [
-		// GoatCounter page-view counting (Joe, 2026-12-13), pinned by its published hash (DD zavn).
-		{
-			tag: '<script data-goatcounter="https://deploybot.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>'
-		}
-	],
+	// GoatCounter page-view counting (Joe, 2026-12-13): `site-check count` puts its script on every page after the build.
+	goatcounter: 'deploybot',
 	urls: [
 		'https://console.deploybot.dev',
 		'https://mcp.deploybot.dev',

@@ -16,12 +16,12 @@ the console's copies of these pages are no longer served there and go in a later
 SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
 `prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
 time and the browser runs no JavaScript of ours. The one script in the build is GoatCounter page-view counting
-(Joe, 2026-12-13): `src/app.html` loads GoatCounter's versioned `https://gc.zgo.at/count.v5.js` with its
-published SRI hash (`integrity`, `crossorigin="anonymous"`; DD zavn), so a changed script does not run,
-with site code `deploybot`
-(`https://deploybot.goatcounter.com/count`) on every page; it sets no cookie, and the Privacy Policy
-names it. After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
-`version.json` file SvelteKit emits. `build/` then holds only HTML, CSS, images and text files.
+(Joe, 2026-12-13), with site code `deploybot` (`https://deploybot.goatcounter.com/count`); it sets no cookie, and
+the Privacy Policy names it. After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
+`version.json` file SvelteKit emits, then `site-check count` puts GoatCounter's script on every page and the 404
+page, but not in the video's frame (`noindex`). Product Kit pins the script's version and hash, so a changed script
+does not run; the code is `goatcounter` in `site-check.config.mjs`. Never add the script by hand as well. `pnpm dev`
+has no script. `build/` then holds only HTML, CSS, images and text files.
 
 Cloudflare adds one more counter to the live site: Web Analytics (`https://static.cloudflareinsights.com/beacon.min.js`), switched on
 in the Cloudflare dashboard, not in this repo (Joe, 2026-12-23). `pnpm guard` can't see it. The Privacy Policy describes it from
@@ -127,7 +127,7 @@ Node 22 or newer (`.node-version` pins 22 for Pages) and pnpm 10.
 pnpm install --frozen-lockfile
 pnpm check          # svelte-check, warnings fail
 pnpm test           # source tests (node --test); needs the console, see parity below
-pnpm build          # vite build + site-check prune -> build/
+pnpm build          # vite build + site-check prune and count -> build/
 pnpm guard          # site-check, then tests/guard.build.ts, over build/
 ```
 
@@ -153,7 +153,7 @@ pnpm guard          # site-check, then tests/guard.build.ts, over build/
   `theme-color` metas) is the only file not scanned.
 - `site-check` (first half of `pnpm guard`, needs `build/`): Product Kit's shared check for landing page sites
   (`@more-than-code/product-kit-site-check`, a pinned release), with this site's settings in `site-check.config.mjs`:
-  the GoatCounter tag, exactly once on every page, and the addresses the files may name (our hosts,
+  the GoatCounter code, whose script must be on every page exactly once, and the addresses the files may name (our hosts,
   `github.com/more-than-code/` and the Privacy Policy's `https://www.privacy.org.nz`). It fails on any other script,
   `.js` file or address, a link or `#section` that is not built, a page without its canonical link, link-preview tags or
   1200 × 630 picture, a relative address on the 404 page, and a `robots.txt`, `sitemap.xml`, `llms.txt` or `404.html`

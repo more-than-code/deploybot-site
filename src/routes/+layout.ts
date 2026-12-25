@@ -1,4 +1,4 @@
-// No client JavaScript of ours (GoatCounter's page-view script in app.html is the one exception,
+// No client JavaScript of ours (GoatCounter's page-view script, added after the build, is the one exception,
 // docs/site.md): every page is rendered once at build time (spec-site-pages §3.1).
 export const prerender = true;
 export const csr = false;
