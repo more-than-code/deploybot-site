@@ -3,6 +3,11 @@
 	// in docs/site.md (tests/about-page.test.ts reads it). The words are in about-en.ts and about-zh.ts.
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import CheckIcon from '@lucide/svelte/icons/check';
+	import HouseIcon from '@lucide/svelte/icons/house';
+	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
+	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
+	import ServerIcon from '@lucide/svelte/icons/server';
+	import UsersIcon from '@lucide/svelte/icons/users';
 	import XIcon from '@lucide/svelte/icons/x';
 	import { ABOUT_EN, type AboutCopy, type Card } from './about-en';
 	import { DOCS_PATH } from './links';
@@ -21,7 +26,9 @@
 	const section = 'fx-enter py-14 sm:py-20';
 	const card = 'bg-card/80 border-r border-b p-5 sm:p-7';
 	const cards = 'mt-10 grid border-t border-l';
-	const number = 'text-fx font-mono text-xs tracking-[0.21em]';
+	// One picture for each step and each kind of visitor, in the order of the copy: a server, a list, a chat; a home, a team.
+	const stepIcons = [ServerIcon, ListChecksIcon, MessageSquareIcon];
+	const fitIcons = [HouseIcon, UsersIcon];
 	const picture = 'bg-background mb-5 flex h-28 flex-col justify-center gap-2 border p-3 font-mono text-sm sm:h-32';
 
 	const limitLists = $derived([
@@ -160,8 +167,9 @@
 	<h2 id="how-it-works-title" class={h2}>{copy.how.title}</h2>
 	<ol class="mt-10 border-b" role="list">
 		{#each copy.how.steps as step, index (step.title)}
-			<li class="grid gap-x-8 gap-y-2 border-t py-6 md:grid-cols-[4rem_1fr_1.3fr] md:items-baseline">
-				<span class={number} aria-hidden="true">{pad(index + 1)}</span>
+			{@const Icon = stepIcons[index]}
+			<li class="grid gap-x-8 gap-y-2 border-t py-6 md:grid-cols-[4rem_1fr_1.3fr] md:items-center">
+				<Icon class="text-fx size-8" strokeWidth={1.5} />
 				<h3 class="text-2xl font-semibold tracking-tight">{step.title}</h3>
 				<p class="text-muted-foreground">{step.body}</p>
 			</li>
@@ -191,8 +199,9 @@
 	<h2 id="fit-title" class={h2}>{copy.fit.title}</h2>
 	<div class={[cards, 'sm:grid-cols-2']}>
 		{#each copy.fit.cards as audience, index (audience.title)}
+			{@const Icon = fitIcons[index]}
 			<div class={card}>
-				<span class={number} aria-hidden="true">{pad(index + 1)}</span>
+				<Icon class="text-fx size-8" strokeWidth={1.5} />
 				<h3 class="mt-3 text-xl font-semibold">{audience.title}</h3>
 				<p class="text-muted-foreground mt-2">{audience.body}</p>
 			</div>

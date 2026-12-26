@@ -53,6 +53,19 @@ describe('Docs page', () => {
 		}
 	});
 
+	test('what an agent can touch: the five things in Product Kit\'s order, and only programs without asking', () => {
+		const list = section('safety').match(/<ul\b[\s\S]*?<\/ul>/)?.[0] ?? '';
+		const rows = [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => text(m[1] ?? ''));
+		assert.deepEqual(rows.map((row) => row.match(/^(.*?) ?(Asks you|Can do)/)?.slice(1)), [
+			['Access', 'Asks you'],
+			['Host files', 'Asks you'],
+			['Programs', 'Can do'],
+			['Secrets', 'Asks you'],
+			['Data', 'Asks you']
+		]);
+		assert.ok(text(section('safety')).includes('There is no shell tool and no file tool.'));
+	});
+
 	test('tested systems: exact versions, what was not tested, and the same names on the landing page and in llms.txt', () => {
 		const systems = section('systems');
 		const table = [...systems.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((r) =>
@@ -92,7 +105,10 @@ describe('Docs page', () => {
 		for (const line of [
 			'Apache-2.0',
 			'AGPL-3.0-only',
-			'PostgreSQL 18 with TimescaleDB, a sign-in method (a Google OAuth client or email accounts), a TLS reverse proxy and a secrets key file',
+			'PostgreSQL 18 with TimescaleDB',
+			'A sign-in method: a Google OAuth client or email accounts',
+			'A TLS reverse proxy',
+			'A secrets key file',
 			'The Deploybot name and logo are not licensed under any code licence; forks must use a different name.'
 		]) {
 			assert.ok(text(parts).includes(line), line);
