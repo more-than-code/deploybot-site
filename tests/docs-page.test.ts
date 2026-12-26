@@ -60,24 +60,21 @@ describe('Docs page', () => {
 		);
 		assert.deepEqual(table, [
 			['System', 'AMD64', 'ARM64'],
-			['Ubuntu 26.04.1 LTS', 'Passed, by upgrade', 'Passed'],
-			['Debian 13', 'Passed, by upgrade', 'Passed'],
-			['AlmaLinux 10.3', 'Passed', 'Passed'],
-			['SUSE Linux Enterprise Server 16.0', 'Passed', 'Passed'],
+			['Ubuntu 26.04.1 LTS', '0.2.26', '0.2.26'],
+			['Debian 13', '0.2.26', '0.2.26'],
+			['AlmaLinux 10.3', '0.2.26', '0.2.26'],
+			['SUSE Linux Enterprise Server 16.0', '0.2.26', '0.2.26'],
 			['Amazon Linux', 'Not tested', 'Not tested'],
 			['', 'Ubuntu 26.04.1 LTS', 'Debian 13', 'AlmaLinux 10.3', 'SUSE Linux Enterprise Server 16.0'],
 			['Kernel', '7.0', '6.12', '6.12', '6.12'],
 			['systemd', '259', '257', '257', '257'],
 			['Docker', '29.1.3', '26.1.5', '29.10.2', '29.7.2'],
-			['SELinux', 'Not used', 'Not used', 'Enforcing', 'Enforcing'],
-			['New install', '0.2.25', '0.2.25', '0.2.26', '0.2.26'],
-			['Upgrade', '0.2.26', '0.2.26', '0.2.26 note 1', 'Not tested'],
-			['Container', '0.2.25', '0.2.25', '0.2.26', '0.2.26'],
-			['Program', '0.2.26', '0.2.26', '0.2.26', '0.2.26'],
-			['Config file', 'Not tested', '0.2.25 note 2', '0.2.26', '0.2.26']
+			['SELinux', 'Not used', 'Not used', 'Enforcing', 'Enforcing']
 		]);
-		assert.ok(text(systems).includes(`We tested bot-agent 0.2.25 and ${TESTED_AGENT} on 25 and 26 December 2026,`));
-		assert.ok(text(systems).includes(`On ARM64, ${TESTED_AGENT} was installed from nothing on all four systems and passed every step except Upgrade, which was not tested there.`));
+		assert.ok(text(systems).includes('We tested on 25 and 26 December 2026,'));
+		assert.ok(text(systems).includes(`On Ubuntu and Debian on AMD64, those three steps have not been run with ${TESTED_AGENT} yet.`));
+		assert.deepEqual([...new Set(text(systems).match(/\b0\.\d+\.\d+/g))], [TESTED_AGENT], 'only the latest bot-agent version (Joe, 2026-12-26)');
+		assert.doesNotMatch(text(systems), /upgrade/i, 'no upgrade wording: it reads as upgrading Linux (Joe, 2026-12-26)');
 		assert.ok(text(systems).includes('Also not tested yet: Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of the four systems above.'));
 		const llms = readFileSync(join(root, 'static/llms.txt'), 'utf8');
 		for (const name of TESTED_SYSTEMS) {
