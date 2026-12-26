@@ -173,9 +173,11 @@ pnpm guard          # site-check, then tests/guard.build.ts, over build/
   bot-control-plane's `dev` branch for it. The site's theme tokens (`:root`, the dark block, `@theme inline`, `@layer base` in
   `src/app.css`) equal `console/src/app.css` (the console's `.dark` block is compared with the site's
   `prefers-color-scheme` block); the brand files the console keeps after the cutover (lockups,
-  favicons, icons, `apple-touch-icon.png`, listed by name) are byte-equal; `favicon.ico`, `llms.txt`,
+  favicons, icons, `apple-touch-icon.png`, listed by name) are byte-equal; `favicon.ico`,
   `robots.txt` and `sitemap.xml` equal the console copies while the console has them (that check goes at
-  the console cleanup, spec §3.4 step 5); the manifest differs only in `start_url` (`/` here). When the console's theme or brand files change,
+  the console cleanup, spec §3.4 step 5); `llms.txt` is not compared, because it describes the latest
+  release and not `dev` (`llms-txt` checks that it names every released MCP tool: update that list after
+  each server release); the manifest differs only in `start_url` (`/` here). When the console's theme or brand files change,
   copy them here, or this test fails at the site gates. The console gates do not run it; a console
   change shows up here at the next site CI run.
 - `colour-literals`: the console's colour rule (same regexes as `console/tests/components-reuse.test.ts`):

@@ -98,8 +98,10 @@ describe('static copies', () => {
 	});
 
 	// Remove at console cleanup (spec §3.4 step 5): the console then drops these site-only files.
-	test('favicon.ico, llms.txt, robots.txt and sitemap.xml equal the console copies', () => {
-		for (const name of ['favicon.ico', 'llms.txt', 'robots.txt', 'sitemap.xml']) {
+	// llms.txt is not compared: the site's copy describes the latest release, and this test reads the
+	// console's dev branch, which names tools before they are released (llms-txt.test.ts checks it).
+	test('favicon.ico, robots.txt and sitemap.xml equal the console copies', () => {
+		for (const name of ['favicon.ico', 'robots.txt', 'sitemap.xml']) {
 			const console = join(CONSOLE, 'static', name);
 			if (!existsSync(console)) continue; // after the cutover the console drops the site-only files
 			assert.ok(readFileSync(join(SITE, 'static', name)).equals(readFileSync(console)), name);

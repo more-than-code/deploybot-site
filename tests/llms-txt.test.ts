@@ -42,27 +42,43 @@ test('llms.txt sends secrets through one-time console pages, never chat', () => 
 	assert.ok(instructions.includes('Call `whats_new` when a tool you expect is missing or behaves differently.'));
 });
 
+// Every tool of the latest server release, v0.2.62 (bot-control-plane mcp/server_test.go at the tag).
+const RELEASED_TOOLS = [
+	'list_orgs', 'list_projects', 'list_hosts', 'list_services', 'query_metrics', 'list_processes',
+	'service_health_history', 'get_health_checks', 'host_snapshot', 'probe_service', 'list_catalog', 'run_entry',
+	'stop_entry', 'restart_entry', 'deploy_entry', 'rollback_entry', 'remove_entry', 'set_health_checks',
+	'create_catalog_entry', 'update_catalog_entry', 'delete_catalog_entry', 'clone_catalog_entry',
+	'get_catalog_entry', 'set_entry_image', 'list_image_tags', 'deploy_history', 'confirm', 'entry_logs',
+	'entry_status', 'create_env_set', 'list_env_sets', 'request_env_value', 'get_env_value_request',
+	'request_file', 'get_file_request', 'connect_registry', 'get_registry_connect_request', 'propose_setup',
+	'get_setup_request', 'request_env_copy', 'get_env_copy_request', 'check_readiness', 'image_access',
+	'host_policy_snippet', 'update_env_set', 'delete_env_set', 'shared_network_snippet', 'whats_new',
+	'set_routes', 'list_routes', 'list_domains', 'add_domain', 'verify_domain', 'list_problems',
+	'upgrade_agent', 'get_alert_settings', 'set_alert_settings', 'host_disk_usage', 'check_host',
+	'list_databases', 'run_database_backup', 'request_database_setup', 'get_database_request',
+	'list_database_backups', 'run_restore_test', 'request_restore', 'request_database_move'
+];
+
 test('llms.txt lists the released MCP tools, with env-set and route edits under plan and confirm', () => {
-	const tools = LLMS.slice(LLMS.indexOf('## MCP tools'), LLMS.indexOf('## Add a host'));
-	for (const name of [
-		'list_orgs', 'check_readiness', 'list_env_sets', 'create_env_set', 'update_env_set', 'delete_env_set',
-		'request_env_value', 'get_env_value_request', 'request_file', 'get_file_request', 'connect_registry',
-		'get_registry_connect_request', 'image_access', 'host_policy_snippet', 'shared_network_snippet', 'whats_new',
-		'list_routes', 'set_routes'
-	]) {
-		assert.ok(tools.includes(`\`${name}\``), name);
-	}
+	const tools = LLMS.slice(LLMS.indexOf('## MCP tools'), LLMS.indexOf('## Public addresses'));
+	const named = new Set([...tools.matchAll(/`([^`]+)`/g)].map((match) => match[1]));
+	assert.deepEqual([...named].sort(), [...RELEASED_TOOLS].sort());
 	const change = tools.split('\n').find((line) => line.startsWith('- Change, with plan and confirm:')) ?? '';
-	for (const name of ['create_env_set', 'update_env_set', 'delete_env_set', 'set_routes']) {
+	for (const name of [
+		'deploy_entry', 'rollback_entry', 'run_entry', 'stop_entry', 'restart_entry', 'remove_entry',
+		'set_health_checks', 'create_catalog_entry', 'update_catalog_entry', 'set_entry_image',
+		'clone_catalog_entry', 'delete_catalog_entry', 'create_env_set', 'update_env_set', 'delete_env_set',
+		'set_routes', 'upgrade_agent'
+	]) {
 		assert.ok(change.includes(`\`${name}\``), name);
 	}
 });
 
-test('llms.txt explains public addresses: verifying a domain and the edge switch are console-only, routes go through set_routes', () => {
-	const part = LLMS.slice(LLMS.indexOf('## Public addresses'), LLMS.indexOf('## Add a host'));
+test('llms.txt explains public addresses: agents add and verify a domain, only the user assigns it, routes go through set_routes', () => {
+	const part = LLMS.slice(LLMS.indexOf('## Public addresses'), LLMS.indexOf('## Database backups'));
 	assert.ok(part.startsWith('## Public addresses\n'));
-	assert.ok(part.includes('There is no MCP tool for verifying a domain or for turning the edge on'));
-	assert.ok(part.includes('`propose_setup` can propose assigning a name on a verified domain for the user to approve'));
+	assert.ok(part.includes('there is no MCP tool for assigning a domain or for turning the edge on'));
+	assert.ok(part.includes('`propose_setup` then proposes which project uses which name, and only the user approves that'));
 	assert.ok(part.includes('`set_routes`') && part.includes('`list_routes`'));
 	assert.ok(part.includes('client IPs from Cloudflare') && part.includes('no-store paths'));
 	assert.ok(part.includes('pending') && part.includes('live'));
