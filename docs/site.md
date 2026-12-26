@@ -36,7 +36,8 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
   processor type, and the test machines and limits behind an expander (Joe, 2026-12-26: a compact table, not cards). A cell names
   the latest bot-agent version that works there: no older versions and no upgrade wording (Joe, 2026-12-26). A new version goes on
   the page only after it was tested on a real machine, and what was not run with it is said behind the expander. What is not
-  tested yet keeps its place, marked "Not tested". Every step and its version is in bot-agent `docs/tested-systems.md`. The landing
+  tested yet keeps its place, marked "Not tested". What is known not to work on a system stands in the table under its row (`limits`
+  in the same file) and in `llms.txt`, until a release has passed that step on a real machine. Every step and its version is in bot-agent `docs/tested-systems.md`. The landing
   pages name the systems that work, without versions, and `llms.txt` names them with versions.
 - `/guides/defect-drainer-worker` (`src/lib/site/DdWorkerGuide.svelte`, linked from the footer, the
   sitemap and `llms.txt`) is the guide for running Defect Drainer's worker on a Deploybot host: the
