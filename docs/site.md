@@ -32,6 +32,9 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
   setup and technical basics and links to the documentation in the repos, which it never copies (Joe, 2026-12-23;
   `docs/spec-landing-page.md`). `/privacy` and `/terms` are `privacy.html` and `terms.html`
   (Pages serves them without the extension).
+- `/docs#systems` is the test report of the Linux systems (Joe, 2026-12-25): exact versions, what passed and what was not tested,
+  from `src/lib/site/tested-systems.ts`. The landing pages name the same systems without versions, and `llms.txt` with them. Add a
+  system, or a newer version, only after a test on a real machine.
 - `/guides/defect-drainer-worker` (`src/lib/site/DdWorkerGuide.svelte`, linked from the footer, the
   sitemap and `llms.txt`) is the guide for running Defect Drainer's worker on a Deploybot host: the
   worker stays a host service with its own installer, and Deploybot manages its `policy.toml` and
@@ -72,7 +75,7 @@ the sections changes the table in the same pull request; a new rank needs Joe's 
 |---|---|---|---|
 | `value` | What does it do for me? | 1 | four cards, each with a small picture |
 | `how-it-works` | What happens when I use it? | 2 | three steps and one simple diagram |
-| `fit` | Is it for me? | 3 | two cards and one line on what it does not do |
+| `fit` | Is it for me? | 3 | two cards, one line on what it does not do, one line on the Linux systems tested, link to Docs |
 | `limits` | What can my agent not do? | 3 | two short lists, link to Docs |
 | `source` | Can I check it or host it myself? | 5 | two sentences, link to Docs |
 | `start` | How do I begin? | 1 | closing band, repeats the hero's first button |

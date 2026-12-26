@@ -201,6 +201,10 @@
 	<p class="text-muted-foreground mt-5 max-w-2xl">
 		{copy.fit.note}
 	</p>
+	<p class="text-muted-foreground mt-3 max-w-2xl">
+		{copy.fit.tested}
+		<a class={[linkClass, 'inline-block']} href="{DOCS_PATH}#systems">{copy.fit.testedLink}</a>
+	</p>
 </section>
 
 {#if copy.region}

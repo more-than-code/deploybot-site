@@ -15,6 +15,7 @@
 		SERVER_GUIDE_URL,
 		SIGN_IN_URL
 	} from './links';
+	import { TESTED_AGENT, TESTED_SYSTEMS } from './tested-systems';
 
 	const linkClass =
 		'text-primary rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -29,6 +30,7 @@
 		{ id: 'agent', title: 'Connect your agent' },
 		{ id: 'safety', title: 'Safety' },
 		{ id: 'features', title: 'Features' },
+		{ id: 'systems', title: 'Tested Linux systems' },
 		{ id: 'parts', title: 'Parts and self-hosting' },
 		{ id: 'more', title: 'Full documentation' }
 	];
@@ -126,6 +128,52 @@
 	<h2 id="features-title" class={h2}>Features</h2>
 	{@render rows(features)}
 	<p class="mt-4">{@render external(FEATURES_URL, 'Every feature, on GitHub')}</p>
+</section>
+
+<section id="systems" class={section} aria-labelledby="systems-title">
+	<h2 id="systems-title" class={h2}>Tested Linux systems</h2>
+	<p class={text}>
+		We tested bot-agent 0.2.25 and {TESTED_AGENT}, the part that runs on each host, on 25 and 26 December 2026. Each system ran on
+		a cloud machine with an x86_64 (amd64) processor, 2 cores and 4 GB of memory. All four hosts were approved in the console and
+		showed as online (Ubuntu and Debian with 0.2.25), and {TESTED_AGENT} listed their disks correctly. Below, a result without a
+		version is for {TESTED_AGENT}.
+	</p>
+	<div class="mt-5 grid gap-4 md:grid-cols-2">
+		{#each TESTED_SYSTEMS as system (system.name)}
+			<div class="rounded-lg border p-4">
+				<h3 class="text-lg font-semibold">{system.name}</h3>
+				<p class="text-muted-foreground mt-1 text-sm">{system.setup}</p>
+				<dl class="mt-3 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-1.5 text-sm">
+					{#each system.results as row (row.step)}
+						<dt class="font-medium">{row.step}</dt>
+						<dd class="text-muted-foreground">{row.result}</dd>
+					{/each}
+				</dl>
+			</div>
+		{/each}
+	</div>
+	<h3 class="mt-6 font-semibold">What the steps mean</h3>
+	<ul class="mt-2 max-w-2xl list-disc space-y-1.5 pl-5">
+		<li>
+			New install: the installer's own steps, on a machine without bot-agent. On AlmaLinux and SUSE, an earlier test install
+			was removed first.
+		</li>
+		<li>Upgrade: started from Deploybot. The running container was not restarted.</li>
+		<li>Container: deployed from Deploybot, with a port, a volume and a health check.</li>
+		<li>Program and config file: start, stop, logs and file changes, run on the host and not from the console.</li>
+	</ul>
+	<h3 class="mt-6 font-semibold">Good to know</h3>
+	<ul class="mt-2 max-w-2xl list-disc space-y-1.5 pl-5">
+		<li>
+			On a system with SELinux on and Docker installed, such as AlmaLinux or SUSE, install 0.2.26 or later. Version 0.2.25 does
+			not start there. For the upgrade test on AlmaLinux, 0.2.25 was installed with a test build of
+			the newer installer.
+		</li>
+		<li>
+			Not tested yet: Amazon Linux, Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of
+			the four systems above. This test had no arm64 machine.
+		</li>
+	</ul>
 </section>
 
 <section id="parts" class={section} aria-labelledby="parts-title">

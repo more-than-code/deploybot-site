@@ -38,7 +38,8 @@ export type AboutCopy = {
 		steps: Card[];
 		picture: { label: string; agent: Card; browser: Card; signedIn: string; middle: string; runs: string; servers: Card };
 	};
-	fit: { title: string; cards: Card[]; note: string };
+	/** `tested` names the systems of TESTED_SYSTEMS (tested-systems.ts), without versions; those are on /docs. */
+	fit: { title: string; cards: Card[]; note: string; tested: string; testedLink: string };
 	/** What to know before starting in this language's region; none in English. */
 	region?: { title: string; note: string; cards: Card[]; link: { text: string; href: string } };
 	limits: { title: string; can: { title: string; items: string[] }; cannot: { title: string; items: string[] }; link: string };
@@ -117,7 +118,9 @@ export const ABOUT_EN: AboutCopy = {
 				body: 'Each person and each project gets only the access it needs, with a record of every change made through Deploybot.'
 			}
 		],
-		note: 'It suits you best when your app is already a container image: a packaged copy that is ready to run. Deploybot runs what you have built; it does not build your code.'
+		note: 'It suits you best when your app is already a container image: a packaged copy that is ready to run. Deploybot runs what you have built; it does not build your code.',
+		tested: 'Tested on Ubuntu, Debian, AlmaLinux and SUSE Linux Enterprise.',
+		testedLink: 'See the results'
 	},
 	limits: {
 		title: "What your agent can and can't do",
