@@ -25,6 +25,7 @@
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import SlidersIcon from '@lucide/svelte/icons/sliders-horizontal';
 	import SquarePlayIcon from '@lucide/svelte/icons/square-play';
+	import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
 	import UndoIcon from '@lucide/svelte/icons/undo-2';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import ComponentsDiagram from './ComponentsDiagram.svelte';
@@ -293,18 +294,27 @@
 		</thead>
 		<tbody>
 			{#each TESTED_SUMMARY as row (row.system)}
-				<tr class="border-b">
+				<tr class={[!row.limits && 'border-b']}>
 					<th class={[cell, 'font-medium']} scope="row">{row.system}</th>
 					{#each [row.amd64, row.arm64] as verdict, index (index)}
 						<td class={[cell, verdict === 'Not tested' && 'text-muted-foreground whitespace-nowrap']}>
 							<span class="flex items-center gap-1.5"
-								>{#if verdict === 'Not tested'}<CircleDashedIcon class="size-4 shrink-0" />{:else}<CircleCheckIcon
-										class="text-success size-4 shrink-0"
-									/>{/if}{verdict}</span
+								>{#if verdict === 'Not tested'}<CircleDashedIcon class="size-4 shrink-0" />{:else if row.limits}<TriangleAlertIcon
+										class="text-warning size-4 shrink-0"
+									/>{:else}<CircleCheckIcon class="text-success size-4 shrink-0" />{/if}{verdict}</span
 							>
 						</td>
 					{/each}
 				</tr>
+				{#if row.limits}
+					<tr class="border-b">
+						<td class="pb-2" colspan="3">
+							<span class="text-warning bg-warning/10 border-warning/40 block w-fit rounded-md border px-2 py-1"
+								>With SELinux on, these don't work yet: {row.limits.join(' and ')}</span
+							>
+						</td>
+					</tr>
+				{/if}
 			{/each}
 		</tbody>
 	</table>
@@ -345,6 +355,10 @@
 			</li>
 			<li>On Ubuntu and Debian on AMD64, those three steps have not been run with {TESTED_AGENT} yet.</li>
 			<li>Programs and config files were tested on the host, not from the console.</li>
+			<li>
+				Web addresses, and files that Deploybot mounts into a container, were not part of these tests on any system. We found
+				later that neither works with {TESTED_AGENT} on AlmaLinux and SUSE with SELinux on.
+			</li>
 			<li>
 				Also not tested yet: Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of
 				the four systems above.
