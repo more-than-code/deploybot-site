@@ -33,7 +33,7 @@ Deploybot is a control plane for your own hosts: Raspberry Pis, mini PCs, VPSs a
 
 ## Get started
 
-1. **Sign in** to the console at [console.deploybot.dev](https://console.deploybot.dev) with Google and create a project.
+1. **Sign in** to the console at [console.deploybot.dev](https://console.deploybot.dev) with Google or GitHub and create a project.
 2. **Add a host.** As an owner or admin of your organization, follow the steps in the console (your organization's Hosts → Add a host) or the [install guide](https://github.com/more-than-code/bot-agent/blob/main/docs/install.md). The host prints a link; open it, on your phone or computer, and approve the host. Hosts are Linux on amd64 or arm64 with systemd; Docker is needed only for container images. An AI coding agent can do the install for you; only you approve the host.
 3. **Add a catalog entry** for the program or container you want to run, then deploy it from the console.
 4. **Connect your AI agent** to `https://mcp.deploybot.dev/mcp`. For example, with Claude Code:

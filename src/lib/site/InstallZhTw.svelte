@@ -24,7 +24,7 @@ curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z
 	<ul>
 		<li>一台使用 systemd 的 Linux 伺服器，amd64 或 arm64，建議用 Debian 或 Ubuntu，需要 root 權限。</li>
 		<li>Docker Engine 20.10 或更新版本。</li>
-		<li>一個 Google 帳號，用來<a href={SIGN_IN_URL}>登入主控台</a>和核准 host，用手機也可以。</li>
+		<li>一個 GitHub 或 Google 帳號，用來<a href={SIGN_IN_URL}>登入主控台</a>和核准 host，用手機也可以。</li>
 		<li>在主控台建立好組織和專案，記下專案的 slug。你必須是組織的 owner 或 admin。</li>
 	</ul>
 	<p>先在 host 上確認它連得到 Deploybot：</p>
@@ -111,7 +111,7 @@ curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z
 	</p>
 	<pre class="select-all"><code>{LLMS_PROMPT_TW}</code></pre>
 	<p>
-		也可以自己在 agent 的設定裡新增一個遠端 MCP 伺服器（Streamable HTTP），網址如下。agent 會在瀏覽器裡用你的 Google
+		也可以自己在 agent 的設定裡新增一個遠端 MCP 伺服器（Streamable HTTP），網址如下。agent 會在瀏覽器裡用你的 GitHub 或 Google
 		帳號登入，權限和你在專案裡的角色一樣。
 	</p>
 	<pre class="select-all"><code>{MCP_URL}</code></pre>
