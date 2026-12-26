@@ -55,15 +55,31 @@ describe('Docs page', () => {
 
 	test('tested systems: exact versions, what was not tested, and the same names on the landing page and in llms.txt', () => {
 		const systems = section('systems');
-		assert.deepEqual(
-			[...systems.matchAll(/<h3 class="text-lg[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]),
-			['Ubuntu 26.04.1 LTS', 'Debian 13', 'AlmaLinux 10.3', 'SUSE Linux Enterprise Server 16.0']
+		const table = [...systems.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((r) =>
+			[...(r[1] ?? '').matchAll(/<t([hd])\b[^>]*>([\s\S]*?)<\/t\1>/g)].map((c) => text(c[2] ?? ''))
 		);
-		assert.ok(text(systems).includes(`We tested bot-agent 0.2.25 and ${TESTED_AGENT}, the part that runs on each host, on 25 and 26 December 2026.`));
-		assert.ok(text(systems).includes('Not tested yet: Amazon Linux, Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of the four systems above.'));
-		assert.ok(text(systems).includes('This test had no arm64 machine.'));
+		assert.deepEqual(table, [
+			['System', 'AMD64', 'ARM64'],
+			['Ubuntu 26.04.1 LTS', 'Passed, by upgrade', 'Not tested'],
+			['Debian 13', 'Passed, by upgrade', 'Not tested'],
+			['AlmaLinux 10.3', 'Passed', 'Not tested'],
+			['SUSE Linux Enterprise Server 16.0', 'Passed', 'Not tested'],
+			['Amazon Linux', 'Not tested', 'Not tested'],
+			['', 'Ubuntu 26.04.1 LTS', 'Debian 13', 'AlmaLinux 10.3', 'SUSE Linux Enterprise Server 16.0'],
+			['Kernel', '7.0', '6.12', '6.12', '6.12'],
+			['systemd', '259', '257', '257', '257'],
+			['Docker', '29.1.3', '26.1.5', '29.10.2', '29.7.2'],
+			['SELinux', 'Not used', 'Not used', 'Enforcing', 'Enforcing'],
+			['New install', '0.2.25', '0.2.25', '0.2.26', '0.2.26'],
+			['Upgrade', '0.2.26', '0.2.26', '0.2.26 note 1', 'Not tested'],
+			['Container', '0.2.25', '0.2.25', '0.2.26', '0.2.26'],
+			['Program', '0.2.26', '0.2.26', '0.2.26', '0.2.26'],
+			['Config file', 'Not tested', '0.2.25 note 2', '0.2.26', '0.2.26']
+		]);
+		assert.ok(text(systems).includes(`We tested bot-agent 0.2.25 and ${TESTED_AGENT} on 25 and 26 December 2026,`));
+		assert.ok(text(systems).includes('Also not tested yet: Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of the four systems above.'));
 		const llms = readFileSync(join(root, 'static/llms.txt'), 'utf8');
-		for (const { name } of TESTED_SYSTEMS) {
+		for (const name of TESTED_SYSTEMS) {
 			assert.ok(llms.includes(name), `llms.txt: ${name}`);
 			const family = name.replace(/( Server)? [\d.]+( LTS)?$/, '');
 			for (const copy of [ABOUT_EN, ABOUT_CN, ABOUT_TW]) assert.ok(copy.fit.tested.includes(family), `landing page: ${family}`);
