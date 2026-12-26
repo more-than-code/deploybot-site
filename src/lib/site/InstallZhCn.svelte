@@ -49,7 +49,7 @@ docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
 		<li>一台使用 systemd 的 Linux 服务器，amd64 或 arm64，建议用 Debian 或 Ubuntu，需要 root 权限。</li>
 		<li>Docker Engine 20.10 或更高版本。</li>
 		<li>
-			一个 GitHub 或 Google 账号，以及能访问它的浏览器。<a href={SIGN_IN_URL}>登录控制台</a>和批准 host 都要用到，手机上也可以。host
+			一个 GitHub 或 Google 账号，以及能打开对应网站的浏览器。<a href={SIGN_IN_URL}>登录控制台</a>和批准 host 都要用到，手机上也可以。host
 			本身不需要访问 Google。
 		</li>
 		<li>在控制台创建好组织和项目，记下项目的 slug。你需要是组织的 owner 或 admin。</li>

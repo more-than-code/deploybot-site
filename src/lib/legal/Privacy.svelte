@@ -18,7 +18,8 @@
 		<li>
 			<strong>Account details.</strong> When you sign in with Google we receive your name, email address
 			and Google account ID. When you sign in with GitHub we receive your GitHub account number, login name
-			and verified primary email address. We do not get your Google or GitHub password.
+			and verified primary email address. GitHub also sends us the other email addresses on your account; we
+			use only the verified primary one and do not keep the rest. We do not get your Google or GitHub password.
 		</li>
 		<li>
 			<strong>Projects and members.</strong> The projects you create or join and who is a member of each.
