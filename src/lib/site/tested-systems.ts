@@ -11,10 +11,10 @@ export type Verdict = 'Passed' | 'Passed, by upgrade' | 'Not tested';
 
 /** The table people see first: one row a system, one column a processor type. "Not tested" keeps a place (Joe, 2026-12-26). */
 export const TESTED_SUMMARY: { system: string; amd64: Verdict; arm64: Verdict }[] = [
-	{ system: 'Ubuntu 26.04.1 LTS', amd64: 'Passed, by upgrade', arm64: 'Not tested' },
-	{ system: 'Debian 13', amd64: 'Passed, by upgrade', arm64: 'Not tested' },
-	{ system: 'AlmaLinux 10.3', amd64: 'Passed', arm64: 'Not tested' },
-	{ system: 'SUSE Linux Enterprise Server 16.0', amd64: 'Passed', arm64: 'Not tested' },
+	{ system: 'Ubuntu 26.04.1 LTS', amd64: 'Passed, by upgrade', arm64: 'Passed' },
+	{ system: 'Debian 13', amd64: 'Passed, by upgrade', arm64: 'Passed' },
+	{ system: 'AlmaLinux 10.3', amd64: 'Passed', arm64: 'Passed' },
+	{ system: 'SUSE Linux Enterprise Server 16.0', amd64: 'Passed', arm64: 'Passed' },
 	{ system: 'Amazon Linux', amd64: 'Not tested', arm64: 'Not tested' }
 ];
 
@@ -40,7 +40,7 @@ export const TESTED_SETUP: Row[] = [
 	row('SELinux', 'Not used', 'Not used', 'Enforcing', 'Enforcing')
 ];
 
-/** Each cell is the bot-agent version that passed the step. */
+/** On AMD64: each cell is the bot-agent version that passed the step. ARM64 has one sentence in Docs.svelte. */
 export const TESTED_STEPS: Row[] = [
 	row('New install', '0.2.25', '0.2.25', '0.2.26', '0.2.26'),
 	row('Upgrade', '0.2.26', '0.2.26', '0.2.26', 'Not tested', { alma: 1 }),

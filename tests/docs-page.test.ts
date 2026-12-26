@@ -60,10 +60,10 @@ describe('Docs page', () => {
 		);
 		assert.deepEqual(table, [
 			['System', 'AMD64', 'ARM64'],
-			['Ubuntu 26.04.1 LTS', 'Passed, by upgrade', 'Not tested'],
-			['Debian 13', 'Passed, by upgrade', 'Not tested'],
-			['AlmaLinux 10.3', 'Passed', 'Not tested'],
-			['SUSE Linux Enterprise Server 16.0', 'Passed', 'Not tested'],
+			['Ubuntu 26.04.1 LTS', 'Passed, by upgrade', 'Passed'],
+			['Debian 13', 'Passed, by upgrade', 'Passed'],
+			['AlmaLinux 10.3', 'Passed', 'Passed'],
+			['SUSE Linux Enterprise Server 16.0', 'Passed', 'Passed'],
 			['Amazon Linux', 'Not tested', 'Not tested'],
 			['', 'Ubuntu 26.04.1 LTS', 'Debian 13', 'AlmaLinux 10.3', 'SUSE Linux Enterprise Server 16.0'],
 			['Kernel', '7.0', '6.12', '6.12', '6.12'],
@@ -77,6 +77,7 @@ describe('Docs page', () => {
 			['Config file', 'Not tested', '0.2.25 note 2', '0.2.26', '0.2.26']
 		]);
 		assert.ok(text(systems).includes(`We tested bot-agent 0.2.25 and ${TESTED_AGENT} on 25 and 26 December 2026,`));
+		assert.ok(text(systems).includes(`On ARM64, ${TESTED_AGENT} was installed from nothing on all four systems and passed every step except Upgrade, which was not tested there.`));
 		assert.ok(text(systems).includes('Also not tested yet: Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of the four systems above.'));
 		const llms = readFileSync(join(root, 'static/llms.txt'), 'utf8');
 		for (const name of TESTED_SYSTEMS) {

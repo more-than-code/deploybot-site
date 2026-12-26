@@ -152,14 +152,19 @@
 		</tbody>
 	</table>
 	<p class="mt-3 max-w-2xl text-sm">
-		"By upgrade" means that {TESTED_AGENT} replaced 0.2.25 there; it was not installed from nothing. With SELinux on and Docker
+		"By upgrade" means that {TESTED_AGENT} replaced 0.2.25 on that system; it was not installed from nothing. With SELinux on and Docker
 		installed, as on AlmaLinux and SUSE, install {TESTED_AGENT} or later: 0.2.25 does not start there.
 	</p>
 	<details class="mt-2">
 		<summary class={[linkClass, 'min-h-11 w-fit cursor-pointer content-center']}>Every step, and what was not tested</summary>
 		<p class="mt-2 max-w-2xl text-sm">
-			We tested bot-agent 0.2.25 and {TESTED_AGENT} on 25 and 26 December 2026, on cloud machines with an x86_64 (amd64) processor, 2
-			cores and 4 GB of memory. The lower rows name the version that passed each step.
+			We tested bot-agent 0.2.25 and {TESTED_AGENT} on 25 and 26 December 2026, on cloud machines with 2 cores and 4 GB of memory.
+			On ARM64, {TESTED_AGENT} was installed from nothing on all four systems and passed every step except Upgrade, which was not
+			tested there.
+		</p>
+		<p class="mt-2 max-w-2xl text-sm">
+			The table is for AMD64 (x86_64). Its lower rows name the version that passed each step. The versions in its upper rows were
+			the same on ARM64.
 		</p>
 		<!-- Fits a 390 px phone; a narrower one scrolls the table, not the page. -->
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -194,8 +199,8 @@
 		</ol>
 		<ul class="mt-4 max-w-2xl list-disc space-y-1 pl-5 text-sm">
 			<li>
-				New install: the installer's steps, then approved in the console and shown as online. On AlmaLinux and SUSE, an earlier
-				test install was removed first.
+				New install: the installer's steps, then approved in the console and shown as online. On AlmaLinux and SUSE on
+				AMD64, an earlier test install was removed first.
 			</li>
 			<li>
 				Upgrade: from 0.2.25, started from Deploybot. The running container was not restarted. {TESTED_AGENT} listed the disks of all four
