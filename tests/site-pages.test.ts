@@ -166,8 +166,8 @@ describe('site pages', () => {
 
 	test('the Chinese overviews: one h1, both ways in, the Google sign-in need; only the mainland one has the untested note', () => {
 		for (const [page, guide, google] of [
-			[ZhCnPage, ZH_CN_INSTALL_PATH, '只支持 Google 账号登录'],
-			[ZhTwPage, ZH_TW_INSTALL_PATH, '只能用 Google 帳號登入']
+			[ZhCnPage, ZH_CN_INSTALL_PATH, '可以用 GitHub 或 Google 账号登录'],
+			[ZhTwPage, ZH_TW_INSTALL_PATH, '用 GitHub 或 Google 帳號登入']
 		] as const) {
 			const body = render(page).body;
 			assert.equal(body.match(/<h1\b/g)?.length, 1);

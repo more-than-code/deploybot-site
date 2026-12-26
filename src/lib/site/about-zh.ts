@@ -78,7 +78,7 @@ export const ABOUT_CN: AboutCopy = {
 		title: '在中国大陆使用',
 		note: '我们还没有在中国大陆的服务器上完整测试过。建议先用一台服务器试一试，再决定要不要长期使用。',
 		cards: [
-			{ title: '登录需要能访问 Google', body: '目前只支持 Google 账号登录，所以你的浏览器要能访问 Google。服务器本身不需要。' },
+			{ title: '登录需要能访问 GitHub 或 Google', body: '可以用 GitHub 或 Google 账号登录，所以你的浏览器要能访问其中一个。服务器本身不需要。' },
 			{ title: '不需要公网 IP', body: '服务器会主动连接海外的 Deploybot 服务端，断线后自动重连。' },
 			{ title: '镜像最好放在国内', body: '镜像就是打包好的应用。海外存放镜像的网站（如 Docker Hub、ghcr.io）在国内可能很慢或连不上，建议放在阿里云、腾讯云或华为云。' },
 			{ title: '安装包可以先下载再上传', body: '服务器打不开 GitHub 时，可以在别的电脑下载后传过去。安装时不会再联网下载。' }
@@ -172,7 +172,7 @@ export const ABOUT_TW: AboutCopy = {
 		title: '開始之前先知道',
 		note: '以下幾點能幫你判斷 Deploybot 適不適合你的環境。',
 		cards: [
-			{ title: '目前只能用 Google 帳號登入', body: '你的瀏覽器要能登入 Google。伺服器本身不需要連到 Google。' },
+			{ title: '用 GitHub 或 Google 帳號登入', body: '你的瀏覽器要能登入其中一個。伺服器本身不需要連到它們。' },
 			{ title: '不需要公用 IP', body: '伺服器會主動連線到 Deploybot，斷線後自動重新連線。' },
 			{ title: '映像檔由伺服器自己下載', body: '映像檔就是打包好的應用程式。放在 Docker Hub、ghcr.io 或其他存放映像檔的網站都可以，只要在你允許的清單上。' },
 			{ title: '安裝時不會連網下載', body: '安裝套件下載後可以先驗證再安裝，也可以從別台電腦傳過去。' }

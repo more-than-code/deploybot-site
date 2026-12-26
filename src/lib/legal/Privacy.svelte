@@ -17,7 +17,8 @@
 	<ul>
 		<li>
 			<strong>Account details.</strong> When you sign in with Google we receive your name, email address
-			and Google account ID. We do not get your Google password.
+			and Google account ID. When you sign in with GitHub we receive your GitHub account number, login name
+			and verified primary email address. We do not get your Google or GitHub password.
 		</li>
 		<li>
 			<strong>Projects and members.</strong> The projects you create or join and who is a member of each.
@@ -77,6 +78,7 @@
 			<strong>HostUS</strong> provides the server that runs Deploybot and stores its database.
 		</li>
 		<li><strong>Google</strong> provides Google sign-in.</li>
+		<li><strong>GitHub</strong> provides GitHub sign-in.</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and measures visits to it with Cloudflare Web
@@ -89,7 +91,7 @@
 	</ul>
 	<p>
 		Your data is stored and processed in the United States, which may be outside your country.
-		Google sign-in, GoatCounter and Cloudflare may process data in other regions.
+		Google sign-in, GitHub sign-in, GoatCounter and Cloudflare may process data in other regions.
 	</p>
 
 	<h2>How long we keep it</h2>
