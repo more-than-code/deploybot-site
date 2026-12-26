@@ -15,7 +15,7 @@
 		SERVER_GUIDE_URL,
 		SIGN_IN_URL
 	} from './links';
-	import { TESTED_AGENT, TESTED_SETUP, TESTED_STEPS, TESTED_SUMMARY, TESTED_SYSTEMS } from './tested-systems';
+	import { TESTED_AGENT, TESTED_SETUP, TESTED_SUMMARY, TESTED_SYSTEMS } from './tested-systems';
 
 	const linkClass =
 		'text-primary rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -133,7 +133,7 @@
 
 <section id="systems" class={section} aria-labelledby="systems-title">
 	<h2 id="systems-title" class={h2}>Tested Linux systems</h2>
-	<p class={text}>Results for bot-agent {TESTED_AGENT}, the part that runs on each host, from December 2026.</p>
+	<p class={text}>The version of bot-agent, the part that runs on each host, that works on each system. Tested in December 2026.</p>
 	<table class="mt-4 w-full max-w-2xl border-collapse text-left text-sm">
 		<thead>
 			<tr class="border-b">
@@ -152,23 +152,17 @@
 		</tbody>
 	</table>
 	<p class="mt-3 max-w-2xl text-sm">
-		"By upgrade" means that {TESTED_AGENT} replaced 0.2.25 on that system; it was not installed from nothing. With SELinux on and Docker
-		installed, as on AlmaLinux and SUSE, install {TESTED_AGENT} or later: 0.2.25 does not start there.
+		With SELinux on and Docker installed, as on AlmaLinux and SUSE, install {TESTED_AGENT} or later.
 	</p>
 	<details class="mt-2">
-		<summary class={[linkClass, 'min-h-11 w-fit cursor-pointer content-center']}>Every step, and what was not tested</summary>
+		<summary class={[linkClass, 'min-h-11 w-fit cursor-pointer content-center']}>What was tested, and what was not</summary>
 		<p class="mt-2 max-w-2xl text-sm">
-			We tested bot-agent 0.2.25 and {TESTED_AGENT} on 25 and 26 December 2026, on cloud machines with 2 cores and 4 GB of memory.
-			On ARM64, {TESTED_AGENT} was installed from nothing on all four systems and passed every step except Upgrade, which was not
-			tested there.
-		</p>
-		<p class="mt-2 max-w-2xl text-sm">
-			The table is for AMD64 (x86_64). Its lower rows name the version that passed each step. The versions in its upper rows were
-			the same on ARM64.
+			We tested on 25 and 26 December 2026, on AMD64 (x86_64) and ARM64 cloud machines with 2 cores and 4 GB of memory, with these
+			versions:
 		</p>
 		<!-- Fits a 390 px phone; a narrower one scrolls the table, not the page. -->
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<div class="mt-4 overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring" role="region" aria-label="Every step" tabindex="0">
+		<div class="mt-4 overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring" role="region" aria-label="Versions on the test machines" tabindex="0">
 			<table class="w-full border-collapse text-left text-xs sm:text-sm">
 				<thead>
 					<tr class="border-b align-bottom">
@@ -176,38 +170,24 @@
 						{#each TESTED_SYSTEMS as name (name)}<th class={[cell, 'font-semibold']} scope="col">{name}</th>{/each}
 					</tr>
 				</thead>
-				{#each [TESTED_SETUP, TESTED_STEPS] as group, index (index)}
-					<tbody class={index === 0 ? 'text-muted-foreground border-b' : ''}>
-						{#each group as row (row.label)}
-							<tr class={index === 1 ? 'border-b' : ''}>
-								<th class={[cell, 'font-medium']} scope="row">{row.label}</th>
-								{#each TESTED_SYSTEMS as name (name)}
-									{@const { text: value, note } = row.cells[name]}
-									<td class={[cell, value === 'Not tested' && 'text-muted-foreground']}
-										>{value}{#if note}<sup class="ml-0.5"><span class="sr-only">{" note "}</span>{note}</sup>{/if}</td
-									>
-								{/each}
-							</tr>
-						{/each}
-					</tbody>
-				{/each}
+				<tbody>
+					{#each TESTED_SETUP as row (row.label)}
+						<tr class="border-b">
+							<th class={[cell, 'font-medium']} scope="row">{row.label}</th>
+							{#each row.cells as value, index (index)}<td class={cell}>{value}</td>{/each}
+						</tr>
+					{/each}
+				</tbody>
 			</table>
 		</div>
-		<ol class="text-muted-foreground mt-3 max-w-2xl list-decimal space-y-1 pl-5 text-sm">
-			<li>For this test, 0.2.25 was installed with a test build of the newer installer.</li>
-			<li>Also passed with a test build of 0.2.26, not with the released 0.2.26.</li>
-		</ol>
 		<ul class="mt-4 max-w-2xl list-disc space-y-1 pl-5 text-sm">
+			<li>On every machine, bot-agent {TESTED_AGENT} was online in Deploybot, listed the disks, and started and stopped a program.</li>
 			<li>
-				New install: the installer's steps, then approved in the console and shown as online. On AlmaLinux and SUSE on
-				AMD64, an earlier test install was removed first.
+				On ARM64, and on AlmaLinux and SUSE on AMD64, we also installed it on a machine that had no bot-agent, deployed a container
+				from Deploybot with a port, a volume and a health check, and changed a config file.
 			</li>
-			<li>
-				Upgrade: from 0.2.25, started from Deploybot. The running container was not restarted. {TESTED_AGENT} listed the disks of all four
-				correctly.
-			</li>
-			<li>Container: deployed from Deploybot, with a port, a volume and a health check.</li>
-			<li>Program and config file: start, stop, logs and file changes, run on the host and not from the console.</li>
+			<li>On Ubuntu and Debian on AMD64, those three steps have not been run with {TESTED_AGENT} yet.</li>
+			<li>Programs and config files were tested on the host, not from the console.</li>
 			<li>
 				Also not tested yet: Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of
 				the four systems above.
