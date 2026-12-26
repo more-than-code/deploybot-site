@@ -12,6 +12,7 @@
 		MCP_GUIDE_URL,
 		MCP_URL,
 		REPO_URL,
+		SECURITY_PATH,
 		SERVER_GUIDE_URL,
 		SIGN_IN_URL
 	} from './links';
@@ -47,6 +48,7 @@
 		{ term: 'Plan, then confirm', text: 'Every change over MCP is a plan first. Nothing runs until the plan is confirmed.' },
 		{ term: 'Secrets', text: 'You fill them in on a one-time page. They are encrypted, and MCP tools never return them.' },
 		{ term: 'Rollback', text: "When a container's new version fails its health check, the previous one comes back, unless you turned that off. A first deploy, a job or a systemd program has no automatic rollback." },
+		{ term: 'Protected projects', text: "On a project you protect, no change goes through without a person's passkey. An agent asks you each time, and gets 30 minutes." },
 		{ term: 'Audit log', text: 'Changes made through Deploybot are recorded with who made them.' }
 	];
 	const features: Row[] = [
@@ -123,6 +125,10 @@
 <section id="safety" class={section} aria-labelledby="safety-title">
 	<h2 id="safety-title" class={h2}>How it stays safe</h2>
 	{@render rows(safety)}
+	<p class="mt-5 max-w-2xl">
+		<a class={linkClass} href={SECURITY_PATH}>Security layers and getting back in</a>: what each lock stops, how to protect a
+		project, and what to do when you lose your passkeys.
+	</p>
 </section>
 
 <section id="features" class={section} aria-labelledby="features-title">

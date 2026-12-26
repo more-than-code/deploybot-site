@@ -1,6 +1,6 @@
 // The words of the landing page (About.svelte), in English. The Chinese ones are in about-zh.ts and make the same
 // claims; change them together. No commands, addresses or part names here: those are on /docs.
-import { DOCS_PATH } from './links.ts';
+import { DOCS_PATH, SECURITY_PATH } from './links.ts';
 
 export type Card = { title: string; body: string };
 /** One release told twice: the steps that are ready, the one that waits, and who does it. */
@@ -42,7 +42,7 @@ export type AboutCopy = {
 	fit: { title: string; cards: Card[]; note: string; tested: string; testedLink: string };
 	/** What to know before starting in this language's region; none in English. */
 	region?: { title: string; note: string; cards: Card[]; link: { text: string; href: string } };
-	limits: { title: string; can: { title: string; items: string[] }; cannot: { title: string; items: string[] }; link: string };
+	limits: { title: string; can: { title: string; items: string[] }; cannot: { title: string; items: string[] }; link: string; lock: { text: string; link: { text: string; href: string } } };
 	source: { title: string; body: string; link: string };
 	closing: Card;
 };
@@ -140,7 +140,11 @@ export const ABOUT_EN: AboutCopy = {
 				'Do more than your own role allows'
 			]
 		},
-		link: 'How Deploybot keeps this safe'
+		link: 'How Deploybot keeps this safe',
+		lock: {
+			text: "Built with defense in depth: on a protected project, a stolen login or a misled AI agent can't change anything without your passkey.",
+			link: { text: 'What each lock stops', href: SECURITY_PATH }
+		}
 	},
 	source: {
 		title: 'Check the code or host it yourself',

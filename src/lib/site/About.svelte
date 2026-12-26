@@ -241,6 +241,10 @@
 			</div>
 		{/each}
 	</div>
+	<p class="mt-6 max-w-2xl text-lg">
+		{copy.limits.lock.text}
+		<a class={linkClass} href={copy.limits.lock.link.href}>{copy.limits.lock.link.text}</a>
+	</p>
 	<p class="mt-2"><a class={[linkClass, 'inline-flex min-h-11 items-center']} href="{DOCS_PATH}#safety">{copy.limits.link}</a></p>
 </section>
 

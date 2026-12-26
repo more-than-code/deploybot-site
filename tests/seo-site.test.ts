@@ -7,11 +7,14 @@ import { fileURLToPath } from 'node:url';
 import { render } from 'svelte/server';
 import AboutPage from '../src/routes/+page.svelte';
 import DocsPage from '../src/routes/docs/+page.svelte';
+import SecurityPage from '../src/routes/docs/security/+page.svelte';
 import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
 import ZhCnPage from '../src/routes/zh-cn/+page.svelte';
 import ZhCnInstallPage from '../src/routes/zh-cn/install/+page.svelte';
+import ZhCnSecurityPage from '../src/routes/zh-cn/security/+page.svelte';
+import ZhTwSecurityPage from '../src/routes/zh-tw/security/+page.svelte';
 import ZhTwPage from '../src/routes/zh-tw/+page.svelte';
 import ZhTwInstallPage from '../src/routes/zh-tw/install/+page.svelte';
 import { SITE_URL } from '../src/lib/site/links.ts';
@@ -54,6 +57,27 @@ describe('SEO site', () => {
 				description:
 					'Get started with Deploybot: add a server, connect your AI agent, how it stays safe, what it can do and how to host it yourself, with links to the full documentation.',
 				url: 'https://deploybot.dev/docs'
+			},
+			{
+				page: SecurityPage,
+				title: 'Security layers and getting back in · Deploybot',
+				description:
+					'Defense in depth in Deploybot: what each lock stops, how to protect a project with your passkey, and three ways back in when your passkeys are gone.',
+				url: 'https://deploybot.dev/docs/security'
+			},
+			{
+				page: ZhCnSecurityPage,
+				title: '安全层级，以及怎样恢复访问 · Deploybot',
+				description:
+					'Deploybot 的纵深防御：每把锁能拦住什么，怎样用通行密钥保护项目，以及通行密钥都没了时恢复访问的三种办法。',
+				url: 'https://deploybot.dev/zh-cn/security'
+			},
+			{
+				page: ZhTwSecurityPage,
+				title: '安全層級，以及怎樣恢復存取 · Deploybot',
+				description:
+					'Deploybot 的縱深防禦：每道鎖能擋下什麼，怎樣用通行金鑰保護專案，以及通行金鑰都沒了時恢復存取的三種方法。',
+				url: 'https://deploybot.dev/zh-tw/security'
 			},
 			{
 				page: GuidePage,
@@ -136,6 +160,8 @@ describe('SEO site', () => {
 		const install = ['zh-Hans https://deploybot.dev/zh-cn/install', 'zh-Hant https://deploybot.dev/zh-tw/install'];
 		for (const page of [AboutPage, ZhCnPage, ZhTwPage]) assert.deepEqual(alternates(page), home);
 		for (const page of [ZhCnInstallPage, ZhTwInstallPage]) assert.deepEqual(alternates(page), install);
+		const security = ['en https://deploybot.dev/docs/security', 'zh-Hans https://deploybot.dev/zh-cn/security', 'zh-Hant https://deploybot.dev/zh-tw/security', 'x-default https://deploybot.dev/docs/security'];
+		for (const page of [SecurityPage, ZhCnSecurityPage, ZhTwSecurityPage]) assert.deepEqual(alternates(page), security);
 		for (const page of [DocsPage, GuidePage, PrivacyPage, TermsPage]) assert.deepEqual(alternates(page), []);
 	});
 
@@ -148,7 +174,7 @@ describe('SEO site', () => {
 		assert.equal(heads.includes('Home Lab'), false);
 	});
 
-	test('sitemap.xml lists exactly the nine apex pages, with no lastmod', () => {
+	test('sitemap.xml lists exactly the twelve apex pages, with no lastmod', () => {
 		const xml = read('static/sitemap.xml');
 		assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
 		assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
@@ -156,13 +182,16 @@ describe('SEO site', () => {
 		assert.deepEqual(locs, [
 			'https://deploybot.dev/',
 			'https://deploybot.dev/docs',
+			'https://deploybot.dev/docs/security',
 			'https://deploybot.dev/guides/defect-drainer-worker',
 			'https://deploybot.dev/privacy',
 			'https://deploybot.dev/terms',
 			'https://deploybot.dev/zh-cn',
 			'https://deploybot.dev/zh-cn/install',
+			'https://deploybot.dev/zh-cn/security',
 			'https://deploybot.dev/zh-tw',
-			'https://deploybot.dev/zh-tw/install'
+			'https://deploybot.dev/zh-tw/install',
+			'https://deploybot.dev/zh-tw/security'
 		]);
 		assert.equal(xml.includes('lastmod'), false);
 	});
