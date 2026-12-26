@@ -42,7 +42,7 @@ test('llms.txt sends secrets through one-time console pages, never chat', () => 
 	assert.ok(instructions.includes('Call `whats_new` when a tool you expect is missing or behaves differently.'));
 });
 
-// Every tool of the latest server release, v0.2.62 (bot-control-plane mcp/server_test.go at the tag).
+// Every tool of the latest server release, v0.2.63 (bot-control-plane mcp/server_test.go at the tag).
 const RELEASED_TOOLS = [
 	'list_orgs', 'list_projects', 'list_hosts', 'list_services', 'query_metrics', 'list_processes',
 	'service_health_history', 'get_health_checks', 'host_snapshot', 'probe_service', 'list_catalog', 'run_entry',
