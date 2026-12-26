@@ -5,6 +5,9 @@ import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { render } from 'svelte/server';
+import { ABOUT_EN } from '../src/lib/site/about-en.ts';
+import { ABOUT_CN, ABOUT_TW } from '../src/lib/site/about-zh.ts';
+import { TESTED_AGENT, TESTED_SYSTEMS } from '../src/lib/site/tested-systems.ts';
 import DocsPage from '../src/routes/docs/+page.svelte';
 import { INSTALL_GUIDE_URL, LLMS_PROMPT, MCP_URL, SIGN_IN_URL } from '../src/lib/site/links.ts';
 
@@ -24,7 +27,7 @@ describe('Docs page', () => {
 		assert.match(body, /<h1\b[^>]*>Docs<\/h1>/);
 		assert.equal(body.match(/<h1\b/g)?.length, 1);
 		const ids = [...body.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
-		assert.deepEqual(ids, ['start', 'agent', 'safety', 'features', 'parts', 'more']);
+		assert.deepEqual(ids, ['start', 'agent', 'safety', 'features', 'systems', 'parts', 'more']);
 		assert.deepEqual([...body.matchAll(/<a\b[^>]*href="#([^"]+)"/g)].map((m) => m[1]), ids);
 	});
 
@@ -47,6 +50,23 @@ describe('Docs page', () => {
 			'A first deploy, a job or a systemd program has no automatic rollback.'
 		]) {
 			assert.ok(safety.includes(line), line);
+		}
+	});
+
+	test('tested systems: exact versions, what was not tested, and the same names on the landing page and in llms.txt', () => {
+		const systems = section('systems');
+		assert.deepEqual(
+			[...systems.matchAll(/<h3 class="text-lg[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]),
+			['Ubuntu 26.04.1 LTS', 'Debian 13', 'AlmaLinux 10.3', 'SUSE Linux Enterprise Server 16.0']
+		);
+		assert.ok(text(systems).includes(`We tested bot-agent ${TESTED_AGENT}`));
+		assert.ok(text(systems).includes('Not tested yet: Amazon Linux, Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of the four systems above.'));
+		assert.ok(text(systems).includes('This test had no arm64 machine.'));
+		const llms = readFileSync(join(root, 'static/llms.txt'), 'utf8');
+		for (const { name } of TESTED_SYSTEMS) {
+			assert.ok(llms.includes(name), `llms.txt: ${name}`);
+			const family = name.replace(/( Server)? [\d.]+( LTS)?$/, '');
+			for (const copy of [ABOUT_EN, ABOUT_CN, ABOUT_TW]) assert.ok(copy.fit.tested.includes(family), `landing page: ${family}`);
 		}
 	});
 

@@ -137,13 +137,13 @@ describe('built site guard', () => {
 		}
 	});
 
-	test('setup detail is on /docs, not on the home page, which links to four sections of it', () => {
+	test('setup detail is on /docs, not on the home page, which links to five sections of it', () => {
 		const home = file('index.html');
 		const docs = file('docs.html');
 		for (const word of ['mcp.deploybot.dev', 'llms.txt and help me', '<pre', 'install.sh']) assert.equal(home.includes(word), false, word);
 		assert.ok(docs.includes('https://mcp.deploybot.dev/mcp') && docs.includes('llms.txt and help me'));
 		const anchors = new Set([...home.matchAll(/href="\/docs#([^"]+)"/g)].map((m) => m[1] ?? ''));
-		assert.deepEqual([...anchors].sort(), ['agent', 'parts', 'safety', 'start']);
+		assert.deepEqual([...anchors].sort(), ['agent', 'parts', 'safety', 'start', 'systems']);
 	});
 
 	test('the manifest starts on /', () => {

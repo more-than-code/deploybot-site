@@ -70,7 +70,9 @@ export const ABOUT_CN: AboutCopy = {
 			{ title: '家里或云上有一台服务器的你', body: '把部署的活交给 agent，服务器仍由你掌控，也不需要对公网开放端口。' },
 			{ title: '共用服务器的小团队', body: '每个人、每个项目只有自己需要的权限，通过 Deploybot 做的每次变更都有记录。' }
 		],
-		note: '如果你的应用已经打包成容器镜像（打包好、可以直接运行的应用），用起来最合适。Deploybot 运行你构建好的东西，不负责构建代码。'
+		note: '如果你的应用已经打包成容器镜像（打包好、可以直接运行的应用），用起来最合适。Deploybot 运行你构建好的东西，不负责构建代码。',
+		tested: '已在 Ubuntu、Debian、AlmaLinux 和 SUSE Linux Enterprise 上测试过。',
+		testedLink: '查看测试结果（英文）'
 	},
 	region: {
 		title: '在中国大陆使用',
@@ -162,7 +164,9 @@ export const ABOUT_TW: AboutCopy = {
 			{ title: '家裡或雲端有一台伺服器的你', body: '把部署工作交給 agent，伺服器仍由你掌控，也不必對外開放連接埠。' },
 			{ title: '共用伺服器的小團隊', body: '每個人、每個專案只有自己需要的權限，透過 Deploybot 做的每次變更都有紀錄。' }
 		],
-		note: '如果你的應用程式已經打包成容器映像檔（打包好、可以直接執行的應用程式），用起來最合適。Deploybot 執行你建置好的東西，不負責建置程式碼。'
+		note: '如果你的應用程式已經打包成容器映像檔（打包好、可以直接執行的應用程式），用起來最合適。Deploybot 執行你建置好的東西，不負責建置程式碼。',
+		tested: '已在 Ubuntu、Debian、AlmaLinux 和 SUSE Linux Enterprise 上測試過。',
+		testedLink: '查看測試結果（英文）'
 	},
 	region: {
 		title: '開始之前先知道',
