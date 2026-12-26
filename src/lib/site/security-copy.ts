@@ -13,11 +13,11 @@ export type SecurityCopy = {
 	back: {
 		title: string;
 		intro: string;
-		ways: { title: string; needs: string; steps: string[] }[];
+		ways: { title: string; time: string; needs: string; steps: string[] }[];
 		command: { before: string; after: string[] };
 		hosted: string;
 	};
-	warning: { title: string; body: string[]; steps: string[]; after: string };
+	warning: { title: string; lead: string; steps: string[]; after: string[] };
 	around: { title: string; intro: string; items: string[] };
 	limits: { title: string; items: string[] };
 };
@@ -34,8 +34,8 @@ export const SECURITY_EN: SecurityCopy = {
 	layers: {
 		title: 'The layers',
 		name: 'Layer',
-		stops: 'What it stops',
-		past: 'What gets past it',
+		stops: 'Stops',
+		past: 'Gets past it',
 		rows: [
 			{
 				name: 'Sign-in with Google, GitHub or email',
@@ -90,7 +90,8 @@ export const SECURITY_EN: SecurityCopy = {
 		ways: [
 			{
 				title: 'Way 1: ask in the console, then wait',
-				needs: 'You need only your sign-in. It takes 7 days, or 24 hours if you can change no protected project.',
+				time: '7 days',
+				needs: 'You need only your sign-in. If you can change no protected project, it takes 24 hours.',
 				steps: [
 					'Open the account menu, Passkeys, and choose I lost my passkeys.',
 					'Wait. You can see the date on that page and in the bell.',
@@ -99,12 +100,14 @@ export const SECURITY_EN: SecurityCopy = {
 			},
 			{
 				title: "Way 2: a command on the server's host",
-				needs: 'You need a login on the machine that runs the Deploybot server, as root or with the right to use Docker. It takes minutes.',
+				time: 'Minutes',
+				needs: 'You need a login on the machine that runs the Deploybot server, as root or with the right to use Docker.',
 				steps: ['Sign in to that machine, for example over SSH.', 'Run the command below for your project.']
 			},
 			{
 				title: "Way 3: your hosting provider's website",
-				needs: 'You need the account at the provider. It takes minutes.',
+				time: 'Minutes',
+				needs: 'You need the account at the provider.',
 				steps: [
 					"Sign in to the provider's website. Most providers can open a root console on the machine there, or reset its root password.",
 					'Run the same command in that console.'
@@ -122,16 +125,16 @@ export const SECURITY_EN: SecurityCopy = {
 	},
 	warning: {
 		title: 'If someone else asks to replace your passkeys',
-		body: [
-			"Way 1 is open to a thief with your sign-in too. That is why it waits, and why you are told: the request stays at the top of the bell in every one of your sessions until it ends. If you can change a protected project, you and that project's other owners also get an email, if your server sends email.",
-			'Not you? Then do this:'
-		],
+		lead: 'Not you? Then do this:',
 		steps: [
 			'Open the bell or the Passkeys page and choose Cancel removal. This needs no passkey, and your passkeys stay.',
 			'Change the password of the account you sign in with, at Google, GitHub or your email.',
 			'On the Passkeys page choose Sign out everywhere. Then sign in again, and check Connected apps for one you do not know.'
 		],
-		after: 'It can also be the other way round: you ask because you lost your passkeys, and someone in one of your sessions keeps cancelling. Do steps 2 and 3, then ask again. The wait starts from the beginning, so use way 2 or 3 if you have it.'
+		after: [
+			"Way 1 is open to a thief with your sign-in too. That is why it waits, and why you are told: the request stays at the top of the bell in every one of your sessions until it ends. If you can change a protected project, you and that project's other owners also get an email, if your server sends email.",
+			'It can also be the other way round: you ask because you lost your passkeys, and someone in one of your sessions keeps cancelling. Do steps 2 and 3, then ask again. The wait starts from the beginning, so use way 2 or 3 if you have it.'
+		]
 	},
 	around: {
 		title: 'Protect the ways around the lock',
@@ -161,8 +164,8 @@ export const SECURITY_CN: SecurityCopy = {
 	layers: {
 		title: '各个层级',
 		name: '层级',
-		stops: '能拦住什么',
-		past: '什么能绕过它',
+		stops: '能拦住',
+		past: '能绕过它的',
 		rows: [
 			{
 				name: '用 Google、GitHub 或电子邮箱登录',
@@ -217,7 +220,8 @@ export const SECURITY_CN: SecurityCopy = {
 		ways: [
 			{
 				title: '办法 1：在控制台中请求，然后等待',
-				needs: '只需要你的登录。需要 7 天；如果你不能更改任何受保护的项目，则需要 24 小时。',
+				time: '7 天',
+				needs: '只需要你的登录。如果你不能更改任何受保护的项目，则需要 24 小时。',
 				steps: [
 					'打开账号菜单中的“通行密钥”，选择“我丢失了通行密钥”。',
 					'等待。那个页面和铃铛中都会显示日期。',
@@ -226,12 +230,14 @@ export const SECURITY_CN: SecurityCopy = {
 			},
 			{
 				title: '办法 2：在服务器所在的主机上运行命令',
-				needs: '需要能登录 Deploybot 服务器所在的机器，并且是 root 或有权使用 Docker。只需几分钟。',
+				time: '几分钟',
+				needs: '需要能登录 Deploybot 服务器所在的机器，并且是 root 或有权使用 Docker。',
 				steps: ['登录那台机器，例如通过 SSH。', '为你的项目运行下面的命令。']
 			},
 			{
 				title: '办法 3：主机服务商的网站',
-				needs: '需要服务商那边的账号。只需几分钟。',
+				time: '几分钟',
+				needs: '需要服务商那边的账号。',
 				steps: ['登录服务商的网站。大多数服务商可以在网站上打开机器的 root 控制台，或重设 root 密码。', '在那里运行同一条命令。']
 			}
 		],
@@ -246,16 +252,16 @@ export const SECURITY_CN: SecurityCopy = {
 	},
 	warning: {
 		title: '如果是别人请求更换你的通行密钥',
-		body: [
-			'盗用你登录的人也能用办法 1。所以它需要等待，你也会得到通知：在结束之前，这个请求会一直显示在你每个会话的铃铛最上方。如果你可以更改受保护的项目，而且你的服务器能发送邮件，你和该项目的其他所有者还会收到邮件。',
-			'不是你本人操作？请这样做：'
-		],
+		lead: '不是你本人操作？请这样做：',
 		steps: [
 			'打开铃铛或“通行密钥”页面，选择“取消移除”。这不需要通行密钥，你的通行密钥会保留。',
 			'更改你用来登录的账号的密码，无论是 Google、GitHub 还是电子邮箱。',
 			'在“通行密钥”页面选择“在所有设备上退出登录”。然后重新登录，在“已连接的应用”中检查有没有你不认识的应用。'
 		],
-		after: '也可能反过来：你因为丢失通行密钥而发出请求，却有人在你的某个会话中不断取消。请先做第 2 步和第 3 步，再重新请求。等待会从头开始，所以如果有办法 2 或 3，就用它们。'
+		after: [
+			'盗用你登录的人也能用办法 1。所以它需要等待，你也会得到通知：在结束之前，这个请求会一直显示在你每个会话的铃铛最上方。如果你可以更改受保护的项目，而且你的服务器能发送邮件，你和该项目的其他所有者还会收到邮件。',
+			'也可能反过来：你因为丢失通行密钥而发出请求，却有人在你的某个会话中不断取消。请先做第 2 步和第 3 步，再重新请求。等待会从头开始，所以如果有办法 2 或 3，就用它们。'
+		]
 	},
 	around: {
 		title: '保护好绕过这把锁的办法',
@@ -286,7 +292,7 @@ export const SECURITY_TW: SecurityCopy = {
 		title: '各個層級',
 		name: '層級',
 		stops: '能擋下什麼',
-		past: '什麼能繞過它',
+		past: '能繞過它的',
 		rows: [
 			{
 				name: '用 Google、GitHub 或電子郵件登入',
@@ -341,7 +347,8 @@ export const SECURITY_TW: SecurityCopy = {
 		ways: [
 			{
 				title: '方法 1：在主控台中請求，然後等待',
-				needs: '只需要你的登入。需要 7 天；如果你不能變更任何受保護的專案，則需要 24 小時。',
+				time: '7 天',
+				needs: '只需要你的登入。如果你不能變更任何受保護的專案，則需要 24 小時。',
 				steps: [
 					'打開帳號選單中的「通行金鑰」，選擇「我遺失了通行金鑰」。',
 					'等待。那個頁面和鈴鐺中都會顯示日期。',
@@ -350,12 +357,14 @@ export const SECURITY_TW: SecurityCopy = {
 			},
 			{
 				title: '方法 2：在伺服器所在的主機上執行指令',
-				needs: '需要能登入 Deploybot 伺服器所在的機器，並且是 root 或有權使用 Docker。只需幾分鐘。',
+				time: '幾分鐘',
+				needs: '需要能登入 Deploybot 伺服器所在的機器，並且是 root 或有權使用 Docker。',
 				steps: ['登入那台機器，例如透過 SSH。', '為你的專案執行下面的指令。']
 			},
 			{
 				title: '方法 3：主機供應商的網站',
-				needs: '需要供應商那邊的帳號。只需幾分鐘。',
+				time: '幾分鐘',
+				needs: '需要供應商那邊的帳號。',
 				steps: ['登入供應商的網站。大多數供應商可以在網站上開啟機器的 root 主控台，或重設 root 密碼。', '在那裡執行同一個指令。']
 			}
 		],
@@ -370,16 +379,16 @@ export const SECURITY_TW: SecurityCopy = {
 	},
 	warning: {
 		title: '如果是別人請求更換你的通行金鑰',
-		body: [
-			'盜用你登入的人也能用方法 1。所以它需要等待，你也會收到通知：在結束之前，這個請求會一直顯示在你每個工作階段的鈴鐺最上方。如果你可以變更受保護的專案，而且你的伺服器能寄送郵件，你和該專案的其他擁有者還會收到郵件。',
-			'不是你本人操作？請這樣做：'
-		],
+		lead: '不是你本人操作？請這樣做：',
 		steps: [
 			'打開鈴鐺或「通行金鑰」頁面，選擇「取消移除」。這不需要通行金鑰，你的通行金鑰會保留。',
 			'變更你用來登入的帳號的密碼，無論是 Google、GitHub 還是電子郵件。',
 			'在「通行金鑰」頁面選擇「在所有裝置上登出」。然後重新登入，在「已連結的應用程式」中檢查有沒有你不認識的應用程式。'
 		],
-		after: '也可能反過來：你因為遺失通行金鑰而發出請求，卻有人在你的某個工作階段中不斷取消。請先做第 2 步和第 3 步，再重新請求。等待會從頭開始，所以如果有方法 2 或 3，就用它們。'
+		after: [
+			'盜用你登入的人也能用方法 1。所以它需要等待，你也會收到通知：在結束之前，這個請求會一直顯示在你每個工作階段的鈴鐺最上方。如果你可以變更受保護的專案，而且你的伺服器能寄送郵件，你和該專案的其他擁有者還會收到郵件。',
+			'也可能反過來：你因為遺失通行金鑰而發出請求，卻有人在你的某個工作階段中不斷取消。請先做第 2 步和第 3 步，再重新請求。等待會從頭開始，所以如果有方法 2 或 3，就用它們。'
+		]
 	},
 	around: {
 		title: '保護好繞過這道鎖的方法',

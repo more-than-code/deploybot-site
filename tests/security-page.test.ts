@@ -28,7 +28,7 @@ describe('security page', () => {
 	test('the command is the released one, whole and selectable in one click', () => {
 		assert.equal(UNPROTECT, 'docker exec deploybot-api deploybot-server unprotect <organization-name>/<project-slug>');
 		for (const copy of [SECURITY_EN, SECURITY_CN, SECURITY_TW]) {
-			assert.match(html(copy), /<pre class="select-all"><code>docker exec deploybot-api deploybot-server unprotect &lt;organization-name>\/&lt;project-slug><\/code>/);
+			assert.match(html(copy), /<pre class="[^"]*\bselect-all\b[^"]*"><code>docker exec deploybot-api deploybot-server unprotect &lt;organization-name>\/&lt;project-slug><\/code>/);
 		}
 	});
 

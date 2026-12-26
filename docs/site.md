@@ -35,7 +35,8 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
 - `/docs/security` (`Security.svelte`, words in `security-copy.ts`), with `/zh-cn/security` and `/zh-tw/security`, explains defense in depth:
   what each lock stops and what gets past it, protecting a project, and the ways back in (Joe, 2026-12-26; DD n5ok). The three languages
   make the same claims. The authority is bot-control-plane `docs/spec-protected-projects.md` and `api/README.md`; the console's labels are
-  quoted as the console writes them. It names no server of ours. The landing page's `limits` section links to it.
+  quoted as the console writes them. It names no server of ours. The landing page's `limits` section links to it. It is made like Docs (below): the layers as a chain, each
+  with what it stops and what gets past it, the ways back in as cards with their time first, and steps as numbered flows.
 - `/docs#systems` lists the tested Linux systems (Joe, 2026-12-25), from `src/lib/site/tested-systems.ts`: a short table, system by
   processor type, and the test machines and limits behind an expander (Joe, 2026-12-26: a compact table, not cards). A cell names
   the latest bot-agent version that works there: no older versions and no upgrade wording (Joe, 2026-12-26). A new version goes on
@@ -92,12 +93,24 @@ The Chinese landing pages have the same sections, and `region` (what to know bef
 The page has no command, address, part name or tool jargon; that goes on `/docs`. It never says that a person approves every
 change (the plan is confirmed through the agent), and the limit an agent can't change is the server's own list, not the catalog.
 
+## Docs
+
+`/docs` is made to be understood at a glance (Joe, 2026-12-26; DD 5xvl): a flow, an icon row or a tile before a paragraph, and
+no motion.
+
+- Each section has one icon, the same in the list at the top and beside its heading.
+- "What your agent can touch" uses the five things, the order and the icons of Product Kit's approval pages (`ApprovalTouches`:
+  access key, host files page, programs play mark, secrets padlock, data database). None of the five means anything else on the
+  page. Whether an agent "Can do" it or "Asks you" is a claim: check it against `static/llms.txt` after each server release.
+- A state is a shape, a colour and a word together (tick, hand, dashed ring), never a colour alone.
+- Check a change with the words hidden (`* { color: transparent !important }`): the parts must still tell themselves apart.
+
 ## Look
 
 The landing page, in each language, takes its style from the Marketing OS landing page (Joe, 2026-12-25; DD rk5g):
 falling digits and scan lines behind the page, a headline typed with a block cursor, small spaced labels behind an
 accent square, very large tight headings closed by a small square, a running strip of the four value titles under the
-hero, numbered rows on hairlines, a light that runs along the lines of the how-it-works picture, buttons that jump once
+hero, rows on hairlines with one plain icon each, a light that runs along the lines of the how-it-works picture, buttons that jump once
 on hover, sections that fade and rise as they scroll in, and a closing poster with the product's name very large over
 a row of bars.
 
