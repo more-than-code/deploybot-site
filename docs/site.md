@@ -88,12 +88,24 @@ The Chinese landing pages have the same sections, and `region` (what to know bef
 The page has no command, address, part name or tool jargon; that goes on `/docs`. It never says that a person approves every
 change (the plan is confirmed through the agent), and the limit an agent can't change is the server's own list, not the catalog.
 
+## Docs
+
+`/docs` is made to be understood at a glance (Joe, 2026-12-26; DD 5xvl): a flow, an icon row or a tile before a paragraph, and
+no motion.
+
+- Each section has one icon, the same in the list at the top and beside its heading.
+- "What your agent can touch" uses the five things, the order and the icons of Product Kit's approval pages (`ApprovalTouches`:
+  access key, host files page, programs play mark, secrets padlock, data database). None of the five means anything else on the
+  page. Whether an agent "Can do" it or "Asks you" is a claim: check it against `static/llms.txt` after each server release.
+- A state is a shape, a colour and a word together (tick, hand, dashed ring), never a colour alone.
+- Check a change with the words hidden (`* { color: transparent !important }`): the parts must still tell themselves apart.
+
 ## Look
 
 The landing page, in each language, takes its style from the Marketing OS landing page (Joe, 2026-12-25; DD rk5g):
 falling digits and scan lines behind the page, a headline typed with a block cursor, small spaced labels behind an
 accent square, very large tight headings closed by a small square, a running strip of the four value titles under the
-hero, numbered rows on hairlines, a light that runs along the lines of the how-it-works picture, buttons that jump once
+hero, rows on hairlines with one plain icon each, a light that runs along the lines of the how-it-works picture, buttons that jump once
 on hover, sections that fade and rise as they scroll in, and a closing poster with the product's name very large over
 a row of bars.
 
