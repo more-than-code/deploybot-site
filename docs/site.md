@@ -36,11 +36,12 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
   what each lock stops and what gets past it, protecting a project, and the ways back in (Joe, 2026-12-26; DD n5ok). The three languages
   make the same claims. The authority is bot-control-plane `docs/spec-protected-projects.md` and `api/README.md`; the console's labels are
   quoted as the console writes them. It names no server of ours. The landing page's `limits` section links to it.
-- `/docs#systems` is the test report of the Linux systems (Joe, 2026-12-25): exact versions, what passed and what was not tested,
-  from `src/lib/site/tested-systems.ts`: a short table, system by processor type, and every step behind an expander (Joe,
-  2026-12-26: a compact table, not cards). What is not tested yet keeps its place there, marked "Not tested". The landing pages
-  name the systems that passed, without versions, and `llms.txt` names them with versions. Change a result only after a test on a
-  real machine.
+- `/docs#systems` lists the tested Linux systems (Joe, 2026-12-25), from `src/lib/site/tested-systems.ts`: a short table, system by
+  processor type, and the test machines and limits behind an expander (Joe, 2026-12-26: a compact table, not cards). A cell names
+  the latest bot-agent version that works there: no older versions and no upgrade wording (Joe, 2026-12-26). A new version goes on
+  the page only after it was tested on a real machine, and what was not run with it is said behind the expander. What is not
+  tested yet keeps its place, marked "Not tested". Every step and its version is in bot-agent `docs/tested-systems.md`. The landing
+  pages name the systems that work, without versions, and `llms.txt` names them with versions.
 - `/guides/defect-drainer-worker` (`src/lib/site/DdWorkerGuide.svelte`, linked from the footer, the
   sitemap and `llms.txt`) is the guide for running Defect Drainer's worker on a Deploybot host: the
   worker stays a host service with its own installer, and Deploybot manages its `policy.toml` and
