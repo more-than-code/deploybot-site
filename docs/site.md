@@ -1,6 +1,6 @@
 # Deploybot site (`deploybot.dev`)
 
-The public site: the landing page (`/`), Docs (`/docs`), a guide (`/guides/defect-drainer-worker`), an overview and an install guide in Simplified (`/zh-cn`, `/zh-cn/install`) and Traditional Chinese (`/zh-tw`, `/zh-tw/install`), `/privacy`, `/terms`, a 404 page, `llms.txt`, `robots.txt`,
+The public site: the landing page (`/`), Docs (`/docs`), the security page (`/docs/security`, also in Chinese), a guide (`/guides/defect-drainer-worker`), an overview and an install guide in Simplified (`/zh-cn`, `/zh-cn/install`) and Traditional Chinese (`/zh-tw`, `/zh-tw/install`), `/privacy`, `/terms`, a 404 page, `llms.txt`, `robots.txt`,
 `sitemap.xml`, the manifest and the brand files. It is a static site on Cloudflare Pages, built from
 this repository by Pages' own Git integration, separate from the console and from the server release.
 Spec: umbrella `docs/spec-site-pages.md` (rev 1, approved 2026-11-21); the release path is
@@ -32,6 +32,11 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
   setup and technical basics and links to the documentation in the repos, which it never copies (Joe, 2026-12-23;
   `docs/spec-landing-page.md`). `/privacy` and `/terms` are `privacy.html` and `terms.html`
   (Pages serves them without the extension).
+- `/docs/security` (`Security.svelte`, words in `security-copy.ts`), with `/zh-cn/security` and `/zh-tw/security`, explains defense in depth:
+  what each lock stops and what gets past it, protecting a project, and the ways back in (Joe, 2026-12-26; DD n5ok). The three languages
+  make the same claims. The authority is bot-control-plane `docs/spec-protected-projects.md` and `api/README.md`; the console's labels are
+  quoted as the console writes them. It names no server of ours. The landing page's `limits` section links to it. It is made like Docs (below): the layers as a chain, each
+  with what it stops and what gets past it, the ways back in as cards with their time first, and steps as numbered flows.
 - `/docs#systems` lists the tested Linux systems (Joe, 2026-12-25), from `src/lib/site/tested-systems.ts`: a short table, system by
   processor type, and the test machines and limits behind an expander (Joe, 2026-12-26: a compact table, not cards). A cell names
   the latest bot-agent version that works there: no older versions and no upgrade wording (Joe, 2026-12-26). A new version goes on
@@ -79,7 +84,7 @@ the sections changes the table in the same pull request; a new rank needs Joe's 
 | `value` | What does it do for me? | 1 | four cards, each with a small picture |
 | `how-it-works` | What happens when I use it? | 2 | three steps and one simple diagram |
 | `fit` | Is it for me? | 3 | two cards, one line on what it does not do, one line on the Linux systems tested, link to Docs |
-| `limits` | What can my agent not do? | 3 | two short lists, link to Docs |
+| `limits` | What can my agent not do? | 3 | two short lists, one line on protected projects, links to Docs |
 | `source` | Can I check it or host it myself? | 5 | two sentences, link to Docs |
 | `start` | How do I begin? | 1 | closing band, repeats the hero's first button |
 

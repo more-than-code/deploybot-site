@@ -63,13 +63,16 @@ describe('landing page', () => {
 			words,
 			/\b(MCP|SSH|API|OAuth|bot-agent|bot-control-plane|PostgreSQL|allowlist|systemd|Docker|digest|catalog)\b|deploybot\.dev|wss:/i
 		);
-		assert.ok(words.split(' ').length < 700, `${words.split(' ').length} words, the video's text included`);
+		assert.ok(words.split(' ').length < 725, `${words.split(' ').length} words, the video's text included`);
 	});
 
 	test('the claims keep their limits', () => {
 		assert.ok(text(section('value')).includes('If a new version fails the check you set for it, the last good one comes back'));
 		assert.ok(text(section('value')).includes('Illustrative interface.'));
 		assert.ok(text(section('fit')).includes('Deploybot runs what you have built; it does not build your code.'));
+		// Only a protected project needs the passkey, so the line names it, and links to what each lock stops.
+		assert.ok(text(section('limits')).includes("Built with defense in depth: on a protected project, a stolen login or a misled AI agent can't change anything without your passkey"));
+		assert.match(section('limits'), /href="\/docs\/security"/);
 		// The plan is confirmed through the agent, so the page never says a person approves each change.
 		assert.doesNotMatch(words, /confirm|approve (each|every)/i);
 	});

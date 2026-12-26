@@ -3,7 +3,7 @@
 // mainland one covers registries and blocked sites, which Traditional readers mostly don't need. Setup detail is in
 // the install guides, since /docs is in English.
 import type { AboutCopy } from './about-en.ts';
-import { ZH_CN_INSTALL_PATH, ZH_TW_INSTALL_PATH } from './links.ts';
+import { ZH_CN_INSTALL_PATH, ZH_CN_SECURITY_PATH, ZH_TW_INSTALL_PATH, ZH_TW_SECURITY_PATH } from './links.ts';
 
 export const ABOUT_CN: AboutCopy = {
 	title: ['让 AI 管理你的', '服务器，', '不用交出', '密钥。'],
@@ -89,7 +89,11 @@ export const ABOUT_CN: AboutCopy = {
 		title: '你的 agent 能做什么，不能做什么',
 		can: { title: '能', items: ['部署、重启、停止和回滚你的应用', '查看日志和健康状态，帮你找问题', '需要密码或文件时，请你来提供'] },
 		cannot: { title: '不能', items: ['通过 Deploybot 在你的服务器上打开命令行', '批准新服务器，或更改谁有访问权限', '做超出你角色权限的事'] },
-		link: 'Deploybot 如何保证安全（英文）'
+		link: 'Deploybot 如何保证安全（英文）',
+		lock: {
+			text: '采用纵深防御：对受保护的项目，没有你的通行密钥，被盗的登录或被误导的 AI agent 什么都改不了。',
+			link: { text: '每把锁能拦住什么', href: ZH_CN_SECURITY_PATH }
+		}
 	},
 	source: {
 		title: '查看代码，或自己部署',
@@ -183,7 +187,11 @@ export const ABOUT_TW: AboutCopy = {
 		title: '你的 agent 能做什麼，不能做什麼',
 		can: { title: '能', items: ['部署、重新啟動、停止和還原你的應用程式', '查看日誌和健康狀態，幫你找問題', '需要密碼或檔案時，請你提供'] },
 		cannot: { title: '不能', items: ['透過 Deploybot 在你的伺服器上開啟命令列', '核准新的伺服器，或更改誰有存取權限', '做超出你角色權限的事'] },
-		link: 'Deploybot 如何確保安全（英文）'
+		link: 'Deploybot 如何確保安全（英文）',
+		lock: {
+			text: '採用縱深防禦：對受保護的專案，沒有你的通行金鑰，遭竊的登入或被誤導的 AI agent 什麼都改不了。',
+			link: { text: '每道鎖能擋下什麼', href: ZH_TW_SECURITY_PATH }
+		}
 	},
 	source: {
 		title: '查看程式碼，或自行架設',

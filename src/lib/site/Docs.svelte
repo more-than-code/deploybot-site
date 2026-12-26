@@ -38,6 +38,7 @@
 		MCP_GUIDE_URL,
 		MCP_URL,
 		REPO_URL,
+		SECURITY_PATH,
 		SERVER_GUIDE_URL,
 		SIGN_IN_URL
 	} from './links';
@@ -80,6 +81,7 @@
 	// The checks a change passes, in the order they happen.
 	const gates: Row[] = [
 		{ term: 'Your role', text: 'The agent gets your role in each project, no more.' },
+		{ term: 'Your passkey', text: 'On a project you protect, your agent asks you each time. You approve with your passkey, for 30 minutes.' },
 		{ term: 'The catalog', text: "Only entries in your project's catalog can run." },
 		{ term: 'The plan', text: 'Nothing runs until the plan is confirmed. Your agent sends the confirmation.' },
 		{
@@ -228,7 +230,7 @@
 	</p>
 
 	<h3 class={[h3, 'mt-8']}>What a change to your apps must pass</h3>
-	<ol class="mt-4 grid lg:grid-cols-[1fr_1fr_1fr_1fr_auto]" role="list">
+	<ol class="mt-4 grid lg:grid-cols-[repeat(5,1fr)_auto]" role="list">
 		{#each gates as gate, index (gate.term)}
 			<li class="relative grid grid-cols-[2rem_1fr] gap-x-4 pb-5 lg:block lg:pr-5 lg:pb-0">
 				{@render node(String(index + 1), false)}
@@ -245,6 +247,10 @@
 			<p class="font-semibold lg:mt-3">It runs</p>
 		</li>
 	</ol>
+	<p class="mt-5 max-w-2xl">
+		<a class={linkClass} href={SECURITY_PATH}>Security layers and getting back in</a>: what each lock stops, how to protect a
+		project, and what to do when you lose your passkeys.
+	</p>
 	<div class="mt-6 grid gap-4 md:grid-cols-2">
 		<div class={[tile, 'flex gap-3']}>
 			<UndoIcon class="text-primary mt-0.5 size-5 shrink-0" />

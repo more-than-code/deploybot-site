@@ -22,6 +22,11 @@ export const FEATURES_URL = `${GITHUB_URL}#what-else-it-does`;
 /** Docs: setup and technical detail, linked from the header and the landing page (DD egjx). */
 export const DOCS_PATH = '/docs';
 
+/** Security layers and getting back in, in each language (DD n5ok, Joe 2026-12-26). */
+export const SECURITY_PATH = `${DOCS_PATH}/security`;
+export const ZH_CN_SECURITY_PATH = '/zh-cn/security';
+export const ZH_TW_SECURITY_PATH = '/zh-tw/security';
+
 /**
  * The header's GitHub link: the main application repo (API, console, MCP server). The host agent's repo,
  * bot-agent, is on /docs beside it (Joe 2026-12-05).
@@ -87,4 +92,10 @@ export const HOME_ALTERNATES = [
 export const INSTALL_ALTERNATES = [
 	{ lang: 'zh-Hans', path: ZH_CN_INSTALL_PATH },
 	{ lang: 'zh-Hant', path: ZH_TW_INSTALL_PATH }
+];
+export const SECURITY_ALTERNATES = [
+	{ lang: 'en', path: SECURITY_PATH },
+	{ lang: 'zh-Hans', path: ZH_CN_SECURITY_PATH },
+	{ lang: 'zh-Hant', path: ZH_TW_SECURITY_PATH },
+	{ lang: 'x-default', path: SECURITY_PATH }
 ];
