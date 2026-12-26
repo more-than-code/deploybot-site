@@ -61,9 +61,15 @@ const RELEASED_TOOLS = [
 
 test('llms.txt lists the released MCP tools, with env-set and route edits under plan and confirm', () => {
 	const tools = LLMS.slice(LLMS.indexOf('## MCP tools'), LLMS.indexOf('## Public addresses'));
-	for (const name of RELEASED_TOOLS) assert.ok(tools.includes(`\`${name}\``), name);
+	const named = new Set([...tools.matchAll(/`([^`]+)`/g)].map((match) => match[1]));
+	assert.deepEqual([...named].sort(), [...RELEASED_TOOLS].sort());
 	const change = tools.split('\n').find((line) => line.startsWith('- Change, with plan and confirm:')) ?? '';
-	for (const name of ['create_env_set', 'update_env_set', 'delete_env_set', 'set_routes']) {
+	for (const name of [
+		'deploy_entry', 'rollback_entry', 'run_entry', 'stop_entry', 'restart_entry', 'remove_entry',
+		'set_health_checks', 'create_catalog_entry', 'update_catalog_entry', 'set_entry_image',
+		'clone_catalog_entry', 'delete_catalog_entry', 'create_env_set', 'update_env_set', 'delete_env_set',
+		'set_routes', 'upgrade_agent'
+	]) {
 		assert.ok(change.includes(`\`${name}\``), name);
 	}
 });
