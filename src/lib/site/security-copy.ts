@@ -291,7 +291,7 @@ export const SECURITY_TW: SecurityCopy = {
 	layers: {
 		title: '各個層級',
 		name: '層級',
-		stops: '能擋下什麼',
+		stops: '能擋下',
 		past: '能繞過它的',
 		rows: [
 			{
