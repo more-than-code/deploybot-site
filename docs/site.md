@@ -33,8 +33,10 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
   `docs/spec-landing-page.md`). `/privacy` and `/terms` are `privacy.html` and `terms.html`
   (Pages serves them without the extension).
 - `/docs#systems` is the test report of the Linux systems (Joe, 2026-12-25): exact versions, what passed and what was not tested,
-  from `src/lib/site/tested-systems.ts`. The landing pages name the same systems without versions, and `llms.txt` with them. Add a
-  system, or a newer version, only after a test on a real machine.
+  from `src/lib/site/tested-systems.ts`: a short table, system by processor type, and every step behind an expander (Joe,
+  2026-12-26: a compact table, not cards). What is not tested yet keeps its place there, marked "Not tested". The landing pages
+  name the systems that passed, without versions, and `llms.txt` names them with versions. Change a result only after a test on a
+  real machine.
 - `/guides/defect-drainer-worker` (`src/lib/site/DdWorkerGuide.svelte`, linked from the footer, the
   sitemap and `llms.txt`) is the guide for running Defect Drainer's worker on a Deploybot host: the
   worker stays a host service with its own installer, and Deploybot manages its `policy.toml` and

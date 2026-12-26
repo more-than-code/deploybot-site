@@ -4,54 +4,47 @@
 
 export const TESTED_AGENT = '0.2.26';
 
-export type TestedSystem = {
-	name: string;
-	/** Kernel, systemd, Docker, SELinux. */
-	setup: string;
-	results: { step: string; result: string }[];
-};
+/** The systems that were tested: the columns of the step table. */
+export const TESTED_SYSTEMS = ['Ubuntu 26.04.1 LTS', 'Debian 13', 'AlmaLinux 10.3', 'SUSE Linux Enterprise Server 16.0'] as const;
 
-function system(name: string, setup: string, [install, upgrade, container, program, config]: [string, string, string, string, string]): TestedSystem {
+export type Verdict = 'Passed' | 'Passed, by upgrade' | 'Not tested';
+
+/** The table people see first: one row a system, one column a processor type. "Not tested" keeps a place (Joe, 2026-12-26). */
+export const TESTED_SUMMARY: { system: string; amd64: Verdict; arm64: Verdict }[] = [
+	{ system: 'Ubuntu 26.04.1 LTS', amd64: 'Passed, by upgrade', arm64: 'Not tested' },
+	{ system: 'Debian 13', amd64: 'Passed, by upgrade', arm64: 'Not tested' },
+	{ system: 'AlmaLinux 10.3', amd64: 'Passed', arm64: 'Not tested' },
+	{ system: 'SUSE Linux Enterprise Server 16.0', amd64: 'Passed', arm64: 'Not tested' },
+	{ system: 'Amazon Linux', amd64: 'Not tested', arm64: 'Not tested' }
+];
+
+type Cell = { text: string; /** Number of the note under the table. */ note?: number };
+type Row = { label: string; cells: Record<(typeof TESTED_SYSTEMS)[number], Cell> };
+
+function row(label: string, ubuntu: string, debian: string, alma: string, suse: string, notes: { debian?: number; alma?: number } = {}): Row {
 	return {
-		name,
-		setup,
-		results: [
-			{ step: 'New install', result: install },
-			{ step: 'Upgrade', result: upgrade },
-			{ step: 'Container', result: container },
-			{ step: 'Program', result: program },
-			{ step: 'Config file', result: config }
-		]
+		label,
+		cells: {
+			'Ubuntu 26.04.1 LTS': { text: ubuntu },
+			'Debian 13': { text: debian, note: notes.debian },
+			'AlmaLinux 10.3': { text: alma, note: notes.alma },
+			'SUSE Linux Enterprise Server 16.0': { text: suse }
+		}
 	};
 }
 
-export const TESTED_SYSTEMS: TestedSystem[] = [
-	system('Ubuntu 26.04.1 LTS', 'Kernel 7.0, systemd 259, Docker 29.1.3, no SELinux', [
-		'Passed with 0.2.25',
-		'Passed, 0.2.25 to 0.2.26',
-		'Passed with 0.2.25, and kept running through the upgrade',
-		'Passed',
-		'Not tested'
-	]),
-	system('Debian 13', 'Kernel 6.12, systemd 257, Docker 26.1.5, no SELinux', [
-		'Passed with 0.2.25',
-		'Passed, 0.2.25 to 0.2.26',
-		'Passed with 0.2.25, and kept running through the upgrade',
-		'Passed',
-		'Passed with 0.2.25 and with a test build of 0.2.26, not with the released 0.2.26'
-	]),
-	system('AlmaLinux 10.3', 'Kernel 6.12, systemd 257, Docker 29.10.2, SELinux enforcing', [
-		'Passed',
-		'Passed, 0.2.25 to 0.2.26',
-		'Passed',
-		'Passed',
-		'Passed'
-	]),
-	system('SUSE Linux Enterprise Server 16.0', 'Kernel 6.12, systemd 257, Docker 29.7.2, SELinux enforcing', [
-		'Passed',
-		'Not tested',
-		'Passed',
-		'Passed',
-		'Passed'
-	])
+export const TESTED_SETUP: Row[] = [
+	row('Kernel', '7.0', '6.12', '6.12', '6.12'),
+	row('systemd', '259', '257', '257', '257'),
+	row('Docker', '29.1.3', '26.1.5', '29.10.2', '29.7.2'),
+	row('SELinux', 'Not used', 'Not used', 'Enforcing', 'Enforcing')
+];
+
+/** Each cell is the bot-agent version that passed the step. */
+export const TESTED_STEPS: Row[] = [
+	row('New install', '0.2.25', '0.2.25', '0.2.26', '0.2.26'),
+	row('Upgrade', '0.2.26', '0.2.26', '0.2.26', 'Not tested', { alma: 1 }),
+	row('Container', '0.2.25', '0.2.25', '0.2.26', '0.2.26'),
+	row('Program', '0.2.26', '0.2.26', '0.2.26', '0.2.26'),
+	row('Config file', 'Not tested', '0.2.25', '0.2.26', '0.2.26', { debian: 2 })
 ];
