@@ -133,9 +133,10 @@
 <section id="systems" class={section} aria-labelledby="systems-title">
 	<h2 id="systems-title" class={h2}>Tested Linux systems</h2>
 	<p class={text}>
-		We tested bot-agent {TESTED_AGENT}, the part that runs on each host, on 25 and 26 December 2026. Each system ran on a cloud
-		machine with an x86_64 (amd64) processor, 2 cores and 4 GB of memory. On all four, the host was approved in the console and
-		showed as online, and its disks were listed correctly. A result without a version is for {TESTED_AGENT}.
+		We tested bot-agent 0.2.25 and {TESTED_AGENT}, the part that runs on each host, on 25 and 26 December 2026. Each system ran on
+		a cloud machine with an x86_64 (amd64) processor, 2 cores and 4 GB of memory. All four hosts were approved in the console and
+		showed as online (Ubuntu and Debian with 0.2.25), and {TESTED_AGENT} listed their disks correctly. Below, a result without a
+		version is for {TESTED_AGENT}.
 	</p>
 	<div class="mt-5 grid gap-4 md:grid-cols-2">
 		{#each TESTED_SYSTEMS as system (system.name)}

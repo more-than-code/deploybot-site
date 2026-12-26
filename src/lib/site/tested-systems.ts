@@ -38,7 +38,7 @@ export const TESTED_SYSTEMS: TestedSystem[] = [
 		'Passed, 0.2.25 to 0.2.26',
 		'Passed with 0.2.25, and kept running through the upgrade',
 		'Passed',
-		'Passed with a test build, not with 0.2.26 itself'
+		'Passed with 0.2.25 and with a test build of 0.2.26, not with the released 0.2.26'
 	]),
 	system('AlmaLinux 10.3', 'Kernel 6.12, systemd 257, Docker 29.10.2, SELinux enforcing', [
 		'Passed',

@@ -203,7 +203,7 @@
 	</p>
 	<p class="text-muted-foreground mt-3 max-w-2xl">
 		{copy.fit.tested}
-		<a class={linkClass} href="{DOCS_PATH}#systems">{copy.fit.testedLink}</a>
+		<a class={[linkClass, 'inline-block']} href="{DOCS_PATH}#systems">{copy.fit.testedLink}</a>
 	</p>
 </section>
 

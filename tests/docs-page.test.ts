@@ -59,7 +59,7 @@ describe('Docs page', () => {
 			[...systems.matchAll(/<h3 class="text-lg[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]),
 			['Ubuntu 26.04.1 LTS', 'Debian 13', 'AlmaLinux 10.3', 'SUSE Linux Enterprise Server 16.0']
 		);
-		assert.ok(text(systems).includes(`We tested bot-agent ${TESTED_AGENT}`));
+		assert.ok(text(systems).includes(`We tested bot-agent 0.2.25 and ${TESTED_AGENT}, the part that runs on each host, on 25 and 26 December 2026.`));
 		assert.ok(text(systems).includes('Not tested yet: Amazon Linux, Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of the four systems above.'));
 		assert.ok(text(systems).includes('This test had no arm64 machine.'));
 		const llms = readFileSync(join(root, 'static/llms.txt'), 'utf8');
