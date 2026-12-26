@@ -20,6 +20,8 @@
 			and Google account ID. When you sign in with GitHub we receive your GitHub account number, login name
 			and verified primary email address. GitHub also sends us the other email addresses on your account; we
 			use only the verified primary one and do not keep the rest. We do not get your Google or GitHub password.
+			When you sign up with an email address we receive that address, the name you give and the password
+			you choose, and store only a hash of the password.
 		</li>
 		<li>
 			<strong>Projects and members.</strong> The projects you create or join and who is a member of each.
@@ -67,6 +69,14 @@
 		<li>To find and fix problems.</li>
 	</ul>
 
+	<h2>Emails we send</h2>
+	<p>
+		We email you to confirm your address, to reset your password and when the ways to sign in to your
+		account change. If you are an owner or admin of an organization, we also email you when one of its
+		hosts goes offline or runs low on memory or disk. You can turn those host emails off under Email
+		notifications in the console's account menu.
+	</p>
+
 	<h2>AI agents</h2>
 	<p>
 		Deploybot itself calls no AI service. If you connect an AI agent or other MCP client, it acts
@@ -80,6 +90,10 @@
 		</li>
 		<li><strong>Google</strong> provides Google sign-in.</li>
 		<li><strong>GitHub</strong> provides GitHub sign-in.</li>
+		<li>
+			<strong>Resend</strong> delivers the emails we send. It receives your email address and what the
+			email says.
+		</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and measures visits to it with Cloudflare Web
@@ -92,7 +106,7 @@
 	</ul>
 	<p>
 		Your data is stored and processed in the United States, which may be outside your country.
-		Google sign-in, GitHub sign-in, GoatCounter and Cloudflare may process data in other regions.
+		Google sign-in, GitHub sign-in, Resend, GoatCounter and Cloudflare may process data in other regions.
 	</p>
 
 	<h2>How long we keep it</h2>
