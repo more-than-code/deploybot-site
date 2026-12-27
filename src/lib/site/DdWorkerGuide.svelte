@@ -14,8 +14,7 @@
 	// Guide: Defect Drainer's worker on a Deploybot host (DD gkhy, Joe 2026-12-06: the worker stays a
 	// host service; Deploybot manages its two config files). The worker's own guide is the authority
 	// for install and upgrade, so this page links to it and repeats none of its commands.
-	import { WayBack } from '@more-than-code/product-kit-site';
-	import { DD_WORKER_REPO_URL, DD_WORKER_SETUP_URL, DOCS_PATH, HOST_FILES_GUIDE_URL, SIGN_IN_URL } from './links';
+	import { DD_WORKER_REPO_URL, DD_WORKER_SETUP_URL, HOST_FILES_GUIDE_URL, SIGN_IN_URL } from './links';
 
 	// Typography as Tailwind child selectors (no typography plugin), as on the legal pages.
 	const prose = [
@@ -43,7 +42,6 @@ host_file_idle    = ["dd-policy:/usr/local/bin/dd-worker health --idle", "dd-sec
 sudo systemctl restart bot-agent`;
 </script>
 
-<WayBack href={DOCS_PATH} label="Docs" />
 <article class={prose}>
 	<h1 class="text-3xl font-semibold tracking-tight">Run a Defect Drainer worker on a Deploybot host</h1>
 	<p>

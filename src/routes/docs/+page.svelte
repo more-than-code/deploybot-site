@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { DocsNav } from '@more-than-code/product-kit-site';
 	import Docs, { contents } from '$lib/site/Docs.svelte';
-	import { DOCS_PAGES } from '$lib/site/docs-nav';
+	import { DOCS_EN } from '$lib/site/docs-nav';
 	import SiteHead from '$lib/site/SiteHead.svelte';
 	import { DOCS_PATH } from '$lib/site/links';
 </script>
@@ -12,6 +12,6 @@
 	path={DOCS_PATH}
 />
 
-<DocsNav sections={contents} pages={DOCS_PAGES} path={DOCS_PATH}>
+<DocsNav sections={contents} {...DOCS_EN} path={DOCS_PATH}>
 	<Docs />
 </DocsNav>
