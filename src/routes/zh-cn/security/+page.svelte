@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { DocsNav } from '@more-than-code/product-kit-site';
 	import Security from '$lib/site/Security.svelte';
 	import SiteHead from '$lib/site/SiteHead.svelte';
 	import { SECURITY_ALTERNATES, ZH_CN_SECURITY_PATH } from '$lib/site/links';
-	import { SECURITY_CN } from '$lib/site/security-copy';
+	import { SECURITY_CN, securitySections } from '$lib/site/security-copy';
 </script>
 
 <SiteHead
@@ -12,4 +13,6 @@
 	alternates={SECURITY_ALTERNATES}
 />
 
-<Security copy={SECURITY_CN} />
+<DocsNav sections={securitySections(SECURITY_CN)} labels={{ page: '本页内容' }}>
+	<Security copy={SECURITY_CN} />
+</DocsNav>

@@ -1,3 +1,19 @@
+<script lang="ts" module>
+	/** The headings below, for the page's navigation. */
+	export const sections = [
+		{ id: 'need', label: '开始之前' },
+		{ id: 'agent', label: '请 AI agent 帮你装' },
+		{ id: 'images', label: '1. 决定镜像从哪里拉' },
+		{ id: 'download', label: '2. 下载安装包' },
+		{ id: 'install', label: '3. 安装' },
+		{ id: 'enrol', label: '4. 接入并批准' },
+		{ id: 'login', label: '5. 添加镜像仓库登录并部署' },
+		{ id: 'connect', label: '6. 连接你的 AI agent' },
+		{ id: 'limits', label: '还要注意' },
+		{ id: 'trouble', label: '常见问题' }
+	];
+</script>
+
 <script lang="ts">
 	// The Simplified Chinese install guide (/zh-cn/install, DD a8fm), for a host in mainland China. bot-agent's
 	// docs/install.md is the authority: the commands and the lines they print are copied from it (release
@@ -35,7 +51,7 @@ docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
 	];
 </script>
 
-<div class="pt-4"><WayBack href={ZH_CN_PATH} label="Deploybot 首页" navLabel="返回" /></div>
+<WayBack href={ZH_CN_PATH} label="Deploybot 首页" navLabel="返回" />
 <article class={GUIDE_PROSE}>
 	<h1 class="text-3xl leading-snug font-semibold tracking-tight">安装指南：在中国大陆的服务器上使用 Deploybot</h1>
 	<p>

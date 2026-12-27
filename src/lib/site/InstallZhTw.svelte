@@ -1,3 +1,19 @@
+<script lang="ts" module>
+	/** The headings below, for the page's navigation. */
+	export const sections = [
+		{ id: 'need', label: '開始之前' },
+		{ id: 'agent', label: '請 AI agent 協助安裝' },
+		{ id: 'download', label: '1. 下載安裝套件' },
+		{ id: 'images', label: '2. 決定允許哪些映像檔' },
+		{ id: 'install', label: '3. 安裝' },
+		{ id: 'enrol', label: '4. 加入並核准' },
+		{ id: 'deploy', label: '5. 部署第一個映像檔' },
+		{ id: 'connect', label: '6. 連接你的 AI agent' },
+		{ id: 'limits', label: '還要注意' },
+		{ id: 'trouble', label: '常見問題' }
+	];
+</script>
+
 <script lang="ts">
 	// The Traditional Chinese install guide (/zh-tw/install, DD a8fm), in Taiwan's terms: the usual
 	// images-only host on the hosted service, without the mainland China advice of InstallZhCn. bot-agent's
@@ -11,7 +27,7 @@ curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z
 curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z/SHA256SUMS`;
 </script>
 
-<div class="pt-4"><WayBack href={ZH_TW_PATH} label="Deploybot 首頁" navLabel="返回" /></div>
+<WayBack href={ZH_TW_PATH} label="Deploybot 首頁" navLabel="返回" />
 <article class={GUIDE_PROSE}>
 	<h1 class="text-3xl leading-snug font-semibold tracking-tight">安裝指南：把 Linux 伺服器加入 Deploybot</h1>
 	<p>
