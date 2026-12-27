@@ -15,13 +15,14 @@ the console's copies of these pages are no longer served there and go in a later
 
 SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
 `prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
-time and the browser runs no JavaScript of ours. The one script in the build is GoatCounter page-view counting
+time and Svelte does not run in the browser. The build has two scripts. On the docs pages, `/docs-nav.js` marks the section
+being read ("Docs navigation" below). On every page, GoatCounter counts page views
 (Joe, 2026-12-13), with site code `deploybot` (`https://deploybot.goatcounter.com/count`); it sets no cookie, and
 the Privacy Policy names it. After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
-`version.json` file SvelteKit emits, then `site-check count` puts GoatCounter's script on every page and the 404
+`version.json` file that is not listed under `scripts` in `site-check.config.mjs`, then `site-check count` puts GoatCounter's script on every page and the 404
 page, but not in the video's frame (`noindex`). Product Kit pins the script's version and hash, so a changed script
 does not run; the code is `goatcounter` in `site-check.config.mjs`. Never add the script by hand as well. `pnpm dev`
-has no script. `build/` then holds only HTML, CSS, images and text files.
+has no GoatCounter. `build/` then holds only HTML, CSS, images, text files and `docs-nav.js`.
 
 Cloudflare adds one more counter to the live site: Web Analytics (`https://static.cloudflareinsights.com/beacon.min.js`), switched on
 in the Cloudflare dashboard, not in this repo (Joe, 2026-12-23). `pnpm guard` can't see it. The Privacy Policy describes it from
@@ -111,15 +112,16 @@ no motion.
 
 Docs, the security pages and the guides, in every language, stand inside Product Kit's `DocsNav` (Joe chose it for the family's sites,
 2026-12-27; DD lkv5), which their route page puts around them. Privacy and Terms do not. From 1024 px it is a bar on the left that stays in view; below
-that, "On this page" under the header opens the same list. It has no JavaScript.
+that, "On this page" under the header opens the same list. The links and the list work without JavaScript.
 
 - A new section joins the page's list (`contents` or `sections` in its component, `securitySections` in `security-copy.ts`); `tests/docs-nav.test.ts` compares
-  the list with the page. A new docs page joins its language's `pages` in `src/lib/site/docs-nav.ts`, which each of them lists.
+  the list with the page. A new docs page joins its language's `pages` in `src/lib/site/docs-nav.ts`, which each of them lists, and
+  `scripts` in `site-check.config.mjs`.
 - The docs pages of a language are on one level, so none has a way back above its title (Joe, 2026-12-27). On a phone the others are
   under "More docs" in the same list.
 - From 1024 px the text is about 740 px wide, not the header's width: a row of more than four steps goes down the page.
-- Chrome and Edge mark the section being read. Safari and Firefox are expected to show the links with no mark (Product Kit tried Chromium only). Near the end
-  of a page the mark can be on the section after the one chosen.
+- The kit's script `/docs-nav.js` (`src/routes/docs-nav.js/+server.ts`, DD ag3x) marks the section being read, in every browser. It reads only the page's own
+  links and address, and sends and stores nothing. With JavaScript off, only Chrome and Edge mark the section, by CSS.
 
 ## Look
 
@@ -232,7 +234,7 @@ pnpm guard          # site-check, then tests/guard.build.ts, over build/
 - `site-check` (first half of `pnpm guard`, needs `build/`): Product Kit's shared check for landing page sites
   (`@more-than-code/product-kit-site-check`, a pinned release), with this site's settings in `site-check.config.mjs`:
   the GoatCounter code, whose script must be on every page exactly once, and the addresses the files may name (our hosts,
-  `github.com/more-than-code/`, the two sister products and the Privacy Policy's `https://www.privacy.org.nz`), and the shared frame ("Frame" above). It fails on any other script,
+  `github.com/more-than-code/`, the two sister products and the Privacy Policy's `https://www.privacy.org.nz`), and the shared frame ("Frame" above). It fails on any script that is not listed there,
   `.js` file or address, a link or `#section` that is not built, a page without its canonical link, link-preview tags or
   1200 × 630 picture, a relative address on the 404 page, and a `robots.txt`, `sitemap.xml`, `llms.txt` or `404.html`
   that is missing or does not match the pages. A new entry in the settings is reviewed like code. Never copy or patch

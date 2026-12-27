@@ -6,6 +6,21 @@ export default {
 	origin: 'https://deploybot.dev',
 	// GoatCounter page-view counting (Joe, 2026-12-13): `site-check count` puts its script on every page after the build.
 	goatcounter: 'deploybot',
+	// Product Kit's script that marks the section being read, on the docs pages only (docs/site.md, "Docs navigation").
+	scripts: [
+		{
+			tag: '<script src="/docs-nav.js" defer=""></script>',
+			pages: [
+				'docs.html',
+				'docs/security.html',
+				'guides/defect-drainer-worker.html',
+				'zh-cn/install.html',
+				'zh-cn/security.html',
+				'zh-tw/install.html',
+				'zh-tw/security.html'
+			]
+		}
+	],
 	urls: [
 		'https://console.deploybot.dev',
 		'https://mcp.deploybot.dev',

@@ -1,5 +1,5 @@
-// No client JavaScript of ours (GoatCounter's page-view script, added after the build, is the one exception,
-// docs/site.md): every page is rendered once at build time (spec-site-pages §3.1).
+// No Svelte in the browser: every page is rendered once at build time (spec-site-pages §3.1). The two scripts are
+// GoatCounter's page views, added after the build, and the docs side bar's (docs/site.md, "How it is built").
 export const prerender = true;
 export const csr = false;
 export const trailingSlash = 'never';

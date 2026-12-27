@@ -47,6 +47,7 @@ describe('docs navigation', () => {
 			// On a phone, the list under the header has the others.
 			const list = body.slice(body.indexOf('<div class="drop'), body.indexOf('<div class="side'));
 			assert.deepEqual(all(list, /href="(\/[^"]*)"/g), pages.map(({ href }) => href).filter((href) => href !== path));
+			assert.equal(body.match(/<script src="\/docs-nav\.js"/g)?.length, 1, 'the script that marks the section being read');
 			assert.equal(body.includes('data-site-way-back'), false, 'the docs pages are on one level (Joe, 2026-12-27)');
 		});
 	}
@@ -60,6 +61,9 @@ describe('docs navigation', () => {
 	});
 
 	test('Privacy and Terms have none', () => {
-		for (const page of [PrivacyPage, TermsPage]) assert.equal(html(page).includes('data-site-docs-nav'), false);
+		for (const page of [PrivacyPage, TermsPage]) {
+			assert.equal(html(page).includes('data-site-docs-nav'), false);
+			assert.equal(html(page).includes('docs-nav.js'), false);
+		}
 	});
 });
