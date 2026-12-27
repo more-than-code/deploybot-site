@@ -272,11 +272,11 @@ describe('site pages', () => {
 	});
 
 	test('every page link in the header has an icon, and Sign in has none (Joe, 2026-12-27)', () => {
-		for (const lang of ['en', 'zh-cn', 'zh-tw']) {
+		for (const lang of ['en', 'zh-cn', 'zh-tw'] as const) {
 			const body = render(SiteLayout, { props: { children: child(), data: { ...DATA, lang } } }).body;
 			const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
 			const links = [...header.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^]*?)<\/a>/g)].map(([, href = '', inner = '']) => ({ href, icon: inner.includes('<svg') }));
-			const pages = links.filter(({ href }) => [DOCS_PATH, ZH_CN_INSTALL_PATH, ZH_TW_INSTALL_PATH].includes(href) || href.endsWith('#region-title'));
+			const pages = links.filter(({ href }) => href === DOCS_PATH || /\/install$|#region-title$/.test(href));
 			assert.ok(pages.length > 0 && pages.every(({ icon }) => icon), lang);
 			const signIn = links.filter(({ href }) => href === SIGN_IN_URL);
 			assert.ok(signIn.length > 0 && signIn.every(({ icon }) => !icon), lang);
