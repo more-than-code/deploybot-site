@@ -289,6 +289,30 @@ describe('site pages', () => {
 		}
 	});
 
+	test('the Privacy Policy says what goes with a report, who gets it and how to delete it', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /Reports you send us\. When you send a report from Help and feedback, or ask your AI agent to send one/);
+		assert.match(words, /to our issue tracker with your role in Deploybot and the language you use, but without your name or email address/);
+		assert.match(words, /We can see who sent a report/);
+		assert.match(words.slice(words.indexOf('Who processes your data')), /Defect Drainer ?, run by the same person as Deploybot, is our issue tracker/);
+		assert.match(words, /You can delete a report you sent in the console/);
+	});
+
+	test('the Privacy Policy says that we look at how far people get, what we see and what we do not', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /how far people get in setting up Deploybot, so that we can help them and improve the product/);
+		assert.match(words, /the names of your organizations and projects, the names of the AI agents you connected, the kinds of actions you took and when you were last active/);
+		assert.match(words, /does not show your secret values, files or logs/);
+	});
+
+	test('the Privacy Policy says that an account can store a second email address, what for and how long', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /second email address as another way to sign in, we store it too and use it only for signing in, for resetting your password and for the emails about that/);
+		assert.match(words, /remove it on the Sign-in methods page in the console/);
+		assert.match(words, /history of changes keeps a record of it until the account is deleted/);
+		assert.match(words, /tries to use an address that already has an account, we email that address to say so/);
+	});
+
 	test('the Privacy Policy says how long GoatCounter holds an IP address, and never that it keeps none', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.doesNotMatch(words, /does not keep your IP address/);

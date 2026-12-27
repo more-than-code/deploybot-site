@@ -22,7 +22,10 @@
 			use only the verified primary one and do not keep the rest. We do not get your Google or GitHub password.
 			When you sign up with an email address we receive that address, the name you give and the password
 			you choose, and store only a hash of the password. We also store the language you use in the console, so that our
-			emails come in that language.
+			emails come in that language. If you add a second email address as another way to sign in, we store it
+			too and use it only for signing in, for resetting your password and for the emails about that. You can
+			remove it on the Sign-in methods page in the console. Your account's history of changes keeps a record of
+			it until the account is deleted.
 		</li>
 		<li>
 			<strong>Projects and members.</strong> The projects you create or join and who is a member of each.
@@ -39,6 +42,12 @@
 		<li>
 			<strong>Technical data.</strong> A session cookie that keeps you signed in, a cookie that remembers
 			your theme preference, and request logs kept to run and secure the service.
+		</li>
+		<li>
+			<strong>Reports you send us.</strong> When you send a report from Help and feedback, or ask your AI
+			agent to send one, we store with your account what you wrote, the console page you were on and the
+			console's version. We pass the report on to our issue tracker with your role in Deploybot and the language you
+			use, but without your name or email address. We can see who sent a report, so that we can answer you.
 		</li>
 		<li>
 			<strong>Check for robots.</strong> When many people sign up or reset a password on the same day, the
@@ -74,12 +83,20 @@
 		<li>To run the service: sign-in, your projects, and the deploys and monitoring you ask for.</li>
 		<li>To keep the service secure.</li>
 		<li>To find and fix problems.</li>
+		<li>
+			To see how far people get in setting up Deploybot, so that we can help them and improve the
+			product. For this, the person who runs Deploybot can see which steps you have completed, how
+			many hosts, services and deploys you have, the names of your organizations and projects, the
+			names of the AI agents you connected, the kinds of actions you took and when you were last
+			active. This view does not show your secret values, files or logs.
+		</li>
 	</ul>
 
 	<h2>Emails we send</h2>
 	<p>
 		We email you to confirm your address, to reset your password and when the ways to sign in to your
-		account change. If you are an owner or admin of an organization, we also email you when one of its
+		account change. If someone tries to use an address that already has an account, we email that address
+		to say so. If you are an owner or admin of an organization, we also email you when one of its
 		hosts goes offline or runs low on memory or disk. You can turn those host emails off under Email
 		notifications in the console's account menu.
 	</p>
@@ -100,6 +117,10 @@
 		<li>
 			<strong>Resend</strong> delivers the emails we send. It receives your email address and what the
 			email says.
+		</li>
+		<li>
+			<strong>Defect Drainer</strong>, run by the same person as Deploybot, is our issue tracker. It
+			receives the reports you send us, without your name or email address.
 		</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
@@ -122,6 +143,11 @@
 		your account, email us from the address on the account and we will do so within 30 days. Deleted
 		data can remain in database backups and server logs for up to 30 more days before it is
 		overwritten.
+	</p>
+	<p>
+		You can delete a report you sent in the console, which removes its text there and in our issue
+		tracker. A report you do not delete stays in the issue tracker after your account is gone. It holds
+		no name or email address unless you wrote one in it.
 	</p>
 
 	<h2>Your rights</h2>
