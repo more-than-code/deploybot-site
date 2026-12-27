@@ -68,7 +68,7 @@ export const SECURITY_EN: SecurityCopy = {
 				past: 'Root there, and anyone in its docker group. They are the last word, and also your way back in.'
 			}
 		],
-		after: 'Nothing here protects against someone who holds both your sign-in and your unlocked device.'
+		after: 'The person who runs the server can save a few of its own keys in the console, each behind a passkey check. They are kept encrypted. Nothing here protects against someone who holds both your sign-in and your unlocked device.'
 	},
 	protect: {
 		title: 'Turn on protection',
@@ -198,7 +198,7 @@ export const SECURITY_CN: SecurityCopy = {
 				past: '那台机器的 root，以及 docker 组里的任何人。最终由他们说了算，这也是你恢复访问的办法。'
 			}
 		],
-		after: '如果有人同时拿到你的登录和你已解锁的设备，这里的任何一层都拦不住。'
+		after: '运行服务器的人可以在控制台里保存服务器自己的少数几个密钥，每次保存都要用通行密钥确认，密钥会加密保存。如果有人同时拿到你的登录和你已解锁的设备，这里的任何一层都拦不住。'
 	},
 	protect: {
 		title: '开启保护',
@@ -325,7 +325,7 @@ export const SECURITY_TW: SecurityCopy = {
 				past: '那台機器的 root，以及 docker 群組裡的任何人。最終由他們說了算，這也是你恢復存取的方法。'
 			}
 		],
-		after: '如果有人同時拿到你的登入和你已解鎖的裝置，這裡的任何一層都擋不住。'
+		after: '執行伺服器的人可以在主控台裡儲存伺服器自己的少數幾個金鑰，每次儲存都要用通行金鑰確認，金鑰會加密儲存。如果有人同時拿到你的登入和你已解鎖的裝置，這裡的任何一層都擋不住。'
 	},
 	protect: {
 		title: '開啟保護',
