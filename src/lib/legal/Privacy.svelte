@@ -48,6 +48,8 @@
 			agent to send one, we store with your account what you wrote, the console page you were on and the
 			console's version. We pass the report on to our issue tracker with your role in Deploybot and the language you
 			use, but without your name or email address. We can see who sent a report, so that we can answer you.
+			You can add pictures. We pass them on without the place, time and device they may hold and without their
+			file names, but with everything they show, and we keep no copy in Deploybot.
 		</li>
 		<li>
 			<strong>Check for robots.</strong> When many people sign up or reset a password on the same day, the
@@ -145,9 +147,9 @@
 		overwritten.
 	</p>
 	<p>
-		You can delete a report you sent in the console, which removes its text there and in our issue
-		tracker. A report you do not delete stays in the issue tracker after your account is gone. It holds
-		no name or email address unless you wrote one in it.
+		You can delete a report you sent in the console, which removes its text there, and its text
+		and pictures in our issue tracker. A report you do not delete stays in the issue tracker after your account is gone. It holds
+		no name or email address unless you wrote one in it or a picture shows one.
 	</p>
 
 	<h2>Your rights</h2>
