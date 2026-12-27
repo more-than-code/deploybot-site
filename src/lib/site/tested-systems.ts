@@ -10,17 +10,17 @@ export const TESTED_AGENT = '0.2.26';
 export const TESTED_SYSTEMS = ['Ubuntu 26.04.1 LTS', 'Debian 13', 'AlmaLinux 10.3', 'SUSE Linux Enterprise Server 16.0'] as const;
 
 /** What does not work with SELinux on with TESTED_AGENT (DD 1o0t). Remove it only after bot-agent's next release has passed
- *  both steps on AlmaLinux and SUSE, and change static/llms.txt and the list in Docs.svelte with it. */
-const SELINUX_LIMITS = ['web addresses', 'files mounted into a container'];
+ *  both steps on AlmaLinux and SUSE, and change static/llms.txt and the note in Docs.svelte with it. */
+export const SELINUX_LIMITS = ['web addresses', 'files mounted into a container'];
 
 /** The table people see first: one row a system, one column a processor type. A cell is the
- *  bot-agent version that works there; "Not tested" keeps a place (Joe, 2026-12-26). `limits` shows under the row
- *  what does not work there with that version. */
-export const TESTED_SUMMARY: { system: string; amd64: string; arm64: string; limits?: string[] }[] = [
+ *  bot-agent version that works there; "Not tested" keeps a place (Joe, 2026-12-26). `limited` marks the
+ *  systems that SELINUX_LIMITS is about; the page says it once, under the table (Joe, 2026-12-27). */
+export const TESTED_SUMMARY: { system: string; amd64: string; arm64: string; limited?: true }[] = [
 	{ system: 'Ubuntu 26.04.1 LTS', amd64: TESTED_AGENT, arm64: TESTED_AGENT },
 	{ system: 'Debian 13', amd64: TESTED_AGENT, arm64: TESTED_AGENT },
-	{ system: 'AlmaLinux 10.3', amd64: TESTED_AGENT, arm64: TESTED_AGENT, limits: SELINUX_LIMITS },
-	{ system: 'SUSE Linux Enterprise Server 16.0', amd64: TESTED_AGENT, arm64: TESTED_AGENT, limits: SELINUX_LIMITS },
+	{ system: 'AlmaLinux 10.3', amd64: TESTED_AGENT, arm64: TESTED_AGENT, limited: true },
+	{ system: 'SUSE Linux Enterprise Server 16.0', amd64: TESTED_AGENT, arm64: TESTED_AGENT, limited: true },
 	{ system: 'Amazon Linux', amd64: 'Not tested', arm64: 'Not tested' }
 ];
 

@@ -43,7 +43,7 @@
 		SERVER_GUIDE_URL,
 		SIGN_IN_URL
 	} from './links';
-	import { TESTED_AGENT, TESTED_SETUP, TESTED_SUMMARY, TESTED_SYSTEMS } from './tested-systems';
+	import { SELINUX_LIMITS, TESTED_AGENT, TESTED_SETUP, TESTED_SUMMARY, TESTED_SYSTEMS } from './tested-systems';
 
 	const linkClass =
 		'text-primary rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -300,32 +300,24 @@
 		</thead>
 		<tbody>
 			{#each TESTED_SUMMARY as row (row.system)}
-				<tr class={[!row.limits && 'border-b']}>
+				<tr class="border-b">
 					<th class={[cell, 'font-medium']} scope="row">{row.system}</th>
 					{#each [row.amd64, row.arm64] as verdict, index (index)}
 						<td class={[cell, verdict === 'Not tested' && 'text-muted-foreground whitespace-nowrap']}>
 							<span class="flex items-center gap-1.5"
-								>{#if verdict === 'Not tested'}<CircleDashedIcon class="size-4 shrink-0" />{:else if row.limits}<TriangleAlertIcon
+								>{#if verdict === 'Not tested'}<CircleDashedIcon class="size-4 shrink-0" />{:else if row.limited}<TriangleAlertIcon
 										class="text-warning size-4 shrink-0"
 									/>{:else}<CircleCheckIcon class="text-success size-4 shrink-0" />{/if}{verdict}</span
 							>
 						</td>
 					{/each}
 				</tr>
-				{#if row.limits}
-					<tr class="border-b">
-						<td class="pb-2" colspan="3">
-							<span class="text-warning bg-warning/10 border-warning/40 block w-fit rounded-md border px-2 py-1"
-								>With SELinux on, these don't work yet: {row.limits.join(' and ')}</span
-							>
-						</td>
-					</tr>
-				{/if}
 			{/each}
 		</tbody>
 	</table>
-	<p class="mt-3 max-w-2xl text-sm">
-		With SELinux on and Docker installed, as on AlmaLinux and SUSE, install {TESTED_AGENT} or later.
+	<p class="text-warning bg-warning/10 border-warning/40 mt-3 flex w-fit max-w-2xl gap-1.5 rounded-md border px-2 py-1 text-sm">
+		<TriangleAlertIcon class="mt-0.5 size-4 shrink-0" />
+		<span>AlmaLinux and SUSE: with SELinux on, {SELINUX_LIMITS.join(' and ')} don't work with {TESTED_AGENT}.</span>
 	</p>
 	<details class="mt-2">
 		<summary class={[linkClass, 'min-h-11 w-fit cursor-pointer content-center']}>What was tested, and what was not</summary>
@@ -362,8 +354,7 @@
 			<li>On Ubuntu and Debian on AMD64, those three steps have not been run with {TESTED_AGENT} yet.</li>
 			<li>Programs and config files were tested on the host, not from the console.</li>
 			<li>
-				Web addresses, and files that Deploybot mounts into a container, were not part of these tests on any system. We found
-				later that neither works with {TESTED_AGENT} on AlmaLinux and SUSE with SELinux on.
+				Web addresses, and files that Deploybot mounts into a container, were not part of these tests on any system.
 			</li>
 			<li>
 				Also not tested yet: Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of
