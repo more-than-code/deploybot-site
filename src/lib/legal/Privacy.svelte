@@ -41,6 +41,12 @@
 			your theme preference, and request logs kept to run and secure the service.
 		</li>
 		<li>
+			<strong>Reports you send us.</strong> When you send a report from Help and feedback, or ask your AI
+			agent to send one, we store with your account what you wrote, the console page you were on and the
+			console's version. We pass the report on to our issue tracker with your role in Deploybot and the language you
+			use, but without your name or email address. We can see who sent a report, so that we can answer you.
+		</li>
+		<li>
 			<strong>Site visits.</strong> On deploybot.dev we count page views with GoatCounter: the page
 			address, the referring site, the browser and screen size, and the country worked out from your
 			IP address. GoatCounter sets no cookies. It holds your IP address and browser details in memory
@@ -95,6 +101,10 @@
 			<strong>Resend</strong> delivers the emails we send. It receives your email address and what the
 			email says.
 		</li>
+		<li>
+			<strong>Defect Drainer</strong>, run by the same person as Deploybot, is our issue tracker. It
+			receives the reports you send us, without your name or email address.
+		</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and measures visits to it with Cloudflare Web
@@ -116,6 +126,11 @@
 		your account, email us from the address on the account and we will do so within 30 days. Deleted
 		data can remain in database backups and server logs for up to 30 more days before it is
 		overwritten.
+	</p>
+	<p>
+		You can delete a report you sent in the console, which removes its text there and in our issue
+		tracker. A report you do not delete stays in the issue tracker after your account is gone. It holds
+		no name or email address unless you wrote one in it.
 	</p>
 
 	<h2>Your rights</h2>
