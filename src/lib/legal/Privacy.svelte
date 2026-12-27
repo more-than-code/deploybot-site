@@ -71,8 +71,9 @@
 		<li>
 			To see how far people get in setting up Deploybot, so that we can help them and improve the
 			product. For this, the person who runs Deploybot can see which steps you have completed, how
-			many hosts, services and deploys you have, the names of your organizations and projects, and the
-			kinds of actions you took. This view does not show your secret values, files or logs.
+			many hosts, services and deploys you have, the names of your organizations and projects, the
+			names of the AI agents you connected, the kinds of actions you took and when you were last
+			active. This view does not show your secret values, files or logs.
 		</li>
 	</ul>
 
