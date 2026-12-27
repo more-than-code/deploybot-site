@@ -2,6 +2,7 @@
 	// The Traditional Chinese install guide (/zh-tw/install, DD a8fm), in Taiwan's terms: the usual
 	// images-only host on the hosted service, without the mainland China advice of InstallZhCn. bot-agent's
 	// docs/install.md is the authority for every command and printed line (release v0.2.24).
+	import { WayBack } from '@more-than-code/product-kit-site';
 	import { COPY, ENROL, GUIDE_PROSE, INSTALL, REACH, STATUS, UPGRADE, VERIFY } from './install-zh';
 	import { INSTALL_GUIDE_URL, INSTALL_PROMPT_TW, LLMS_PROMPT_TW, MCP_URL, RELEASES_URL, SIGN_IN_URL, ZH_CN_INSTALL_PATH, ZH_TW_PATH } from './links';
 
@@ -10,6 +11,7 @@ curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z
 curl -fsSLO https://github.com/more-than-code/bot-agent/releases/download/vX.Y.Z/SHA256SUMS`;
 </script>
 
+<div class="pt-4"><WayBack href={ZH_TW_PATH} label="Deploybot 首頁" navLabel="返回" /></div>
 <article class={GUIDE_PROSE}>
 	<h1 class="text-3xl leading-snug font-semibold tracking-tight">安裝指南：把 Linux 伺服器加入 Deploybot</h1>
 	<p>

@@ -51,8 +51,7 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
   to bot-agent's install guide and repeats only the `runner.toml` lines; keep those lines equal to
   bot-agent `docs/install.md`, Host config files.
 - The Chinese pages (DD a8fm, Joe 2026-12-22) are linked from the header's language switch,
-  Product Kit's `LanguageLinks` (`@more-than-code/product-kit-web`, a pinned release; a `<details>` of links, so it needs no JavaScript;
-  DD 18vo). A language without the page gets its nearest one: its overview. Changes to the switch go to the kit, never a copy here. `/zh-cn` is Simplified,
+  part of Product Kit's shared header ("Frame" below). A language without the page gets its nearest one: its overview. `/zh-cn` is Simplified,
   written for hosts in mainland China; `/zh-tw` is Traditional, in Taiwan's terms, without the mainland advice. They are not
   a translation of every page: the overviews are the landing page (`About.svelte`) with the words of `about-zh.ts`, a still
   picture (`HeroPicture.svelte`: one release without and with Deploybot) in place of the English video, and one more section (below), and the guides (`InstallZhCn.svelte`, `InstallZhTw.svelte`, commands in `install-zh.ts`) cover an
@@ -137,31 +136,37 @@ a row of bars.
 - To see a whole page in one screenshot, give the browser a viewport as tall as the page: a full-page capture leaves the
   sections that have not scrolled in invisible.
 
-## Header
+## Frame
 
-The family Site header, the same on every page (the 404 included); `pnpm guard` checks it against this record.
+The header, the footer, the way back, the head tags, the video and the Updated date are Product Kit's shared landing page frame
+(`@more-than-code/product-kit-site`, a pinned release, DD xbpf), the same on the family's sites. Never copy or patch it here: a
+change goes to the DD project "Product Kit". This site gives it its look (the `--site-*` values in `src/app.css`, from the
+theme tokens), its links and its words in three languages (`src/routes/+layout.svelte`). `site-check` reads the frame on every
+built page against `frame` in `site-check.config.mjs`, so a change to a link or a section changes both.
 
-| Field | Value |
+| Part | Here |
 |---|---|
-| Product name (brand) | Deploybot |
-| Short name, and its width ranges | none |
-| `GitHub` word hidden in the row | never |
-| Open-source part (GitHub label) | Deploybot |
-| Main product repo | `https://github.com/more-than-code/bot-control-plane` |
+| Brand | Deploybot, as the lockup picture, which holds the mark and the name |
 | Page links, in order | Docs. Chinese pages: their overview's "before you start" section and their install guide |
+| GitHub | "Deploybot on GitHub", `https://github.com/more-than-code/bot-control-plane` |
+| Languages | English, Simplified and Traditional Chinese (Joe, 2026-12-22); on phones the last row of Menu |
 | Sign in | `https://console.deploybot.dev/signin` |
-| Exceptions | The language switch, before Sign in (Joe asked for it, 2026-12-22); on phones the languages are the last row of Menu. The brand is the lockup picture, which holds the mark and the name |
+| Footer, in the kit's order | Docs; Security and the worker guide (ours); llms.txt, Privacy, Terms, Site source, the email, the Updated date |
+| Sister products in the footer | Defect Drainer and Skill Forge; the three list each other (Joe, 2026-12-27) |
+| Way back, above the title | `/docs/security` and the worker guide to Docs; the Chinese install and security pages to their home page |
 
-Above 640 px everything is in one row; at 640 px and below the row is the brand, Sign in and Menu, and stays at the top.
+Above 640 px everything is in one row, which scrolls away with the page; at 640 px and below the row is the brand, Sign in and
+Menu, and stays at the top. From 641 to 704 px the Chinese rows are set closer and a little smaller, so the logo keeps its shape.
+A new page under another page needs a `WayBack`, or `site-check` fails.
 
 ## The hero's video
 
-The home page's hero has the one-minute pitch video (Joe, 2026-12-23; DD 7uxv): `src/lib/site/PitchVideo.svelte`, files in
-`static/video/`. It has sound, so it plays only on a click, and it is on the English page only, because the voice is English.
-The whole cover, with our play button on it, is the `<summary>` of a `<details>`, so a click, a tap, Enter or Space anywhere on
-it opens the player, with no JavaScript: a lazy frame that loads only then, `static/video/player/index.html`, whose video has
-`autoplay` and the browser's own controls. `static/_headers` lets only our own pages frame it. (A cover laid over a plain `<video>` was not enough: Chrome ignores a tap on a waiting video.) Where a
-browser refuses to start sound by itself, the player opens on the same picture with that browser's own play button.
+The home page's hero has the one-minute pitch video (Joe, 2026-12-23; DD 7uxv): Product Kit's `PitchVideo`, with our cover, title
+and words from `src/lib/site/film.ts` and the files in `static/video/`. It has sound, so it plays only on a click, and it is on the
+English page only, because the voice is English. The whole cover opens a lazy frame that loads only then, `/video/player`
+(`src/routes/video/player/+server.ts`, the kit's `playerPage()`), whose video plays at once with the browser's own controls and no
+JavaScript of ours. `static/_headers` lets only our own pages frame it. In a browser with JavaScript switched off, the film waits for
+a second press.
 
 Every claim in the film must match the latest release, like the rest of the page; when one stops being true, change the film
 and the text under it. Browsers and Cloudflare keep a video file for hours, so a changed film gets a new file name
@@ -211,13 +216,13 @@ pnpm guard          # site-check, then tests/guard.build.ts, over build/
 - `site-check` (first half of `pnpm guard`, needs `build/`): Product Kit's shared check for landing page sites
   (`@more-than-code/product-kit-site-check`, a pinned release), with this site's settings in `site-check.config.mjs`:
   the GoatCounter code, whose script must be on every page exactly once, and the addresses the files may name (our hosts,
-  `github.com/more-than-code/` and the Privacy Policy's `https://www.privacy.org.nz`). It fails on any other script,
+  `github.com/more-than-code/`, the two sister products and the Privacy Policy's `https://www.privacy.org.nz`), and the shared frame ("Frame" above). It fails on any other script,
   `.js` file or address, a link or `#section` that is not built, a page without its canonical link, link-preview tags or
   1200 × 630 picture, a relative address on the 404 page, and a `robots.txt`, `sitemap.xml`, `llms.txt` or `404.html`
   that is missing or does not match the pages. A new entry in the settings is reviewed like code. Never copy or patch
   the checker here: a bug or missing option goes to the DD project "Product Kit".
 - `guard.build.ts` (second half of `pnpm guard`): what only this site promises. No robots meta; no
-  `api2`/`console2`; no `/tree/dev` or `/blob/dev` links; the header record above on every page; the video; no MCP
+  `api2`/`console2`; no `/tree/dev` or `/blob/dev` links; the sister products in the footer; the video; no MCP
   address or prompt on `/`; `<html lang>` is `zh-CN` or `zh-TW` on the Chinese pages and `en` elsewhere; the 404 page's
   wording and no canonical; `favicon.ico`; the manifest's start page; `_redirects` and `_headers` exactly as below.
 
@@ -240,6 +245,10 @@ pnpm guard          # site-check, then tests/guard.build.ts, over build/
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
+
+/video/player
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
@@ -271,10 +280,9 @@ https://:version.:project.pages.dev/*
 
 ## Updated date
 
-The footer shows "Updated <date>": the last commit that changed `src/` or `static/`, written to
-`src/lib/site/updated.ts` (not committed) by `scripts/site-updated.mjs`, which `check`, `test` and
-`build` run first. It comes from git history, never the build clock, and the build fails when git gives
-no date. A shallow clone (as some hosts make) gives the date of the checked-out commit.
+The footer shows "Updated <date>": the last commit that changed `src/` or `static/`, read from git at build time by Product
+Kit's `siteUpdated()` in `src/routes/+layout.server.ts`. It is never the build clock, and the build fails when git gives no
+date. Cloudflare Pages clones one commit only, so the kit fetches the rest of the history from this public repository first.
 
 ## Release path
 

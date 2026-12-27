@@ -1,6 +1,4 @@
 @import "tailwindcss";
-/* The one kit component the site uses (LanguageLinks), so the CSS grows by its classes only. */
-@source "../node_modules/@more-than-code/product-kit-web/dist/components/i18n";
 
 /* Theme tokens copied from console/src/app.css; tests/parity.test.ts fails when they drift.
    Dark mode follows the system only: no script, no cookie, no theme class. */
@@ -169,8 +167,43 @@
 /* The phone header is sticky, so a link to a section stops below it. */
 @media (max-width: 640px) {
 	html {
-		scroll-padding-top: 5rem;
+		scroll-padding-top: 72px;
 	}
+}
+
+/* The look of Product Kit's shared frame (header, footer, way back, video: docs/site.md, "Frame"), from the tokens above. */
+body {
+	--site-bg: var(--background);
+	--site-fg: var(--foreground);
+	--site-muted: var(--muted-foreground);
+	--site-border: var(--border);
+	--site-primary: var(--primary);
+	--site-on-primary: var(--primary-foreground);
+	--site-radius: var(--radius);
+	--site-width: 64rem;
+	--site-menu-border: 1px solid var(--input);
+	/* On the cover's empty left side, under its headline. */
+	--site-play-place: center start;
+	--site-play-margin: 6.5% 0 0 5.8%;
+}
+/* The play sign shrinks less than the cover, so on a phone it stands lower, clear of the headline. */
+@media (max-width: 640px) {
+	body {
+		--site-play-margin: 11% 0 0 5.8%;
+	}
+}
+/* The Chinese rows are long: closer together just above the phone boundary, so they do not squeeze the logo. */
+@media (min-width: 641px) and (max-width: 704px) {
+	:lang(zh) body {
+		--site-header-gap: 0;
+		--site-header-font-size: 0.9375rem;
+	}
+}
+/* The frame's links show keyboard focus like every other link of the site. */
+:is([data-site-header], [data-site-footer]) :focus-visible,
+[data-site-way-back]:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
 }
 
 /* The landing page's look (docs/site.md "Look"): the console's colours above, in light and dark as the visitor's

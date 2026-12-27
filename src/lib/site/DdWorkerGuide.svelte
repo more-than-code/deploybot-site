@@ -2,11 +2,12 @@
 	// Guide: Defect Drainer's worker on a Deploybot host (DD gkhy, Joe 2026-12-06: the worker stays a
 	// host service; Deploybot manages its two config files). The worker's own guide is the authority
 	// for install and upgrade, so this page links to it and repeats none of its commands.
-	import { DD_WORKER_REPO_URL, DD_WORKER_SETUP_URL, HOST_FILES_GUIDE_URL, SIGN_IN_URL } from './links';
+	import { WayBack } from '@more-than-code/product-kit-site';
+	import { DD_WORKER_REPO_URL, DD_WORKER_SETUP_URL, DOCS_PATH, HOST_FILES_GUIDE_URL, SIGN_IN_URL } from './links';
 
 	// Typography as Tailwind child selectors (no typography plugin), as on the legal pages.
 	const prose = [
-		'max-w-3xl py-6 leading-relaxed',
+		'max-w-3xl pt-1 pb-6 leading-relaxed',
 		'[&_h2]:mt-8 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold',
 		'[&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6',
 		'[&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6',
@@ -30,6 +31,7 @@ host_file_idle    = ["dd-policy:/usr/local/bin/dd-worker health --idle", "dd-sec
 sudo systemctl restart bot-agent`;
 </script>
 
+<div class="pt-4"><WayBack href={DOCS_PATH} label="Docs" /></div>
 <article class={prose}>
 	<h1 class="text-3xl font-semibold tracking-tight">Run a Defect Drainer worker on a Deploybot host</h1>
 	<p>

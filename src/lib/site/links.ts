@@ -19,6 +19,10 @@ export const GITHUB_URL = 'https://github.com/more-than-code/deploybot-site';
 /** The README's full feature list; /docs has only the short one. */
 export const FEATURES_URL = `${GITHUB_URL}#what-else-it-does`;
 
+/** The sister products the footer lists; each lists Deploybot too (Joe, 2026-12-27). */
+export const DEFECT_DRAINER_URL = 'https://defectdrainer.com/';
+export const SKILL_FORGE_URL = 'https://skillforgecloud.com/';
+
 /** Docs: setup and technical detail, linked from the header and the landing page (DD egjx). */
 export const DOCS_PATH = '/docs';
 

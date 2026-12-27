@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Full history: the footer's Updated date comes from git (scripts/site-updated.mjs).
+          # Full history: the footer's Updated date comes from git (src/routes/+layout.server.ts).
           fetch-depth: 0
       # The path map's own test: every tracked file is in a group, every glob matches a file.
       - name: path map coverage (.github/path-gates.json)

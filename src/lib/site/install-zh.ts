@@ -4,7 +4,7 @@ import { ENROL_SERVER_URL } from './links';
 
 /** Typography as Tailwind child selectors (no typography plugin), as in the worker guide; code blocks wrap. */
 export const GUIDE_PROSE = [
-	'max-w-3xl py-6 leading-relaxed',
+	'max-w-3xl pt-1 pb-6 leading-relaxed',
 	'[&_h2]:mt-10 [&_h2]:mb-2 [&_h2]:scroll-mt-4 [&_h2]:text-xl [&_h2]:font-semibold',
 	'[&_h3]:mt-6 [&_h3]:font-semibold',
 	'[&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6',

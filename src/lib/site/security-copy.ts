@@ -2,10 +2,12 @@
 // language with the same claims; change them together. What the console shows is quoted in the console's own words
 // (bot-control-plane console/src/lib/i18n). The authority is bot-control-plane docs/spec-protected-projects.md and
 // api/README.md, "Protected projects".
-import { SUPPORT_EMAIL } from './links';
+import { DOCS_PATH, SUPPORT_EMAIL, ZH_CN_PATH, ZH_TW_PATH } from './links';
 
 export type Layer = { name: string; stops: string; past: string };
 export type SecurityCopy = {
+	/** The page above this one, for the way back over the title. */
+	parent: { href: string; label: string; navLabel: string };
 	title: string;
 	intro: string[];
 	layers: { title: string; name: string; stops: string; past: string; rows: Layer[]; after: string };
@@ -26,6 +28,7 @@ export type SecurityCopy = {
 export const UNPROTECT = 'docker exec deploybot-api deploybot-server unprotect <organization-name>/<project-slug>';
 
 export const SECURITY_EN: SecurityCopy = {
+	parent: { href: DOCS_PATH, label: 'Docs', navLabel: 'Back' },
 	title: 'Security layers and getting back in',
 	intro: [
 		'Deploybot is built with defense in depth: several locks, one behind the other, so that when one fails the next still stands. A stolen sign-in stops at the passkey. A misled AI agent stops at your approval. Each lock also has a known way back in for its owner.',
@@ -156,6 +159,7 @@ export const SECURITY_EN: SecurityCopy = {
 };
 
 export const SECURITY_CN: SecurityCopy = {
+	parent: { href: ZH_CN_PATH, label: 'Deploybot 首页', navLabel: '返回' },
 	title: '安全层级，以及怎样恢复访问',
 	intro: [
 		'Deploybot 采用纵深防御（defense in depth）：一把锁后面还有一把锁，前面的失效了，后面的仍然有效。被盗的登录会被通行密钥拦住，被误导的 AI agent 会被你的批准拦住。每把锁的主人也都有明确的办法恢复访问。',
@@ -283,6 +287,7 @@ export const SECURITY_CN: SecurityCopy = {
 };
 
 export const SECURITY_TW: SecurityCopy = {
+	parent: { href: ZH_TW_PATH, label: 'Deploybot 首頁', navLabel: '返回' },
 	title: '安全層級，以及怎樣恢復存取',
 	intro: [
 		'Deploybot 採用縱深防禦（defense in depth）：一道鎖後面還有一道鎖，前面的失效了，後面的仍然有效。遭竊的登入會被通行金鑰擋下，被誤導的 AI agent 會被你的核准擋下。每道鎖的主人也都有明確的方法恢復存取。',

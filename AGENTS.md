@@ -6,10 +6,10 @@ at the repo root). Read `docs/site.md` first; the release path is `docs/spec-sit
 - Every claim on the site, in `static/llms.txt` and in `README.md` must match what Deploybot does in
   its latest release (bot-control-plane `CHANGELOG.md` at the release tag). Leave planned work out.
 - No client JavaScript in the build apart from the GoatCounter page-view script (Joe, 2026-12-13). Cloudflare adds its Web
-  Analytics script when it serves the live site (Joe, 2026-12-23); the Privacy Policy names both. No colour literals outside the theme tokens, no URL outside our hosts and
-  `github.com/more-than-code/` (the tests and `pnpm guard` enforce it).
-- The header's language switch is Product Kit's `LanguageLinks` (`@more-than-code/product-kit-web`, pinned in
-  `package.json`). Never copy or patch it here: file the change in the DD project "Product Kit" and adopt the new tag.
+  Analytics script when it serves the live site (Joe, 2026-12-23); the Privacy Policy names both. No colour literals outside the theme tokens, no URL outside our hosts,
+  `github.com/more-than-code/` and the two sister products in the footer (the tests and `pnpm guard` enforce it).
+- The header, footer, way back, head tags, video and Updated date are Product Kit's shared landing page frame
+  (`@more-than-code/product-kit-site`, pinned in `package.json`; `docs/site.md`, "Frame"). Never copy or patch it here: file the change in the DD project "Product Kit" and adopt the new tag.
 - `pnpm guard` starts with Product Kit's `site-check` (settings: `site-check.config.mjs`), pinned and frozen the same way.
 - Theme tokens and brand files stay equal to bot-control-plane's `console/` (`tests/parity.test.ts`).
 - Work on your own branch and open pull requests into `main`, the only long-lived branch (no `dev`
@@ -32,7 +32,7 @@ CI (`.github/workflows/ci.yml`) runs the same on every pull request into `main` 
 Path map (`.github/path-gates.json`): on a pull request the `gates` job runs only the checks the
 changed files need, decided by the product-kit `path-gates` action from the map on `main`. Checks:
 `check`, `test`, `build` (build and guard). Group `docs` (`docs/`, `README.md`, `AGENTS.md`,
-`CLAUDE.md`, `LICENSE`) skips all three; `site` and `all` (workflows, scripts, manifests) skip nothing. A file in no group, or an empty
+`CLAUDE.md`, `LICENSE`) skips all three; `site` and `all` (workflows, settings, manifests) skip nothing. A file in no group, or an empty
 diff, runs every check; a push to `main` always does. Every tracked file must be in a group: the
 job's coverage step fails otherwise, so place a new folder in the map.
 

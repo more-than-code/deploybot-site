@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, resolve as resolvePath } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { compile, compileModule } from 'svelte/compiler';
+import { compile } from 'svelte/compiler';
 
 const root = resolvePath(fileURLToPath(new URL('.', import.meta.url)), '..');
 
@@ -38,13 +38,9 @@ export async function load(url, context, nextLoad) {
 	if (url.startsWith('file:') && url.endsWith('.css')) {
 		return { format: 'module', source: '', shortCircuit: true };
 	}
-	// .svelte.js: a kit module with runes (product-kit-web).
-	if (url.startsWith('file:') && (url.endsWith('.svelte') || url.endsWith('.svelte.js'))) {
+	if (url.startsWith('file:') && url.endsWith('.svelte')) {
 		const filename = fileURLToPath(url);
-		const source = readFileSync(filename, 'utf8');
-		const compiled = url.endsWith('.svelte')
-			? compile(source, { filename, generate: 'server', css: 'external' })
-			: compileModule(source, { filename, generate: 'server' });
+		const compiled = compile(readFileSync(filename, 'utf8'), { filename, generate: 'server', css: 'external' });
 		return { format: 'module', source: compiled.js.code, shortCircuit: true };
 	}
 	return nextLoad(url, context);
