@@ -11,6 +11,34 @@ export default {
 		'https://mcp.deploybot.dev',
 		'https://api.deploybot.dev',
 		'https://github.com/more-than-code/',
+		'https://defectdrainer.com/', // the sister products in the footer
+		'https://skillforgecloud.com/',
 		/https:\/\/www\.privacy\.org\.nz\/?/ // the Privacy Policy's regulator link, that page only
-	]
+	],
+	// Product Kit's shared frame on every page: docs/site.md, "Frame" and "Landing page sections".
+	frame: {
+		name: 'Deploybot',
+		links: [{ label: 'Docs', href: '/docs' }],
+		languages: {
+			'zh-CN': {
+				home: '/zh-cn',
+				links: [
+					{ label: '在中国大陆使用', href: '/zh-cn#region-title' },
+					{ label: '安装指南', href: '/zh-cn/install' }
+				]
+			},
+			'zh-TW': {
+				home: '/zh-tw',
+				links: [
+					{ label: '開始之前', href: '/zh-tw#region-title' },
+					{ label: '安裝指南', href: '/zh-tw/install' }
+				]
+			}
+		},
+		github: 'https://github.com/more-than-code/bot-control-plane',
+		signIn: 'https://console.deploybot.dev/signin',
+		email: 'support@deploybot.dev',
+		source: 'https://github.com/more-than-code/deploybot-site',
+		sections: ['hero-title', 'value', 'how-it-works', 'fit', 'limits', 'source', 'start']
+	}
 };

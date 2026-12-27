@@ -10,6 +10,7 @@
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import SplitIcon from '@lucide/svelte/icons/split';
 	import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
+	import { WayBack } from '@more-than-code/product-kit-site';
 	import { UNPROTECT, type SecurityCopy } from './security-copy';
 
 	let { copy }: { copy: SecurityCopy } = $props();
@@ -54,8 +55,9 @@
 	</div>
 {/snippet}
 
-<div class="pt-8 pb-6 sm:pt-12">
-	<h1 class="max-w-3xl text-4xl leading-tight font-semibold tracking-tight">{copy.title}</h1>
+<div class="pt-4 pb-6 sm:pt-6">
+	<WayBack {...copy.parent} />
+	<h1 class="mt-1 max-w-3xl text-4xl leading-tight font-semibold tracking-tight">{copy.title}</h1>
 	{#each copy.intro as words, index (words)}<p class={[text, index === 0 && 'text-muted-foreground text-lg']}>{words}</p>{/each}
 </div>
 

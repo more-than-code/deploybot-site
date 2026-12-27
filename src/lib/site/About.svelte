@@ -12,7 +12,8 @@
 	import { ABOUT_EN, type AboutCopy, type Card } from './about-en';
 	import { DOCS_PATH } from './links';
 	import HeroPicture from './HeroPicture.svelte';
-	import PitchVideo from './PitchVideo.svelte';
+	import { PitchVideo } from '@more-than-code/product-kit-site';
+	import { FILM } from './film';
 	import DigitRain from './DigitRain.svelte';
 
 	let { copy = ABOUT_EN }: { copy?: AboutCopy } = $props();
@@ -101,7 +102,7 @@
 		<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
 		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
 	</div>
-	<div class="mt-5">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo />{/if}</div>
+	<div class="mt-5">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo player="/video/player" cover={FILM.cover} title={FILM.title} length={FILM.length} words={FILM.words} />{/if}</div>
 	<div class="fx-strip mt-8" aria-hidden="true">
 		<div>
 			{#each [0, 1, 2, 3] as copyOf (copyOf)}{#each strip as words (words)}<span data-words={words}></span>{/each}{/each}

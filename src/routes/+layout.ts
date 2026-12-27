@@ -9,9 +9,9 @@ export const trailingSlash = 'never';
  * guide or the security page, so a language link goes to that page in the other language, not its overview. path: this page, for the
  * current language's own link; the 404 is served at any URL, so it has none.
  */
-export const load = ({ url }: { url: URL }) => {
+export const load = ({ url, data }: { url: URL; data: { updated: string } }) => {
 	const [, first, second] = url.pathname.split('/');
 	const lang = first === 'zh-cn' || first === 'zh-tw' ? first : 'en';
 	const kind = second === 'security' ? 'security' : lang !== 'en' && second === 'install' ? 'install' : undefined;
-	return { lang, kind, path: url.pathname === '/404' ? undefined : url.pathname } as const;
+	return { ...data, lang, kind, path: url.pathname === '/404' ? undefined : url.pathname } as const;
 };

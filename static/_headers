@@ -3,7 +3,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
 
-/video/player/
+/video/player
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
 

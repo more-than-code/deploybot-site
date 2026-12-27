@@ -1,6 +1,6 @@
 // Guard over the built output (umbrella docs/spec-site-pages.md §3.1, §3.2): run after `pnpm build`
 // with `pnpm guard`, after Product Kit's `site-check` (site-check.config.mjs), which checks scripts,
-// addresses, links, link previews, robots.txt, sitemap.xml, llms.txt and 404.html. Here is only what
+// addresses, links, link previews, the shared header, footer and way back, robots.txt, sitemap.xml, llms.txt and 404.html. Here is only what
 // this site promises beyond that. It checks build/, the exact files Pages publishes.
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -31,7 +31,7 @@ before(() => {
 		rel: relative(BUILD, path),
 		text: BINARY.test(path) ? '' : readFileSync(path, 'utf8')
 	}));
-	pages = built.filter((f) => f.rel.endsWith('.html') && f.rel !== 'video/player/index.html');
+	pages = built.filter((f) => f.rel.endsWith('.html') && f.rel !== 'video/player.html');
 });
 
 describe('built site guard', () => {
@@ -77,63 +77,27 @@ describe('built site guard', () => {
 		assert.equal(notFound.includes('rel="canonical"'), false);
 	});
 
-	test('the hero has the pitch video: the whole cover is one control that opens the player, and nothing plays before that', () => {
+	test('the hero has the pitch video, once: a closed cover with one play button, whose frame plays the film', () => {
 		const html = file('index.html');
 		const hero = html.slice(html.indexOf('<h1'), html.indexOf('<section id="value"'));
-		const player = hero.match(/<details data-hero-picture[\s\S]*?<\/details>/)?.[0] ?? '';
-		// A summary takes a click, a tap, Enter and Space in every browser; a cover laid over a <video> did not on touch.
-		assert.match(player, /^<details(?![^>]*\bopen\b)[^>]*>\s*(<!--[^>]*-->)*\s*<summary\b/);
-		assert.match(player.match(/<summary[\s\S]*<\/summary>/)?.[0] ?? '', /class="play[ "][\s\S]*Watch[\s\S]* the video[\s\S]*1:00/);
-		const frame = player.match(/<iframe\b[^>]*>/)?.[0] ?? '';
-		assert.match(frame, /loading="lazy"/, 'loads only when shown');
-		assert.match(frame, /allow="autoplay; fullscreen/);
-		assert.match(frame, /aria-describedby="video-text"/);
-		assert.match(frame, /src="\/video\/player\/"/);
-		const page = file('video/player/index.html');
-		const video = page.match(/<video\b[^>]*>/)?.[0] ?? '';
-		for (const attr of ['controls', 'autoplay', 'playsinline']) assert.match(video, new RegExp(`\\s${attr}\\s`));
-		assert.match(page, /<meta name="robots" content="noindex" \/>/);
-		const files = [...video.matchAll(/(?:src|poster)="\/([^"]+)"/g)].map((m) => m[1] ?? '');
-		assert.equal(files.length, 2);
-		for (const rel of files) assert.ok(existsSync(join(BUILD, rel)), rel);
-		// One picture in the hero, one play button on it, and no video outside the frame.
-		assert.equal(hero.match(/data-hero-picture/g)?.length, 1);
-		assert.equal(hero.match(/<(video|iframe|figure|img|svg)\b/g)?.length, 2, 'the frame and its play icon');
-		assert.equal(hero.match(/class="play[ "]/g)?.length, 1);
-		const css = built.filter((f) => f.rel.endsWith('.css')).map((f) => f.text).join('');
-		assert.match(css, /\.cover[^{}]*\{[^}]*position:\s*absolute;\s*inset:\s*0/, 'the control covers the whole picture');
-		assert.match(css, /\.player[^{}]*:not\(\[open\]\)[^{}]*iframe[^{}]*\{[^}]*display:\s*none/, 'the closed frame never loads');
+		assert.equal(hero.match(/data-site-video/g)?.length, 1);
+		assert.doesNotMatch(hero, /<details\b[^>]*\sopen\b/, 'nothing plays before the visitor asks');
+		assert.match(hero, /src="\/video\/pitch-2-cover\.webp"/);
+		assert.match(hero, /<iframe\b[^>]*src="\/video\/player"/);
+		assert.match(hero, /Watch the video[\s\S]*1:00/);
+		assert.equal(hero.match(/<(video|iframe|figure|img|svg)\b/g)?.length, 3, 'the cover, its play icon and the frame');
+		const page = file('video/player.html');
+		assert.match(page, /<video controls autoplay playsinline poster="\/video\/pitch-2-cover\.webp" src="\/video\/pitch-4\.mp4"/);
+		assert.match(page, /<meta name="robots" content="noindex">/);
+		for (const rel of ['video/pitch-2-cover.webp', 'video/pitch-4.mp4']) assert.ok(existsSync(join(BUILD, rel)), rel);
 	});
 
-	test('every page has the family header: brand, page links, GitHub, one Sign in button and the same links in Menu', () => {
-		// The header record in docs/site.md, "Header".
-		const GITHUB = 'https://github.com/more-than-code/bot-control-plane';
-		const SIGN_IN = 'https://console.deploybot.dev/signin';
-		const links = (html: string) => [...html.matchAll(/<a\b[^>]*?\bhref="([^"]*)"/g)].map((m) => m[1] ?? '');
+	test('the footer of every page lists the two sister products, and no page of the site loads the old player address', () => {
 		assert.equal(pages.length, 13);
 		for (const f of pages) {
-			const zh = f.rel.match(/^zh-(cn|tw)/)?.[0];
-			const home = zh ? `/${zh}` : '/';
-			const nav = zh ? [`/${zh}#region-title`, `/${zh}/install`] : ['/docs'];
-			const header = f.text.slice(f.text.indexOf('<header'), f.text.indexOf('</header>')).replace(/<!--[\s\S]*?-->/g, '');
-			const switchStart = header.indexOf('<details data-slot="language-links"');
-			const switchEnd = header.indexOf('</details>', switchStart) + '</details>'.length;
-			assert.ok(switchStart > 0, `${f.rel}: language switch`);
-			const menuStart = header.indexOf('<details', switchEnd);
-			assert.ok(menuStart > 0, `${f.rel}: menu`);
-			assert.deepEqual(links(header.slice(0, switchStart)), [home, ...nav, GITHUB], f.rel);
-			assert.deepEqual(links(header.slice(switchEnd, menuStart)), [SIGN_IN], f.rel);
-			const languages = links(header.slice(switchStart, switchEnd));
-			assert.equal(languages.length, 3, f.rel);
-			assert.deepEqual(links(header.slice(menuStart)), [...nav, GITHUB, ...languages], f.rel);
-			assert.match(header, new RegExp(`<a[^>]*href="${home}"[^>]*aria-label="Deploybot"`), f.rel);
-			const github = [...header.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter((m) => m[1]?.includes(`href="${GITHUB}"`));
-			assert.equal(github.length, 2, f.rel);
-			for (const [, attrs = '', inner = ''] of github) {
-				assert.match(attrs, /aria-label="Deploybot on GitHub"/, f.rel);
-				assert.match(inner, /<svg[^>]*aria-hidden="true"[\s\S]*<\/svg>\s*GitHub$/, f.rel);
-			}
-			assert.equal(header.match(/[\s\"]bg-primary\s/g)?.length, 1, `${f.rel}: one button`);
+			const footer = f.text.slice(f.text.indexOf('<footer'));
+			for (const href of ['https://defectdrainer.com/', 'https://skillforgecloud.com/']) assert.ok(footer.includes(`href="${href}"`), `${f.rel}: ${href}`);
+			assert.equal(f.text.includes('/video/player/'), false, f.rel);
 		}
 	});
 
@@ -173,7 +137,7 @@ describe('built site guard', () => {
 				'  X-Frame-Options: DENY',
 				'  Referrer-Policy: no-referrer',
 				'',
-				'/video/player/',
+				'/video/player',
 				'  ! X-Frame-Options',
 				'  X-Frame-Options: SAMEORIGIN',
 				'',

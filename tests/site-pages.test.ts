@@ -81,11 +81,14 @@ function text(html: string): string {
 		.trim();
 }
 
+/** What +layout.server.ts gives the layout. */
+const DATA = { updated: '2026-12-05' };
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout, no endpoints or server loads', () => {
+	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoint is the video\'s page and the only server load the Updated date', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
+			'src/routes/+layout.server.ts',
 			'src/routes/+layout.svelte',
 			'src/routes/+layout.ts',
 			'src/routes/+page.svelte',
@@ -95,6 +98,7 @@ describe('site pages', () => {
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
 			'src/routes/privacy/+page.svelte',
 			'src/routes/terms/+page.svelte',
+			'src/routes/video/player/+server.ts',
 			'src/routes/zh-cn/+page.svelte',
 			'src/routes/zh-cn/install/+page.svelte',
 			'src/routes/zh-cn/security/+page.svelte',
@@ -138,7 +142,7 @@ describe('site pages', () => {
 
 	test('the 404 renders inside the site layout (header with Sign in, footer)', () => {
 		const children = createRawSnippet(() => ({ render: () => render(NotFoundPage).body }));
-		const { body } = render(SiteLayout, { props: { children } });
+		const { body } = render(SiteLayout, { props: { children, data: DATA } });
 		for (const tag of ['<header', '<main', '<footer']) assert.ok(body.includes(tag), tag);
 		assert.ok(body.includes('Page not found'));
 	});
@@ -237,22 +241,21 @@ describe('site pages', () => {
 	});
 
 	test('the layout in Chinese: its own home, header, footer and date', () => {
-		const layout = (data: object) => render(SiteLayout, { props: { children: child(), data } }).body;
+		const layout = (data: object) => render(SiteLayout, { props: { children: child(), data: { ...DATA, ...data } } }).body;
 		const cn = layout({ lang: 'zh-cn' });
 		for (const href of [ZH_CN_PATH, ZH_CN_INSTALL_PATH, ZH_TW_PATH, '/', SIGN_IN_URL, '/privacy', '/terms']) assert.ok(hrefs(cn).includes(href), href);
-		assert.match(cn, /更新于 <time datetime="[\d-]{10}">\d{4}年\d{1,2}月\d{1,2}日<\/time>/);
+		assert.match(cn, /更新于&nbsp;<time datetime="2026-12-05"[^>]*>2026年12月5日<\/time>/);
 		const tw = layout({ lang: 'zh-tw', kind: 'install' });
 		for (const href of [ZH_TW_PATH, ZH_TW_INSTALL_PATH, ZH_CN_INSTALL_PATH, '/']) assert.ok(hrefs(tw).includes(href), href);
-		assert.match(tw, /更新於 <time datetime="[\d-]{10}">\d{4}年\d{1,2}月\d{1,2}日<\/time>/);
+		assert.match(tw, /更新於&nbsp;<time datetime="2026-12-05"[^>]*>2026年12月5日<\/time>/);
 	});
 
 	test('the header has the kit language switch: every language as a link, the current one marked and pointing at this page', () => {
 		const links = (path: string) => {
-			const body = render(SiteLayout, { props: { children: child(), data: load({ url: new URL(path, SITE_URL) }) } }).body;
-			assert.equal(body.match(/data-slot="language-links"/g)?.length, 1, path);
-			const list = body.slice(body.indexOf('data-slot="language-links"'), body.indexOf('</details>'));
-			return [...list.matchAll(/<a\b([^>]*)>([^]*?)<\/a>/g)].map(([, attrs, inner]) => {
-				const attr = (name: string) => attrs.match(new RegExp(`(?:^| )${name}="([^"]*)"`))?.[1];
+			const body = render(SiteLayout, { props: { children: child(), data: load({ url: new URL(path, SITE_URL), data: DATA }) } }).body;
+			const list = [...body.matchAll(/<a\b([^>]*data-site-language="row"[^>]*)>([^]*?)<\/a>/g)];
+			return list.map(([, attrs = '', inner = '']) => {
+				const attr = (name: string) => attrs.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1];
 				assert.equal(attr('hreflang'), attr('lang'));
 				return `${attr('lang')} ${attr('href')} ${text(inner)}${attr('aria-current') ? ' *' : ''}`;
 			});
@@ -294,7 +297,7 @@ describe('site pages', () => {
 	});
 
 	test('the site layout has header, main and footer with the sign-in and footer links', () => {
-		const { body } = render(SiteLayout, { props: { children: child() } });
+		const { body } = render(SiteLayout, { props: { children: child(), data: DATA } });
 		for (const tag of ['<header', '<main', '<footer']) assert.ok(body.includes(tag), tag);
 		assert.ok(body.includes('<p>child</p>'));
 		const links = hrefs(body);
@@ -302,8 +305,8 @@ describe('site pages', () => {
 			assert.ok(links.includes(href), href);
 		}
 		assert.ok(body.includes('/brand/lockup-light.svg') && body.includes('/brand/lockup-dark.svg'));
-		// The header's entries are checked on every built page by tests/guard.build.ts. Footer: the Updated date from git history.
-		assert.match(body, /Updated <time datetime="\d{4}-\d{2}-\d{2}">\d{1,2} [A-Z][a-z]{2} \d{4}<\/time>/);
+		// The header's and footer's entries are checked on every built page by site-check ("frame" in site-check.config.mjs).
+		assert.match(body, /Updated&nbsp;<time datetime="2026-12-05"[^>]*>5 Dec 2026<\/time>/);
 	});
 
 	test('sign-in links go to the console by absolute URL, from the one constant', () => {
@@ -311,7 +314,7 @@ describe('site pages', () => {
 		assert.equal(SIGN_IN_URL, 'https://console.deploybot.dev/signin');
 		assert.equal(SITE_URL, 'https://deploybot.dev');
 		assert.equal(SUPPORT_EMAIL, 'support@deploybot.dev');
-		const layout = render(SiteLayout, { props: { children: child() } }).body;
+		const layout = render(SiteLayout, { props: { children: child(), data: DATA } }).body;
 		const pages = [AboutPage, DocsPage, PrivacyPage, TermsPage].map((page) => render(page).body);
 		assert.equal(hrefs(layout).filter((href) => href === SIGN_IN_URL).length, 1);
 		assert.equal(hrefs(pages[0] ?? '').includes(SIGN_IN_URL), false, 'the header has it; Get started goes to Docs');
@@ -338,11 +341,11 @@ describe('site pages', () => {
 		}
 	});
 
-	test('pages import only site and legal modules and the kit language switch, and use no {@html}', () => {
+	test('pages import only site and legal modules and the kit\'s shared frame, and use no {@html}', () => {
 		const allowed = (spec: string) =>
 			spec === 'svelte' ||
 			spec === '../app.css' ||
-			spec === '@more-than-code/product-kit-web/i18n' ||
+			/^@more-than-code\/product-kit-site(\/(player|updated))?$/.test(spec) ||
 			/^@lucide\/svelte\/icons\/[a-z0-9-]+$/.test(spec) ||
 			spec.startsWith('$lib/site/') ||
 			spec.startsWith('$lib/legal/') ||
