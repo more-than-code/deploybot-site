@@ -72,7 +72,7 @@
 	const tiles = 'mt-4 grid max-sm:divide-y max-sm:rounded-lg max-sm:border sm:grid-cols-2 sm:gap-3 lg:grid-cols-3';
 	const tileRow = 'min-w-0 px-4 py-3 sm:bg-card sm:rounded-lg sm:border sm:py-4';
 	const cell = 'py-1.5 pr-2 align-top last:pr-0 sm:pr-4';
-	// No script on the site, so a click selects the whole line (select-all) instead of a copy button.
+	// The site has no copy script, so a click selects the whole line (select-all) instead of a copy button.
 	const codeBlock = 'bg-muted mt-3 rounded-lg px-3 py-2.5 font-mono text-sm wrap-anywhere whitespace-pre-wrap select-all';
 
 	// What an agent may touch. The five things, their order and their icons are the ones Product Kit's approval pages

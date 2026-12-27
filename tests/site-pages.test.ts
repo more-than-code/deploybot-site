@@ -86,13 +86,14 @@ const DATA = { updated: '2026-12-05' };
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoint is the video\'s page and the only server load the Updated date', () => {
+	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoints are the video\'s page and the docs navigation\'s script, and the only server load the Updated date', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.server.ts',
 			'src/routes/+layout.svelte',
 			'src/routes/+layout.ts',
 			'src/routes/+page.svelte',
 			'src/routes/404/+page.svelte',
+			'src/routes/docs-nav.js/+server.ts',
 			'src/routes/docs/+page.svelte',
 			'src/routes/docs/security/+page.svelte',
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
@@ -108,7 +109,7 @@ describe('site pages', () => {
 		]);
 	});
 
-	test('every page is prerendered with no client JavaScript and no trailing slash', () => {
+	test('every page is prerendered, with no Svelte in the browser and no trailing slash', () => {
 		const layout = read('src/routes/+layout.ts');
 		assert.match(layout, /^export const prerender = true;$/m);
 		assert.match(layout, /^export const csr = false;$/m);
@@ -369,7 +370,7 @@ describe('site pages', () => {
 		const allowed = (spec: string) =>
 			spec === 'svelte' ||
 			spec === '../app.css' ||
-			/^@more-than-code\/product-kit-site(\/(player|updated))?$/.test(spec) ||
+			/^@more-than-code\/product-kit-site(\/(docs-nav|player|updated))?$/.test(spec) ||
 			/^@lucide\/svelte\/icons\/[a-z0-9-]+$/.test(spec) ||
 			spec.startsWith('$lib/site/') ||
 			spec.startsWith('$lib/legal/') ||
