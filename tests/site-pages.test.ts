@@ -244,10 +244,10 @@ describe('site pages', () => {
 		const layout = (data: object) => render(SiteLayout, { props: { children: child(), data: { ...DATA, ...data } } }).body;
 		const cn = layout({ lang: 'zh-cn' });
 		for (const href of [ZH_CN_PATH, ZH_CN_INSTALL_PATH, ZH_TW_PATH, '/', SIGN_IN_URL, '/privacy', '/terms']) assert.ok(hrefs(cn).includes(href), href);
-		assert.match(cn, /更新于&nbsp;<time datetime="2026-12-05"[^>]*>2026年12月5日<\/time>/);
+		assert.match(cn, /更新于\u00a0<time datetime="2026-12-05"[^>]*>2026年12月5日<\/time>/);
 		const tw = layout({ lang: 'zh-tw', kind: 'install' });
 		for (const href of [ZH_TW_PATH, ZH_TW_INSTALL_PATH, ZH_CN_INSTALL_PATH, '/']) assert.ok(hrefs(tw).includes(href), href);
-		assert.match(tw, /更新於&nbsp;<time datetime="2026-12-05"[^>]*>2026年12月5日<\/time>/);
+		assert.match(tw, /更新於\u00a0<time datetime="2026-12-05"[^>]*>2026年12月5日<\/time>/);
 	});
 
 	test('the header has the kit language switch: every language as a link, the current one marked and pointing at this page', () => {
@@ -306,7 +306,7 @@ describe('site pages', () => {
 		}
 		assert.ok(body.includes('/brand/lockup-light.svg') && body.includes('/brand/lockup-dark.svg'));
 		// The header's and footer's entries are checked on every built page by site-check ("frame" in site-check.config.mjs).
-		assert.match(body, /Updated&nbsp;<time datetime="2026-12-05"[^>]*>5 Dec 2026<\/time>/);
+		assert.match(body, /Updated\u00a0<time datetime="2026-12-05"[^>]*>5 Dec 2026<\/time>/);
 	});
 
 	test('sign-in links go to the console by absolute URL, from the one constant', () => {
