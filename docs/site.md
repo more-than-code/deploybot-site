@@ -102,6 +102,8 @@ no motion.
 - "What your agent can touch" uses the five things, the order and the icons of Product Kit's approval pages (`ApprovalTouches`:
   access key, host files page, programs play mark, secrets padlock, data database). None of the five means anything else on the
   page. Whether an agent "Can do" it or "Asks you" is a claim: check it against `static/llms.txt` after each server release.
+- "Connect your agent" is complete on the page: each way has the text to copy and what to do with it. It names no program that
+  no release ships (`deploybot login`) and leaves the MCP README to Full docs (Joe, 2026-12-27; DD 0x5o).
 - A state is a shape, a colour and a word together (tick, hand, dashed ring), never a colour alone.
 - Check a change with the words hidden (`* { color: transparent !important }`): the parts must still tell themselves apart.
 

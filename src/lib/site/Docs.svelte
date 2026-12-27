@@ -194,13 +194,9 @@
 			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
 		</div>
 		<div class={tile}>
-			<h3 class={h3}>Add the MCP server yourself</h3>
-			<p class="mt-1">
-				It uses Streamable HTTP, and you sign in with your browser. Without a browser, use
-				<code class="font-mono text-sm">deploybot login</code>.
-			</p>
+			<h3 class={h3}>Add it yourself</h3>
+			<p class="mt-1">In your agent's settings, add a custom connector (MCP server) with this address. Then sign in with your browser.</p>
 			<pre class={codeBlock}><code>{MCP_URL}</code></pre>
-			<p class="mt-3">{@render external(MCP_GUIDE_URL, 'MCP setup and tool reference')}</p>
 		</div>
 	</div>
 </section>
