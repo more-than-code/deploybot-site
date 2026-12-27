@@ -5,12 +5,13 @@ export const csr = false;
 export const trailingSlash = 'never';
 
 /**
- * lang: the header, footer and language links to show. guide: the page is an install
- * guide, so a language link goes to the other language's guide, not its overview. path: this page, for the
+ * lang: the header, footer and language links to show. kind: the page is an install
+ * guide or the security page, so a language link goes to that page in the other language, not its overview. path: this page, for the
  * current language's own link; the 404 is served at any URL, so it has none.
  */
 export const load = ({ url }: { url: URL }) => {
 	const [, first, second] = url.pathname.split('/');
 	const lang = first === 'zh-cn' || first === 'zh-tw' ? first : 'en';
-	return { lang, guide: lang !== 'en' && second === 'install', path: url.pathname === '/404' ? undefined : url.pathname } as const;
+	const kind = second === 'security' ? 'security' : lang !== 'en' && second === 'install' ? 'install' : undefined;
+	return { lang, kind, path: url.pathname === '/404' ? undefined : url.pathname } as const;
 };

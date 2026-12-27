@@ -12,13 +12,16 @@ import SiteLayout from '../src/routes/+layout.svelte';
 import { load } from '../src/routes/+layout.ts';
 import AboutPage from '../src/routes/+page.svelte';
 import DocsPage from '../src/routes/docs/+page.svelte';
+import SecurityPage from '../src/routes/docs/security/+page.svelte';
 import GuidePage from '../src/routes/guides/defect-drainer-worker/+page.svelte';
 import PrivacyPage from '../src/routes/privacy/+page.svelte';
 import TermsPage from '../src/routes/terms/+page.svelte';
 import ZhCnPage from '../src/routes/zh-cn/+page.svelte';
 import ZhCnInstallPage from '../src/routes/zh-cn/install/+page.svelte';
+import ZhCnSecurityPage from '../src/routes/zh-cn/security/+page.svelte';
 import ZhTwPage from '../src/routes/zh-tw/+page.svelte';
 import ZhTwInstallPage from '../src/routes/zh-tw/install/+page.svelte';
+import ZhTwSecurityPage from '../src/routes/zh-tw/security/+page.svelte';
 import NotFoundPage from '../src/routes/404/+page.svelte';
 import SiteError from '../src/lib/site/SiteError.svelte';
 import { LAST_UPDATED } from '../src/lib/legal/last-updated.ts';
@@ -81,20 +84,23 @@ function text(html: string): string {
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, /docs, the worker guide, /privacy, /terms, the four Chinese pages and /404, one layout, no endpoints or server loads', () => {
+	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout, no endpoints or server loads', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.svelte',
 			'src/routes/+layout.ts',
 			'src/routes/+page.svelte',
 			'src/routes/404/+page.svelte',
 			'src/routes/docs/+page.svelte',
+			'src/routes/docs/security/+page.svelte',
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
 			'src/routes/privacy/+page.svelte',
 			'src/routes/terms/+page.svelte',
 			'src/routes/zh-cn/+page.svelte',
 			'src/routes/zh-cn/install/+page.svelte',
+			'src/routes/zh-cn/security/+page.svelte',
 			'src/routes/zh-tw/+page.svelte',
-			'src/routes/zh-tw/install/+page.svelte'
+			'src/routes/zh-tw/install/+page.svelte',
+			'src/routes/zh-tw/security/+page.svelte'
 		]);
 	});
 
@@ -140,6 +146,7 @@ describe('site pages', () => {
 	test('page titles are exact', () => {
 		assert.equal(title(render(AboutPage).head), 'Deploybot: Let AI run your servers, without the keys');
 		assert.equal(title(render(DocsPage).head), 'Docs · Deploybot');
+		assert.equal(title(render(SecurityPage).head), 'Security layers and getting back in · Deploybot');
 		assert.equal(title(render(GuidePage).head), 'Run a Defect Drainer worker on a Deploybot host · Deploybot');
 		assert.equal(title(render(PrivacyPage).head), 'Privacy Policy · Deploybot');
 		assert.equal(title(render(TermsPage).head), 'Terms of Service · Deploybot');
@@ -225,8 +232,8 @@ describe('site pages', () => {
 	test('the Traditional pages have no Simplified characters, and the Simplified pages no Traditional ones', () => {
 		const simplified = /[这们个来时说对会过还没让为务运镜装载验权证页册码启标签识单网户账号]/;
 		const traditional = /[這們個來時說對會過還沒讓為務運鏡裝載驗權證頁碼啟標籤識單網戶帳號]/;
-		for (const page of [ZhTwPage, ZhTwInstallPage]) assert.equal(text(render(page).body).match(simplified)?.[0], undefined);
-		for (const page of [ZhCnPage, ZhCnInstallPage]) assert.equal(text(render(page).body).match(traditional)?.[0], undefined);
+		for (const page of [ZhTwPage, ZhTwInstallPage, ZhTwSecurityPage]) assert.equal(text(render(page).body).match(simplified)?.[0], undefined);
+		for (const page of [ZhCnPage, ZhCnInstallPage, ZhCnSecurityPage]) assert.equal(text(render(page).body).match(traditional)?.[0], undefined);
 	});
 
 	test('the layout in Chinese: its own home, header, footer and date', () => {
@@ -234,7 +241,7 @@ describe('site pages', () => {
 		const cn = layout({ lang: 'zh-cn' });
 		for (const href of [ZH_CN_PATH, ZH_CN_INSTALL_PATH, ZH_TW_PATH, '/', SIGN_IN_URL, '/privacy', '/terms']) assert.ok(hrefs(cn).includes(href), href);
 		assert.match(cn, /更新于 <time datetime="[\d-]{10}">\d{4}年\d{1,2}月\d{1,2}日<\/time>/);
-		const tw = layout({ lang: 'zh-tw', guide: true });
+		const tw = layout({ lang: 'zh-tw', kind: 'install' });
 		for (const href of [ZH_TW_PATH, ZH_TW_INSTALL_PATH, ZH_CN_INSTALL_PATH, '/']) assert.ok(hrefs(tw).includes(href), href);
 		assert.match(tw, /更新於 <time datetime="[\d-]{10}">\d{4}年\d{1,2}月\d{1,2}日<\/time>/);
 	});
@@ -256,10 +263,12 @@ describe('site pages', () => {
 		assert.deepEqual(links('/404'), ['en / English *', 'zh-CN /zh-cn 简体中文', 'zh-TW /zh-tw 繁體中文']);
 		assert.deepEqual(links('/zh-cn'), ['en / English', 'zh-CN /zh-cn 简体中文 *', 'zh-TW /zh-tw 繁體中文']);
 		assert.deepEqual(links('/zh-tw/install'), ['en / English', 'zh-CN /zh-cn/install 简体中文', 'zh-TW /zh-tw/install 繁體中文 *']);
+		assert.deepEqual(links('/docs/security'), ['en /docs/security English *', 'zh-CN /zh-cn/security 简体中文', 'zh-TW /zh-tw/security 繁體中文']);
+		assert.deepEqual(links('/zh-cn/security'), ['en /docs/security English', 'zh-CN /zh-cn/security 简体中文 *', 'zh-TW /zh-tw/security 繁體中文']);
 	});
 
 	test('each page has one h1 and the legal pages carry LAST_UPDATED', () => {
-		for (const page of [AboutPage, DocsPage, PrivacyPage, TermsPage]) {
+		for (const page of [AboutPage, DocsPage, SecurityPage, PrivacyPage, TermsPage]) {
 			assert.equal(render(page).body.match(/<h1\b/g)?.length, 1);
 		}
 		assert.match(LAST_UPDATED, /^\d{1,2} [A-Z][a-z]+ \d{4}$/);

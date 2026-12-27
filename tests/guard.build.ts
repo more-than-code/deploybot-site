@@ -61,7 +61,7 @@ describe('built site guard', () => {
 	});
 
 	test('sign-in links go to the console by absolute URL', () => {
-		for (const rel of ['index.html', 'docs.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', 'zh-cn.html', 'zh-cn/install.html', 'zh-tw.html', 'zh-tw/install.html', '404.html']) {
+		for (const rel of ['index.html', 'docs.html', 'docs/security.html', 'guides/defect-drainer-worker.html', 'privacy.html', 'terms.html', 'zh-cn.html', 'zh-cn/install.html', 'zh-cn/security.html', 'zh-tw.html', 'zh-tw/install.html', 'zh-tw/security.html', '404.html']) {
 			const html = file(rel);
 			assert.ok(html.includes('href="https://console.deploybot.dev/signin"'), rel);
 			assert.equal(html.includes('href="/signin"'), false, rel);
@@ -110,7 +110,7 @@ describe('built site guard', () => {
 		const GITHUB = 'https://github.com/more-than-code/bot-control-plane';
 		const SIGN_IN = 'https://console.deploybot.dev/signin';
 		const links = (html: string) => [...html.matchAll(/<a\b[^>]*?\bhref="([^"]*)"/g)].map((m) => m[1] ?? '');
-		assert.equal(pages.length, 10);
+		assert.equal(pages.length, 13);
 		for (const f of pages) {
 			const zh = f.rel.match(/^zh-(cn|tw)/)?.[0];
 			const home = zh ? `/${zh}` : '/';

@@ -5,10 +5,10 @@
 	import type { Snippet } from 'svelte';
 	import { LanguageLinks } from '@more-than-code/product-kit-web/i18n';
 	import GitHubIcon from '$lib/site/GitHubIcon.svelte';
-	import { APP_REPO_URL, DOCS_PATH, DD_WORKER_GUIDE_PATH, GITHUB_URL, SIGN_IN_URL, SUPPORT_EMAIL, ZH_CN_INSTALL_PATH, ZH_CN_PATH, ZH_TW_INSTALL_PATH, ZH_TW_PATH } from '$lib/site/links';
+	import { APP_REPO_URL, DOCS_PATH, DD_WORKER_GUIDE_PATH, GITHUB_URL, SECURITY_PATH, SIGN_IN_URL, SUPPORT_EMAIL, ZH_CN_INSTALL_PATH, ZH_CN_PATH, ZH_CN_SECURITY_PATH, ZH_TW_INSTALL_PATH, ZH_TW_PATH, ZH_TW_SECURITY_PATH } from '$lib/site/links';
 	import { SITE_UPDATED } from '$lib/site/updated';
 
-	let { children, data }: { children: Snippet; data?: { lang?: 'en' | 'zh-cn' | 'zh-tw'; guide?: boolean; path?: string } } = $props();
+	let { children, data }: { children: Snippet; data?: { lang?: 'en' | 'zh-cn' | 'zh-tw'; kind?: 'install' | 'security'; path?: string } } = $props();
 
 	const lang = $derived(data?.lang ?? 'en');
 	const updatedText = $derived(
@@ -32,6 +32,7 @@
 		github: 'Deploybot on GitHub',
 		signIn: 'Sign in',
 		docs: 'Docs',
+		security: { text: 'Security', href: SECURITY_PATH },
 		llms: 'llms.txt (guide for AI agents)',
 		worker: 'Guide: Defect Drainer worker',
 		privacy: 'Privacy',
@@ -54,6 +55,7 @@
 		github: 'Deploybot on GitHub',
 		signIn: '登录',
 		docs: '文档（英文）',
+		security: { text: '安全', href: ZH_CN_SECURITY_PATH },
 		llms: 'llms.txt（给 AI agent 的指南，英文）',
 		worker: 'Defect Drainer worker 指南（英文）',
 		privacy: '隐私政策（英文）',
@@ -76,6 +78,7 @@
 		github: 'Deploybot on GitHub',
 		signIn: '登入',
 		docs: '文件（英文）',
+		security: { text: '安全', href: ZH_TW_SECURITY_PATH },
 		llms: 'llms.txt（給 AI agent 的指南，英文）',
 		worker: 'Defect Drainer worker 指南（英文）',
 		privacy: '隱私權政策（英文）',
@@ -88,9 +91,9 @@
 	// This page in each language, or the nearest page that language has; the current language is this page itself.
 	const languages = $derived(
 		[
-			{ id: tags.en, label: 'English', href: '/' },
-			{ id: tags['zh-cn'], label: '简体中文', href: data?.guide ? ZH_CN_INSTALL_PATH : ZH_CN_PATH },
-			{ id: tags['zh-tw'], label: '繁體中文', href: data?.guide ? ZH_TW_INSTALL_PATH : ZH_TW_PATH }
+			{ id: tags.en, label: 'English', href: data?.kind === 'security' ? SECURITY_PATH : '/' },
+			{ id: tags['zh-cn'], label: '简体中文', href: { install: ZH_CN_INSTALL_PATH, security: ZH_CN_SECURITY_PATH, none: ZH_CN_PATH }[data?.kind ?? 'none'] },
+			{ id: tags['zh-tw'], label: '繁體中文', href: { install: ZH_TW_INSTALL_PATH, security: ZH_TW_SECURITY_PATH, none: ZH_TW_PATH }[data?.kind ?? 'none'] }
 		].map((l) => (l.id === tags[lang] ? { ...l, href: data?.path ?? l.href } : l))
 	);
 
@@ -166,6 +169,7 @@
 	<footer class="text-muted-foreground mx-auto w-[calc(100%-2rem)] max-w-[62rem] border-t py-6 text-sm">
 		<nav class="flex flex-wrap gap-x-5 gap-y-2 max-[641px]:gap-y-0" aria-label={t.site}>
 			<a class={link} href={DOCS_PATH}>{t.docs}</a>
+			<a class={link} href={t.security.href}>{t.security.text}</a>
 			<a class={link} href="/llms.txt">{t.llms}</a>
 			<a class={link} href={DD_WORKER_GUIDE_PATH}>{t.worker}</a>
 			<a class={link} href="/privacy">{t.privacy}</a>
