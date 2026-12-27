@@ -32,7 +32,7 @@ Hosted service: console at https://console.deploybot.dev, MCP server at https://
 
 ## Connect an MCP client
 
-- [MCP server README](https://github.com/more-than-code/bot-control-plane/blob/main/mcp/README.md): the full tool reference, the OAuth sign-in, and `deploybot login` for clients without a browser.
+- [MCP server README](https://github.com/more-than-code/bot-control-plane/blob/main/mcp/README.md): the full tool reference and the OAuth sign-in, which the user finishes in a browser.
 - Claude Code example: `claude mcp add --transport http deploybot https://mcp.deploybot.dev/mcp`.
 - Any other client with Streamable HTTP and OAuth connects natively, with no `mcp-remote` wrapper. In a JSON config (`mcpServers`, or `servers` in some clients):
 
@@ -94,7 +94,7 @@ Hosted service: console at https://console.deploybot.dev, MCP server at https://
 - Databases: Scheduled backups (Postgres 17 or 18, encrypted, to your own S3 bucket); Weekly restore tests; Restore (with a safety copy first); Move (to another host or a newer Postgres, with a rehearsal).
 - Visibility: Host metrics (with history); Processes and services (running and discovered); Health history (per service); Live logs (redacted, capped at 10 MB × 3 by default).
 - Teams: Organizations (own the hosts, with owner, admin and member roles); Project roles (owner, admin and viewer); Per-entry rights (run, stop, restart or deploy, for a role or a user); Host access per project (metrics or deploy, set by org admins); Invite links (expire, single-use by default); Host approval (a new host waits for an org admin to approve it from a link).
-- For AI agents: MCP server with OAuth; deploybot login (for clients without a browser); llms.txt (this file); whats_new (recent changes, as an MCP tool).
+- For AI agents: MCP server with OAuth; llms.txt (this file); whats_new (recent changes, as an MCP tool).
 - Upkeep: What's new page (in the console's account menu); Agent update notice (when a newer bot-agent release exists).
 
 ## Components

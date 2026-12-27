@@ -72,7 +72,7 @@
 	const tiles = 'mt-4 grid max-sm:divide-y max-sm:rounded-lg max-sm:border sm:grid-cols-2 sm:gap-3 lg:grid-cols-3';
 	const tileRow = 'min-w-0 px-4 py-3 sm:bg-card sm:rounded-lg sm:border sm:py-4';
 	const cell = 'py-1.5 pr-2 align-top last:pr-0 sm:pr-4';
-	// No script on the site, so a click selects the whole line (select-all) instead of a copy button.
+	// The site has no copy script, so a click selects the whole line (select-all) instead of a copy button.
 	const codeBlock = 'bg-muted mt-3 rounded-lg px-3 py-2.5 font-mono text-sm wrap-anywhere whitespace-pre-wrap select-all';
 
 	// What an agent may touch. The five things, their order and their icons are the ones Product Kit's approval pages
@@ -194,13 +194,9 @@
 			<pre class={codeBlock}><code>{LLMS_PROMPT}</code></pre>
 		</div>
 		<div class={tile}>
-			<h3 class={h3}>Add the MCP server yourself</h3>
-			<p class="mt-1">
-				It uses Streamable HTTP, and you sign in with your browser. Without a browser, use
-				<code class="font-mono text-sm">deploybot login</code>.
-			</p>
+			<h3 class={h3}>Add it yourself</h3>
+			<p class="mt-1">In your agent's settings, add a custom connector (MCP server) with this address. Then sign in with your browser.</p>
 			<pre class={codeBlock}><code>{MCP_URL}</code></pre>
-			<p class="mt-3">{@render external(MCP_GUIDE_URL, 'MCP setup and tool reference')}</p>
 		</div>
 	</div>
 </section>

@@ -19,7 +19,6 @@
 	// docs/install.md is the authority: the commands and the lines they print are copied from it (release
 	// v0.2.24), and this page covers the usual images-only host. The registry facts come from each vendor's
 	// own docs on the date in CHECKED; recheck them when you change that date.
-	import { WayBack } from '@more-than-code/product-kit-site';
 	import { COPY, ENROL, GUIDE_PROSE, INSTALL, REACH, STATUS, UPGRADE, VERIFY } from './install-zh';
 	import { INSTALL_GUIDE_URL, INSTALL_PROMPT_CN, LLMS_PROMPT_CN, MCP_URL, RELEASES_URL, SIGN_IN_URL, ZH_CN_PATH } from './links';
 
@@ -51,7 +50,6 @@ docker push <仓库地址>/<命名空间>/nginx:1.29-alpine`;
 	];
 </script>
 
-<WayBack href={ZH_CN_PATH} label="Deploybot 首页" navLabel="返回" />
 <article class={GUIDE_PROSE}>
 	<h1 class="text-3xl leading-snug font-semibold tracking-tight">安装指南：在中国大陆的服务器上使用 Deploybot</h1>
 	<p>

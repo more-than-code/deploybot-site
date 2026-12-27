@@ -2,7 +2,7 @@
 	// The site layout: Product Kit's shared header and footer (docs/site.md, "Frame") with this site's links and words.
 	import '../app.css';
 	import type { Snippet } from 'svelte';
-	import { SiteFooter, SiteHeader } from '@more-than-code/product-kit-site';
+	import { SiteFooter, SiteHeader, type SiteHeaderLink } from '@more-than-code/product-kit-site';
 	import {
 		APP_REPO_URL,
 		DEFECT_DRAINER_URL,
@@ -32,7 +32,7 @@
 		home: '/',
 		skip: 'Skip to content',
 		header: { main: 'Main', menu: 'Menu', language: 'Language' },
-		nav: [{ label: 'Docs', href: DOCS_PATH }],
+		nav: [{ label: 'Docs', href: DOCS_PATH, icon: 'docs' }] as SiteHeaderLink[],
 		signIn: 'Sign in',
 		footer: {
 			site: 'Site',
@@ -56,8 +56,8 @@
 		skip: '跳到正文',
 		header: { main: '主导航', menu: '菜单', language: '语言' },
 		nav: [
-			{ label: '在中国大陆使用', href: `${ZH_CN_PATH}#region-title` },
-			{ label: '安装指南', href: ZH_CN_INSTALL_PATH }
+			{ label: '在中国大陆使用', href: `${ZH_CN_PATH}#region-title`, icon: 'region' },
+			{ label: '安装指南', href: ZH_CN_INSTALL_PATH, icon: 'install' }
 		],
 		signIn: '登录',
 		footer: {
@@ -82,8 +82,8 @@
 		skip: '跳到主要內容',
 		header: { main: '主選單', menu: '選單', language: '語言' },
 		nav: [
-			{ label: '開始之前', href: `${ZH_TW_PATH}#region-title` },
-			{ label: '安裝指南', href: ZH_TW_INSTALL_PATH }
+			{ label: '開始之前', href: `${ZH_TW_PATH}#region-title`, icon: 'region' },
+			{ label: '安裝指南', href: ZH_TW_INSTALL_PATH, icon: 'install' }
 		],
 		signIn: '登入',
 		footer: {

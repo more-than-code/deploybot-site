@@ -86,13 +86,14 @@ const DATA = { updated: '2026-12-05' };
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoint is the video\'s page and the only server load the Updated date', () => {
+	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoints are the video\'s page and the docs navigation\'s script, and the only server load the Updated date', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.server.ts',
 			'src/routes/+layout.svelte',
 			'src/routes/+layout.ts',
 			'src/routes/+page.svelte',
 			'src/routes/404/+page.svelte',
+			'src/routes/docs-nav.js/+server.ts',
 			'src/routes/docs/+page.svelte',
 			'src/routes/docs/security/+page.svelte',
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
@@ -108,7 +109,7 @@ describe('site pages', () => {
 		]);
 	});
 
-	test('every page is prerendered with no client JavaScript and no trailing slash', () => {
+	test('every page is prerendered, with no Svelte in the browser and no trailing slash', () => {
 		const layout = read('src/routes/+layout.ts');
 		assert.match(layout, /^export const prerender = true;$/m);
 		assert.match(layout, /^export const csr = false;$/m);
@@ -270,6 +271,18 @@ describe('site pages', () => {
 		assert.deepEqual(links('/zh-cn/security'), ['en /docs/security English', 'zh-CN /zh-cn/security 简体中文 *', 'zh-TW /zh-tw/security 繁體中文']);
 	});
 
+	test('every page link in the header has an icon, and Sign in has none (Joe, 2026-12-27)', () => {
+		for (const lang of ['en', 'zh-cn', 'zh-tw'] as const) {
+			const body = render(SiteLayout, { props: { children: child(), data: { ...DATA, lang } } }).body;
+			const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
+			const links = [...header.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^]*?)<\/a>/g)].map(([, href = '', inner = '']) => ({ href, icon: inner.includes('<svg') }));
+			const pages = links.filter(({ href }) => href === DOCS_PATH || /\/install$|#region-title$/.test(href));
+			assert.ok(pages.length > 0 && pages.every(({ icon }) => icon), lang);
+			const signIn = links.filter(({ href }) => href === SIGN_IN_URL);
+			assert.ok(signIn.length > 0 && signIn.every(({ icon }) => !icon), lang);
+		}
+	});
+
 	test('each page has one h1 and the legal pages carry LAST_UPDATED', () => {
 		for (const page of [AboutPage, DocsPage, SecurityPage, PrivacyPage, TermsPage]) {
 			assert.equal(render(page).body.match(/<h1\b/g)?.length, 1);
@@ -369,7 +382,7 @@ describe('site pages', () => {
 		const allowed = (spec: string) =>
 			spec === 'svelte' ||
 			spec === '../app.css' ||
-			/^@more-than-code\/product-kit-site(\/(player|updated))?$/.test(spec) ||
+			/^@more-than-code\/product-kit-site(\/(docs-nav|player|updated))?$/.test(spec) ||
 			/^@lucide\/svelte\/icons\/[a-z0-9-]+$/.test(spec) ||
 			spec.startsWith('$lib/site/') ||
 			spec.startsWith('$lib/legal/') ||
