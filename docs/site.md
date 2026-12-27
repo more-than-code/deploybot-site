@@ -165,7 +165,7 @@ built page against `frame` in `site-check.config.mjs`, so a change to a link or 
 | Part | Here |
 |---|---|
 | Brand | Deploybot, as the lockup picture, which holds the mark and the name |
-| Page links, in order | Docs. Chinese pages: their overview's "before you start" section and their install guide |
+| Page links, in order | Docs. Chinese pages: their overview's "before you start" section and their install guide. Each has the kit's icon for what it leads to (`docs`, `region`, `install`); Sign in has none (Joe, 2026-12-27; DD 2oh7) |
 | GitHub | "Deploybot on GitHub", `https://github.com/more-than-code/bot-control-plane` |
 | Languages | English, Simplified and Traditional Chinese (Joe, 2026-12-22); on phones the last row of Menu |
 | Sign in | `https://console.deploybot.dev/signin` |
@@ -175,6 +175,7 @@ built page against `frame` in `site-check.config.mjs`, so a change to a link or 
 
 Above 640 px everything is in one row, which scrolls away with the page; at 640 px and below the row is the brand, Sign in and
 Menu, and stays at the top. From 641 to 704 px the Chinese rows are set closer and a little smaller, so the logo keeps its shape.
+The page links' icons show from 800 px and in Menu; from 641 to 799 px the row has their words only.
 A new page under another page needs a `WayBack`, unless it stands in the docs navigation.
 
 ## The hero's video
