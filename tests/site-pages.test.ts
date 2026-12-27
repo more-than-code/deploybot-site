@@ -305,6 +305,14 @@ describe('site pages', () => {
 		assert.match(words, /does not show your secret values, files or logs/);
 	});
 
+	test('the Privacy Policy says that an account can store a second email address, what for and how long', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /second email address as another way to sign in, we store it too and use it only for signing in, for resetting your password and for the emails about that/);
+		assert.match(words, /remove it on the Sign-in methods page in the console/);
+		assert.match(words, /history of changes keeps a record of it until the account is deleted/);
+		assert.match(words, /tries to use an address that already has an account, we email that address to say so/);
+	});
+
 	test('the Privacy Policy says how long GoatCounter holds an IP address, and never that it keeps none', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.doesNotMatch(words, /does not keep your IP address/);

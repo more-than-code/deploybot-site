@@ -22,7 +22,10 @@
 			use only the verified primary one and do not keep the rest. We do not get your Google or GitHub password.
 			When you sign up with an email address we receive that address, the name you give and the password
 			you choose, and store only a hash of the password. We also store the language you use in the console, so that our
-			emails come in that language.
+			emails come in that language. If you add a second email address as another way to sign in, we store it
+			too and use it only for signing in, for resetting your password and for the emails about that. You can
+			remove it on the Sign-in methods page in the console. Your account's history of changes keeps a record of
+			it until the account is deleted.
 		</li>
 		<li>
 			<strong>Projects and members.</strong> The projects you create or join and who is a member of each.
@@ -92,7 +95,8 @@
 	<h2>Emails we send</h2>
 	<p>
 		We email you to confirm your address, to reset your password and when the ways to sign in to your
-		account change. If you are an owner or admin of an organization, we also email you when one of its
+		account change. If someone tries to use an address that already has an account, we email that address
+		to say so. If you are an owner or admin of an organization, we also email you when one of its
 		hosts goes offline or runs low on memory or disk. You can turn those host emails off under Email
 		notifications in the console's account menu.
 	</p>
