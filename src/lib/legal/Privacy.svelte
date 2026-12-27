@@ -21,7 +21,8 @@
 			and verified primary email address. GitHub also sends us the other email addresses on your account; we
 			use only the verified primary one and do not keep the rest. We do not get your Google or GitHub password.
 			When you sign up with an email address we receive that address, the name you give and the password
-			you choose, and store only a hash of the password.
+			you choose, and store only a hash of the password. We also store the language you use in the console, so that our
+			emails come in that language.
 		</li>
 		<li>
 			<strong>Projects and members.</strong> The projects you create or join and who is a member of each.

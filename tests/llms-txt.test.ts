@@ -42,7 +42,7 @@ test('llms.txt sends secrets through one-time console pages, never chat', () => 
 	assert.ok(instructions.includes('Call `whats_new` when a tool you expect is missing or behaves differently.'));
 });
 
-// Every tool of the latest server release, v0.2.63 (bot-control-plane mcp/server_test.go at the tag).
+// Every tool of the latest server release, v0.2.64 (bot-control-plane mcp/server_test.go at the tag).
 const RELEASED_TOOLS = [
 	'list_orgs', 'list_projects', 'list_hosts', 'list_services', 'query_metrics', 'list_processes',
 	'service_health_history', 'get_health_checks', 'host_snapshot', 'probe_service', 'list_catalog', 'run_entry',
@@ -58,7 +58,8 @@ const RELEASED_TOOLS = [
 	'list_databases', 'run_database_backup', 'request_database_setup', 'get_database_request',
 	'list_database_backups', 'run_restore_test', 'request_restore', 'request_database_move',
 	'create_org', 'create_project', 'request_removal', 'get_removal_request',
-	'request_unlock', 'get_unlock_request'
+	'request_unlock', 'get_unlock_request',
+	'request_host_approval', 'get_host_approval_request'
 ];
 
 test('llms.txt lists the released MCP tools, with env-set and route edits under plan and confirm', () => {
