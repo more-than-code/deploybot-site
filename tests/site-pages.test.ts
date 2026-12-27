@@ -286,6 +286,13 @@ describe('site pages', () => {
 		}
 	});
 
+	test('the Privacy Policy says that we look at how far people get, what we see and what we do not', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /how far people get in setting up Deploybot, so that we can help them and improve the product/);
+		assert.match(words, /the names of your organizations and projects, and the kinds of actions you took/);
+		assert.match(words, /does not show your secret values, files or logs/);
+	});
+
 	test('the Privacy Policy says how long GoatCounter holds an IP address, and never that it keeps none', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.doesNotMatch(words, /does not keep your IP address/);

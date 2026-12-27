@@ -68,6 +68,12 @@
 		<li>To run the service: sign-in, your projects, and the deploys and monitoring you ask for.</li>
 		<li>To keep the service secure.</li>
 		<li>To find and fix problems.</li>
+		<li>
+			To see how far people get in setting up Deploybot, so that we can help them and improve the
+			product. For this, the person who runs Deploybot can see which steps you have completed, how
+			many hosts, services and deploys you have, the names of your organizations and projects, and the
+			kinds of actions you took. This view does not show your secret values, files or logs.
+		</li>
 	</ul>
 
 	<h2>Emails we send</h2>
