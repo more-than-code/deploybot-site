@@ -28,7 +28,7 @@ Deploybot is a control plane for your own hosts: Raspberry Pis, mini PCs, VPSs a
 - **Visibility:** **host metrics** with history, **disk usage** per mount and what Docker uses and could reclaim, **processes and services** on each host, **health history** per service, and **live logs** with secrets redacted and capped at 10 MB × 3 by default.
 - **Problems and alerts:** a **notification bell** with problems that say what to do and resolve on their own: a host that stopped reporting, a refused registry login, a failed or rolled-back deploy, and **host resource alerts** for low memory or disk and a busy CPU, with thresholds per host. New problems that need action show on any open console page, and as **desktop notifications** if you turn them on.
 - **Teams:** **organizations** that own the hosts (owner, admin and member roles), created from the console, **project roles** (owner, admin, viewer), **per-entry rights** to run, stop, restart or deploy, **host access per project** at metrics or deploy level, **invite links** that expire, and **host approval**: a new host waits until an org admin approves it from a link.
-- **For AI agents:** an **MCP server with OAuth**, **`deploybot login`** for machines without a browser, [llms.txt](https://deploybot.dev/llms.txt), and a **`whats_new`** tool. MCP results link to the console page they concern.
+- **For AI agents:** an **MCP server with OAuth**, [llms.txt](https://deploybot.dev/llms.txt), and a **`whats_new`** tool. MCP results link to the console page they concern.
 - **Upkeep:** new releases in the bell, a **What's new** page in the console, and an **agent update notice** when a host runs an older bot-agent.
 
 ## Get started
@@ -42,7 +42,7 @@ Deploybot is a control plane for your own hosts: Raspberry Pis, mini PCs, VPSs a
    claude mcp add --transport http deploybot https://mcp.deploybot.dev/mcp
    ```
 
-   Any MCP client with Streamable HTTP and OAuth connects the same way. See the [MCP README](https://github.com/more-than-code/bot-control-plane/blob/main/mcp/README.md) for the tools and for `deploybot login` on machines without a browser.
+   Any MCP client with Streamable HTTP and OAuth connects the same way. See the [MCP README](https://github.com/more-than-code/bot-control-plane/blob/main/mcp/README.md) for the tools.
 
 AI agents can read [deploybot.dev/llms.txt](https://deploybot.dev/llms.txt) for a summary written for them.
 

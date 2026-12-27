@@ -38,7 +38,10 @@ describe('Docs page', () => {
 		const llms = readFileSync(join(root, 'static/llms.txt'), 'utf8');
 		assert.ok(llms.includes(`MCP server at ${MCP_URL}`));
 		assert.ok(llms.includes('https://deploybot.dev/docs'), 'llms.txt links to Docs');
-		assert.ok(text(agent).includes('deploybot login'));
+		// No release ships the deploybot program, so nothing here may tell a reader or an agent to run it (DD 0x5o).
+		const readme = readFileSync(join(root, 'README.md'), 'utf8');
+		for (const words of [text(body), llms, readme]) assert.ok(!words.includes('deploybot login'));
+		assert.ok(!agent.includes('mcp/README.md'), 'the MCP README is under Full docs only');
 	});
 
 	test('safety says what the landing page leaves out: plan then confirm, the root-owned list, rollback needs a health check', () => {
