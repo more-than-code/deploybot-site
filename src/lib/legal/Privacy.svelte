@@ -104,7 +104,7 @@
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and measures visits to it with Cloudflare Web
-			Analytics. Its Turnstile runs the check for robots on the console's sign-up and password reset pages.
+			Analytics. Its Turnstile runs the console's check for robots.
 		</li>
 		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the
