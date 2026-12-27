@@ -271,6 +271,18 @@ describe('site pages', () => {
 		assert.deepEqual(links('/zh-cn/security'), ['en /docs/security English', 'zh-CN /zh-cn/security 简体中文 *', 'zh-TW /zh-tw/security 繁體中文']);
 	});
 
+	test('every page link in the header has an icon, and Sign in has none (Joe, 2026-12-27)', () => {
+		for (const lang of ['en', 'zh-cn', 'zh-tw'] as const) {
+			const body = render(SiteLayout, { props: { children: child(), data: { ...DATA, lang } } }).body;
+			const header = body.slice(body.indexOf('<header'), body.indexOf('</header>'));
+			const links = [...header.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^]*?)<\/a>/g)].map(([, href = '', inner = '']) => ({ href, icon: inner.includes('<svg') }));
+			const pages = links.filter(({ href }) => href === DOCS_PATH || /\/install$|#region-title$/.test(href));
+			assert.ok(pages.length > 0 && pages.every(({ icon }) => icon), lang);
+			const signIn = links.filter(({ href }) => href === SIGN_IN_URL);
+			assert.ok(signIn.length > 0 && signIn.every(({ icon }) => !icon), lang);
+		}
+	});
+
 	test('each page has one h1 and the legal pages carry LAST_UPDATED', () => {
 		for (const page of [AboutPage, DocsPage, SecurityPage, PrivacyPage, TermsPage]) {
 			assert.equal(render(page).body.match(/<h1\b/g)?.length, 1);
