@@ -1,28 +1,44 @@
+<script lang="ts" module>
+	import type { Component } from 'svelte';
+	import BlocksIcon from '@lucide/svelte/icons/blocks';
+	import BotIcon from '@lucide/svelte/icons/bot';
+	import FlagIcon from '@lucide/svelte/icons/flag';
+	import LayoutGridIcon from '@lucide/svelte/icons/layout-grid';
+	import LibraryIcon from '@lucide/svelte/icons/library';
+	import ServerIcon from '@lucide/svelte/icons/server';
+	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
+
+	type Icon = Component<{ class?: string }>;
+	/** The page's sections: its navigation (the route page) and each heading's icon. */
+	export const contents: { id: string; label: string; icon: Icon }[] = [
+		{ id: 'start', label: 'Get started', icon: FlagIcon },
+		{ id: 'agent', label: 'Connect agent', icon: BotIcon },
+		{ id: 'safety', label: 'Safety', icon: ShieldCheckIcon },
+		{ id: 'features', label: 'Features', icon: LayoutGridIcon },
+		{ id: 'systems', label: 'Tested systems', icon: ServerIcon },
+		{ id: 'parts', label: 'Self-hosting', icon: BlocksIcon },
+		{ id: 'more', label: 'Full docs', icon: LibraryIcon }
+	];
+</script>
+
 <script lang="ts">
 	// Docs (/docs): the basics that the landing page leaves out. The full documentation stays in the repos on GitHub;
 	// this page links to it and never copies it.
 	// It is made to be understood at a glance (docs/site.md, "Docs"): a flow, an icon row or a tile before a paragraph.
-	import type { Component, Snippet } from 'svelte';
+	import type { Snippet } from 'svelte';
 	import ActivityIcon from '@lucide/svelte/icons/activity';
-	import BlocksIcon from '@lucide/svelte/icons/blocks';
-	import BotIcon from '@lucide/svelte/icons/bot';
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import CircleDashedIcon from '@lucide/svelte/icons/circle-dashed';
 	import DatabaseIcon from '@lucide/svelte/icons/database';
 	import FileTextIcon from '@lucide/svelte/icons/file-text';
-	import FlagIcon from '@lucide/svelte/icons/flag';
 	import GlobeIcon from '@lucide/svelte/icons/globe';
 	import HandIcon from '@lucide/svelte/icons/hand';
 	import HistoryIcon from '@lucide/svelte/icons/history';
 	import KeyIcon from '@lucide/svelte/icons/key';
-	import LayoutGridIcon from '@lucide/svelte/icons/layout-grid';
-	import LibraryIcon from '@lucide/svelte/icons/library';
 	import LockIcon from '@lucide/svelte/icons/lock';
 	import MonitorIcon from '@lucide/svelte/icons/monitor';
 	import RocketIcon from '@lucide/svelte/icons/rocket';
-	import ServerIcon from '@lucide/svelte/icons/server';
-	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import SlidersIcon from '@lucide/svelte/icons/sliders-horizontal';
 	import SquarePlayIcon from '@lucide/svelte/icons/square-play';
 	import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
@@ -58,17 +74,6 @@
 	const cell = 'py-1.5 pr-2 align-top last:pr-0 sm:pr-4';
 	// No script on the site, so a click selects the whole line (select-all) instead of a copy button.
 	const codeBlock = 'bg-muted mt-3 rounded-lg px-3 py-2.5 font-mono text-sm wrap-anywhere whitespace-pre-wrap select-all';
-
-	type Icon = Component<{ class?: string }>;
-	const contents: { id: string; title: string; icon: Icon }[] = [
-		{ id: 'start', title: 'Get started', icon: FlagIcon },
-		{ id: 'agent', title: 'Connect agent', icon: BotIcon },
-		{ id: 'safety', title: 'Safety', icon: ShieldCheckIcon },
-		{ id: 'features', title: 'Features', icon: LayoutGridIcon },
-		{ id: 'systems', title: 'Tested systems', icon: ServerIcon },
-		{ id: 'parts', title: 'Self-hosting', icon: BlocksIcon },
-		{ id: 'more', title: 'Full docs', icon: LibraryIcon }
-	];
 
 	// What an agent may touch. The five things, their order and their icons are the ones Product Kit's approval pages
 	// use (`ApprovalTouches`), so an icon means the same here and there: never use one of these five for anything else.
@@ -127,10 +132,13 @@
 	</h2>
 {/snippet}
 
-<!-- A number on the line that joins the steps: across from lg up, down the left side below it. -->
-{#snippet node(label: string, last: boolean)}
+<!-- A number on the line that joins the steps: down the left side, or from lg up across. -->
+{#snippet node(label: string, last: boolean, across: boolean)}
 	{#if !last}
-		<span class="bg-border absolute top-8 bottom-0 left-4 w-px -translate-x-1/2 lg:top-4 lg:right-0 lg:bottom-auto lg:left-8 lg:h-px lg:w-auto lg:translate-x-0" aria-hidden="true"></span>
+		<span
+			class={['bg-border absolute top-8 bottom-0 left-4 w-px -translate-x-1/2', across && 'lg:top-4 lg:right-0 lg:bottom-auto lg:left-8 lg:h-px lg:w-auto lg:translate-x-0']}
+			aria-hidden="true"
+		></span>
 	{/if}
 	<span class="bg-primary text-primary-foreground relative flex size-8 items-center justify-center rounded-full text-sm font-semibold" aria-hidden="true">{label}</span>
 {/snippet}
@@ -139,26 +147,18 @@
 	<p class="text-muted-foreground mt-1 flex items-center gap-1.5 text-sm"><Icon class="size-4 shrink-0" />{label}</p>
 {/snippet}
 
-<div class="pt-8 pb-6 sm:pt-12">
+<div class="pb-6">
 	<h1 class="text-4xl font-semibold tracking-tight">Docs</h1>
 	<p class="text-muted-foreground mt-3 max-w-2xl text-lg">
 		The basics to get started. The full documentation is on GitHub, next to the code.
 	</p>
-	<nav class="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" aria-label="On this page">
-		{#each contents as entry (entry.id)}
-			<a
-				class="hover:bg-muted flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-				href="#{entry.id}"><entry.icon class="text-primary size-4 shrink-0" />{entry.title}</a
-			>
-		{/each}
-	</nav>
 </div>
 
 <section id="start" class={section} aria-labelledby="start-title">
 	{@render heading('start', 'Get started')}
 	{#snippet step(n: number, title: string, Icon: Icon, place: string, words: Snippet)}
 		<li class="relative grid grid-cols-[2rem_1fr] gap-x-4 pb-6 last:pb-0 lg:block lg:pr-6 lg:pb-0">
-			{@render node(String(n), n === 4)}
+			{@render node(String(n), n === 4, true)}
 			<div class="lg:mt-3">
 				<h3 class={h3}>{title}</h3>
 				{@render where(Icon, place)}
@@ -231,21 +231,21 @@
 	</p>
 
 	<h3 class={[h3, 'mt-8']}>What a change to your apps must pass</h3>
-	<ol class="mt-4 grid lg:grid-cols-[repeat(5,1fr)_auto]" role="list">
+	<ol class="mt-4 max-w-2xl" role="list">
 		{#each gates as gate, index (gate.term)}
-			<li class="relative grid grid-cols-[2rem_1fr] gap-x-4 pb-5 lg:block lg:pr-5 lg:pb-0">
-				{@render node(String(index + 1), false)}
-				<div class="lg:mt-3">
+			<li class="relative grid grid-cols-[2rem_1fr] gap-x-4 pb-5">
+				{@render node(String(index + 1), false, false)}
+				<div class="pt-1">
 					<p class="font-semibold">{gate.term}</p>
 					<p class="text-muted-foreground mt-1">{gate.text}</p>
 				</div>
 			</li>
 		{/each}
-		<li class="grid grid-cols-[2rem_1fr] items-center gap-x-4 lg:block">
+		<li class="grid grid-cols-[2rem_1fr] items-center gap-x-4">
 			<span class="bg-success text-background flex size-8 items-center justify-center rounded-full" aria-hidden="true"
 				><CheckIcon class="size-5" /></span
 			>
-			<p class="font-semibold lg:mt-3">It runs</p>
+			<p class="font-semibold">It runs</p>
 		</li>
 	</ol>
 	<p class="mt-5 max-w-2xl">

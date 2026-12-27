@@ -55,7 +55,7 @@
 	</div>
 {/snippet}
 
-<div class="pt-4 pb-6 sm:pt-6">
+<div class="pb-6">
 	<WayBack {...copy.parent} />
 	<h1 class="mt-1 max-w-3xl text-4xl leading-tight font-semibold tracking-tight">{copy.title}</h1>
 	{#each copy.intro as words, index (words)}<p class={[text, index === 0 && 'text-muted-foreground text-lg']}>{words}</p>{/each}

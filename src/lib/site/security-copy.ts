@@ -413,3 +413,13 @@ export const SECURITY_TW: SecurityCopy = {
 		]
 	}
 };
+
+/** The page's sections, for its navigation. */
+export const securitySections = (copy: SecurityCopy) => [
+	{ id: 'layers', label: copy.layers.title },
+	{ id: 'protect', label: copy.protect.title },
+	{ id: 'back-in', label: copy.back.title },
+	{ id: 'warning', label: copy.warning.title },
+	{ id: 'ways-around', label: copy.around.title },
+	{ id: 'limits', label: copy.limits.title }
+];

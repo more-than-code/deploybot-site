@@ -23,12 +23,11 @@ function section(id: string): string {
 }
 
 describe('Docs page', () => {
-	test('one h1; the contents list names every section, in order', () => {
+	test('one h1; the sections, in order', () => {
 		assert.match(body, /<h1\b[^>]*>Docs<\/h1>/);
 		assert.equal(body.match(/<h1\b/g)?.length, 1);
 		const ids = [...body.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
 		assert.deepEqual(ids, ['start', 'agent', 'safety', 'features', 'systems', 'parts', 'more']);
-		assert.deepEqual([...body.matchAll(/<a\b[^>]*href="#([^"]+)"/g)].map((m) => m[1]), ids);
 	});
 
 	test('the prompt and the MCP address are selectable in one click, and llms.txt names the same address', () => {

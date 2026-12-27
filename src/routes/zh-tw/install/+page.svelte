@@ -1,5 +1,6 @@
 <script lang="ts">
-	import InstallZhTw from '$lib/site/InstallZhTw.svelte';
+	import { DocsNav } from '@more-than-code/product-kit-site';
+	import InstallZhTw, { sections } from '$lib/site/InstallZhTw.svelte';
 	import SiteHead from '$lib/site/SiteHead.svelte';
 	import { INSTALL_ALTERNATES, ZH_TW_INSTALL_PATH } from '$lib/site/links';
 </script>
@@ -11,4 +12,6 @@
 	alternates={INSTALL_ALTERNATES}
 />
 
-<InstallZhTw />
+<DocsNav {sections} labels={{ page: '本頁內容' }}>
+	<InstallZhTw />
+</DocsNav>

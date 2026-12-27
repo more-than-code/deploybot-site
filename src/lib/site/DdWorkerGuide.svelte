@@ -1,3 +1,15 @@
+<script lang="ts" module>
+	/** The headings below, for the page's navigation. */
+	export const sections = [
+		{ id: 'why', label: 'Why it is not a catalog entry' },
+		{ id: 'need', label: 'What you need' },
+		{ id: 'install', label: '1. Install the worker on the host' },
+		{ id: 'files', label: '2. Let Deploybot manage the two files' },
+		{ id: 'edit', label: '3. Edit the files from the console' },
+		{ id: 'host', label: 'What stays on the host' }
+	];
+</script>
+
 <script lang="ts">
 	// Guide: Defect Drainer's worker on a Deploybot host (DD gkhy, Joe 2026-12-06: the worker stays a
 	// host service; Deploybot manages its two config files). The worker's own guide is the authority
@@ -31,7 +43,7 @@ host_file_idle    = ["dd-policy:/usr/local/bin/dd-worker health --idle", "dd-sec
 sudo systemctl restart bot-agent`;
 </script>
 
-<div class="pt-4"><WayBack href={DOCS_PATH} label="Docs" /></div>
+<WayBack href={DOCS_PATH} label="Docs" />
 <article class={prose}>
 	<h1 class="text-3xl font-semibold tracking-tight">Run a Defect Drainer worker on a Deploybot host</h1>
 	<p>
@@ -40,14 +52,14 @@ sudo systemctl restart bot-agent`;
 		edit its policy and its API key from the Deploybot console, on any device.
 	</p>
 
-	<h2>Why it is not a catalog entry</h2>
+	<h2 id="why">Why it is not a catalog entry</h2>
 	<p>
 		Catalog entries are containers and programs that Deploybot starts. The worker is neither: it fences each job
 		off with the host's own sandbox, resource limits and system-call filter, and those do not work inside a
 		container. So the worker keeps its own installer, and Deploybot manages only its two config files.
 	</p>
 
-	<h2>What you need</h2>
+	<h2 id="need">What you need</h2>
 	<ul>
 		<li>A host enrolled in Deploybot with bot-agent 0.2.14 or later and its root runner.</li>
 		<li>To be an owner or admin of the host's Deploybot organization.</li>
@@ -55,7 +67,7 @@ sudo systemctl restart bot-agent`;
 		<li>Root on the host for the steps on this page. They are done once.</li>
 	</ul>
 
-	<h2>1. Install the worker on the host</h2>
+	<h2 id="install">1. Install the worker on the host</h2>
 	<p>
 		Follow the <a href={DD_WORKER_SETUP_URL}>worker's host setup guide</a>: install version 0.2.0-rc8 or later,
 		write a policy, set the API key, enrol the host and start the service. That leaves
@@ -63,7 +75,7 @@ sudo systemctl restart bot-agent`;
 		root. Deploybot never creates these files or changes their owner.
 	</p>
 
-	<h2>2. Let Deploybot manage the two files</h2>
+	<h2 id="files">2. Let Deploybot manage the two files</h2>
 	<p>Add these lines to <code>/etc/bot-agent/runner.toml</code> on the host:</p>
 	<pre><code>{HOST_FILES}</code></pre>
 	<p>
@@ -76,7 +88,7 @@ sudo systemctl restart bot-agent`;
 		<a href={HOST_FILES_GUIDE_URL}>install guide</a> shows how to check the file first and lists every rule.
 	</p>
 
-	<h2>3. Edit the files from the console</h2>
+	<h2 id="edit">3. Edit the files from the console</h2>
 	<ol>
 		<li><a href={SIGN_IN_URL}>Sign in</a>, open the host and choose the Config files tab.</li>
 		<li>
@@ -96,7 +108,7 @@ sudo systemctl restart bot-agent`;
 		owners and admins can read or change these files.
 	</p>
 
-	<h2>What stays on the host</h2>
+	<h2 id="host">What stays on the host</h2>
 	<p>
 		Installing, upgrading and removing the worker, and updating Claude Code and the system packages it uses, are
 		done on the host as root. Deploybot does not install or upgrade the worker.

@@ -1,5 +1,7 @@
 <script lang="ts">
-	import DdWorkerGuide from '$lib/site/DdWorkerGuide.svelte';
+	import { DocsNav } from '@more-than-code/product-kit-site';
+	import DdWorkerGuide, { sections } from '$lib/site/DdWorkerGuide.svelte';
+	import { DOCS_PAGES } from '$lib/site/docs-nav';
 	import SiteHead from '$lib/site/SiteHead.svelte';
 	import { DD_WORKER_GUIDE_PATH } from '$lib/site/links';
 </script>
@@ -10,4 +12,6 @@
 	path={DD_WORKER_GUIDE_PATH}
 />
 
-<DdWorkerGuide />
+<DocsNav {sections} pages={DOCS_PAGES} path={DD_WORKER_GUIDE_PATH}>
+	<DdWorkerGuide />
+</DocsNav>

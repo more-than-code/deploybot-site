@@ -98,12 +98,24 @@ change (the plan is confirmed through the agent), and the limit an agent can't c
 `/docs` is made to be understood at a glance (Joe, 2026-12-26; DD 5xvl): a flow, an icon row or a tile before a paragraph, and
 no motion.
 
-- Each section has one icon, the same in the list at the top and beside its heading.
+- Each section has one icon, beside its heading.
 - "What your agent can touch" uses the five things, the order and the icons of Product Kit's approval pages (`ApprovalTouches`:
   access key, host files page, programs play mark, secrets padlock, data database). None of the five means anything else on the
   page. Whether an agent "Can do" it or "Asks you" is a claim: check it against `static/llms.txt` after each server release.
 - A state is a shape, a colour and a word together (tick, hand, dashed ring), never a colour alone.
 - Check a change with the words hidden (`* { color: transparent !important }`): the parts must still tell themselves apart.
+
+## Docs navigation
+
+Docs, the security pages and the guides, in every language, stand inside Product Kit's `DocsNav` (Joe chose it for the family's sites,
+2026-12-27; DD lkv5), which their route page puts around them. Privacy and Terms do not. From 1024 px it is a bar on the left that stays in view; below
+that, "On this page" under the header opens the same list. It has no JavaScript.
+
+- A new section joins the page's list (`contents` or `sections` in its component, `securitySections` in `security-copy.ts`); `tests/docs-nav.test.ts` compares
+  the list with the page. A new English docs page joins `DOCS_PAGES` in `src/lib/site/docs-nav.ts`, which each of them lists.
+- From 1024 px the text is about 740 px wide, not the header's width: a row of more than four steps goes down the page.
+- Chrome and Edge mark the section being read. Safari and Firefox are expected to show the links with no mark (Product Kit tried Chromium only). Near the end
+  of a page the mark can be on the section after the one chosen.
 
 ## Look
 
@@ -196,7 +208,7 @@ pnpm guard          # site-check, then tests/guard.build.ts, over build/
 
 ## Tests
 
-- `about-page` (the landing page and its section table), `docs-page`, `seo-site`, `site-pages`, `llms-txt`, `brand`.
+- `about-page` (the landing page and its section table), `docs-page`, `docs-nav`, `seo-site`, `site-pages`, `llms-txt`, `brand`.
 - `parity`: reads the console from `DEPLOYBOT_CONSOLE_DIR`, or from a `bot-control-plane` checkout next
   to this repo (`../bot-control-plane/console`), and fails when neither exists. CI clones
   bot-control-plane's `dev` branch for it. The site's theme tokens (`:root`, the dark block, `@theme inline`, `@layer base` in
