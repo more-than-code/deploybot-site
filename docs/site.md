@@ -114,7 +114,9 @@ Docs, the security pages and the guides, in every language, stand inside Product
 that, "On this page" under the header opens the same list. It has no JavaScript.
 
 - A new section joins the page's list (`contents` or `sections` in its component, `securitySections` in `security-copy.ts`); `tests/docs-nav.test.ts` compares
-  the list with the page. A new English docs page joins `DOCS_PAGES` in `src/lib/site/docs-nav.ts`, which each of them lists.
+  the list with the page. A new docs page joins its language's `pages` in `src/lib/site/docs-nav.ts`, which each of them lists.
+- The docs pages of a language are on one level, so none has a way back above its title (Joe, 2026-12-27). On a phone the others are
+  under "More docs" in the same list.
 - From 1024 px the text is about 740 px wide, not the header's width: a row of more than four steps goes down the page.
 - Chrome and Edge mark the section being read. Safari and Firefox are expected to show the links with no mark (Product Kit tried Chromium only). Near the end
   of a page the mark can be on the section after the one chosen.
@@ -167,11 +169,11 @@ built page against `frame` in `site-check.config.mjs`, so a change to a link or 
 | Sign in | `https://console.deploybot.dev/signin` |
 | Footer, in the kit's order | Docs; Security and the worker guide (ours); llms.txt, Privacy, Terms, Site source, the email, the Updated date |
 | Sister products in the footer | Defect Drainer and Skill Forge; the three list each other (Joe, 2026-12-27) |
-| Way back, above the title | `/docs/security` and the worker guide to Docs; the Chinese install and security pages to their home page |
+| Way back, above the title | None: every page under another page has the docs navigation, which lists the docs pages on one level (Joe, 2026-12-27) |
 
 Above 640 px everything is in one row, which scrolls away with the page; at 640 px and below the row is the brand, Sign in and
 Menu, and stays at the top. From 641 to 704 px the Chinese rows are set closer and a little smaller, so the logo keeps its shape.
-A new page under another page needs a `WayBack`, or `site-check` fails.
+A new page under another page needs a `WayBack`, unless it stands in the docs navigation.
 
 ## The hero's video
 

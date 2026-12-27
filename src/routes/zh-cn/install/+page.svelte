@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { DocsNav } from '@more-than-code/product-kit-site';
 	import InstallZhCn, { sections } from '$lib/site/InstallZhCn.svelte';
+	import { DOCS_CN } from '$lib/site/docs-nav';
 	import SiteHead from '$lib/site/SiteHead.svelte';
 	import { INSTALL_ALTERNATES, ZH_CN_INSTALL_PATH } from '$lib/site/links';
 </script>
@@ -12,6 +13,6 @@
 	alternates={INSTALL_ALTERNATES}
 />
 
-<DocsNav {sections} labels={{ page: '本页内容' }}>
+<DocsNav {sections} {...DOCS_CN} path={ZH_CN_INSTALL_PATH}>
 	<InstallZhCn />
 </DocsNav>
