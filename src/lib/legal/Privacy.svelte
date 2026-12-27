@@ -47,6 +47,12 @@
 			use, but without your name or email address. We can see who sent a report, so that we can answer you.
 		</li>
 		<li>
+			<strong>Check for robots.</strong> When many people sign up or reset a password on the same day, the
+			console may ask you to confirm that you are a person, with Cloudflare Turnstile. Only then does your
+			browser load it. Cloudflare then sees your IP address and details of your browser, and tells us
+			whether the check passed. We do not send Cloudflare your name or email address.
+		</li>
+		<li>
 			<strong>Site visits.</strong> On deploybot.dev we count page views with GoatCounter: the page
 			address, the referring site, the browser and screen size, and the country worked out from your
 			IP address. GoatCounter sets no cookies. It holds your IP address and browser details in memory
@@ -108,7 +114,7 @@
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and measures visits to it with Cloudflare Web
-			Analytics.
+			Analytics. Its Turnstile runs the console's check for robots.
 		</li>
 		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the
