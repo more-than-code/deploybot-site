@@ -15,14 +15,14 @@ the console's copies of these pages are no longer served there and go in a later
 
 SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
 `prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
-time and Svelte does not run in the browser. The build has two scripts. On the docs pages, `/docs-nav.js` marks the section
-being read ("Docs navigation" below). On every page, GoatCounter counts page views
+time and Svelte does not run in the browser. The build has three scripts. On the docs pages, `/docs-nav.js` marks the section
+being read ("Docs navigation" below). On the landing pages, `/site-chat.js` closes the chat on Escape ("Support chat" below). On every page, GoatCounter counts page views
 (Joe, 2026-12-13), with site code `deploybot` (`https://deploybot.goatcounter.com/count`); it sets no cookie, and
 the Privacy Policy names it. After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
 `version.json` file that is not listed under `scripts` in `site-check.config.mjs`, then `site-check count` puts GoatCounter's script on every page and the 404
 page, but not in the video's frame (`noindex`). Product Kit pins the script's version and hash, so a changed script
 does not run; the code is `goatcounter` in `site-check.config.mjs`. Never add the script by hand as well. `pnpm dev`
-has no GoatCounter. `build/` then holds only HTML, CSS, images, text files and `docs-nav.js`.
+has no GoatCounter. `build/` then holds only HTML, CSS, images, text files, `docs-nav.js` and `site-chat.js`.
 
 Cloudflare adds one more counter to the live site: Web Analytics (`https://static.cloudflareinsights.com/beacon.min.js`), switched on
 in the Cloudflare dashboard, not in this repo (Joe, 2026-12-23). `pnpm guard` can't see it. The Privacy Policy describes it from
@@ -179,6 +179,19 @@ Above 640 px everything is in one row, which scrolls away with the page; at 640 
 Menu, and stays at the top. From 641 to 704 px the Chinese rows are set closer and a little smaller, so the logo keeps its shape.
 The page links' icons show from 800 px and in Menu; from 641 to 799 px the row has their words only.
 A new page under another page needs a `WayBack`, unless it stands in the docs navigation.
+
+## Support chat
+
+The three landing pages have a button in the bottom corner, **Ask a question**, which opens a chat about Deploybot (Joe, 2026-12-28;
+DD whov; design: `docs/spec-site-chat.md`). The button and its panel are Product Kit's `SiteChat`; the layout puts them on a landing page after
+the footer, with our words. The chat is a page of the demo server, `https://demo.deploybot.dev/ask` (bot-control-plane `demo/ask.go`),
+in a frame that loads only when the button is pressed. Its address is `chat` in `site-check.config.mjs`, and `CHAT_URL` in `src/lib/site/links.ts`.
+
+- That server lets only `https://deploybot.dev` show the page in a frame, so on a preview host the panel stays empty.
+- `/site-chat.js` (`src/routes/site-chat.js/+server.ts`) closes the panel when the chat's page says that the visitor pressed Escape in it.
+  It stores and sends nothing. Everything else works without JavaScript of ours.
+- What the chat sends and keeps is in the Privacy Policy, "AI assistants and AI agents": change both together.
+- To take the chat off the site, remove `SiteChat` from the layout. To close only the chat, set `DEMO_ASK=off` on the demo entry.
 
 ## The hero's video
 

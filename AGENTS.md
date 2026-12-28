@@ -6,9 +6,10 @@ at the repo root). Read `docs/site.md` first; the release path is `docs/spec-sit
 - Every claim on the site, in `static/llms.txt` and in `README.md` must match what Deploybot does in
   its latest release (bot-control-plane `CHANGELOG.md` at the release tag). Leave planned work out.
 - No client JavaScript in the build apart from the GoatCounter page-view script (Joe, 2026-12-13) and, on the docs pages, Product
-  Kit's script that marks the section being read (`/docs-nav.js`, DD ag3x). Cloudflare adds its Web
+  Kit's script that marks the section being read (`/docs-nav.js`, DD ag3x), and on the landing pages its script that
+  closes the visitors' chat on Escape (`/site-chat.js`, DD whov). Cloudflare adds its Web
   Analytics script when it serves the live site (Joe, 2026-12-23); the Privacy Policy names both counters. No colour literals outside the theme tokens, no URL outside our hosts,
-  `github.com/more-than-code/` and the two sister products in the footer (the tests and `pnpm guard` enforce it).
+  `github.com/more-than-code/` and the two sister products in the footer (the tests and `pnpm guard` enforce it). The one page of another host in a frame is the visitors' chat, `https://demo.deploybot.dev/ask`.
 - The header, footer, way back, head tags, video and Updated date are Product Kit's shared landing page frame
   (`@more-than-code/product-kit-site`, pinned in `package.json`; `docs/site.md`, "Frame"). Never copy or patch it here: file the change in the DD project "Product Kit" and adopt the new tag.
 - `pnpm guard` starts with Product Kit's `site-check` (settings: `site-check.config.mjs`), pinned and frozen the same way.

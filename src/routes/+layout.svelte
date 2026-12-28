@@ -2,9 +2,10 @@
 	// The site layout: Product Kit's shared header and footer (docs/site.md, "Frame") with this site's links and words.
 	import '../app.css';
 	import type { Snippet } from 'svelte';
-	import { SiteFooter, SiteHeader, type SiteHeaderLink } from '@more-than-code/product-kit-site';
+	import { SiteChat, SiteFooter, SiteHeader, type SiteHeaderLink } from '@more-than-code/product-kit-site';
 	import {
 		APP_REPO_URL,
+		CHAT_URL,
 		DEFECT_DRAINER_URL,
 		DOCS_PATH,
 		DD_WORKER_GUIDE_PATH,
@@ -34,6 +35,7 @@
 		header: { main: 'Main', menu: 'Menu', language: 'Language' },
 		nav: [{ label: 'Docs', href: DOCS_PATH, icon: 'docs' }] as SiteHeaderLink[],
 		signIn: 'Sign in',
+		chat: { title: 'Ask about Deploybot', open: 'Ask a question', close: 'Close', wait: 'Opening the chat…' },
 		footer: {
 			site: 'Site',
 			docs: 'Docs',
@@ -60,6 +62,7 @@
 			{ label: '安装指南', href: ZH_CN_INSTALL_PATH, icon: 'install' }
 		],
 		signIn: '登录',
+		chat: { title: '咨询 Deploybot', open: '提问', close: '关闭', wait: '正在打开对话…' },
 		footer: {
 			site: '网站链接',
 			docs: '文档（英文）',
@@ -86,6 +89,7 @@
 			{ label: '安裝指南', href: ZH_TW_INSTALL_PATH, icon: 'install' }
 		],
 		signIn: '登入',
+		chat: { title: '詢問 Deploybot', open: '提問', close: '關閉', wait: '正在開啟對話…' },
 		footer: {
 			site: '網站連結',
 			docs: '文件（英文）',
@@ -154,3 +158,6 @@
 		labels={t.footer}
 	/>
 </div>
+{#if data.path === t.home}
+	<SiteChat page={lang === 'en' ? CHAT_URL : `${CHAT_URL}?lang=${tags[lang]}`} title={t.chat.title} labels={t.chat} script="/site-chat.js" />
+{/if}
