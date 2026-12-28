@@ -23,6 +23,7 @@ export default {
 	],
 	urls: [
 		'https://console.deploybot.dev',
+		'https://demo.deploybot.dev/', // the public demo
 		'https://mcp.deploybot.dev',
 		'https://api.deploybot.dev',
 		'https://github.com/more-than-code/',

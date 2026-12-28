@@ -1,6 +1,6 @@
 // The words of the landing page (About.svelte), in English. The Chinese ones are in about-zh.ts and make the same
 // claims; change them together. No commands, addresses or part names here: those are on /docs.
-import { DOCS_PATH, SECURITY_PATH } from './links.ts';
+import { DEMO_URL, DOCS_PATH, SECURITY_PATH } from './links.ts';
 
 export type Card = { title: string; body: string };
 /** One release told twice: the steps that are ready, the one that waits, and who does it. */
@@ -16,8 +16,9 @@ export type AboutCopy = {
 	/** The heading in parts that never break inside, so a phone doesn't split a Chinese word; one part in English. */
 	title: string[];
 	pitch: string;
-	/** The hero's two buttons; the closing band repeats the first. */
+	/** The hero's three buttons; the closing band repeats the first. The demo's page is in English. */
 	start: { text: string; href: string };
+	demo: { text: string; href: string };
 	agent: { text: string; href: string };
 	/** Beside the buttons: what a visitor must know before starting. The Terms describe the early access period. */
 	needs: string;
@@ -52,6 +53,7 @@ export const ABOUT_EN: AboutCopy = {
 	pitch:
 		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, without your server keys, the logins that open everything on a server.',
 	start: { text: 'Get started', href: `${DOCS_PATH}#start` },
+	demo: { text: 'Try the demo', href: DEMO_URL },
 	agent: { text: 'Connect your AI agent', href: `${DOCS_PATH}#agent` },
 	needs: 'For Linux servers. Early access.',
 	pause: 'Pause the motion',
