@@ -43,7 +43,7 @@ describe('landing page', () => {
 		for (const id of ranked) assert.match(section(id ?? ''), new RegExp(`aria-labelledby="${id}-title"[\\s\\S]*<h2 id="${id}-title"`), id);
 	});
 
-	test('the hero: one h1 with the headline, the value line, two actions into Docs, then the video', () => {
+	test('the hero: one h1 with the headline, the value line, two actions into Docs with the demo between them, then the video', () => {
 		assert.equal(body.match(/<h1\b/g)?.length, 1);
 		const hero = body.slice(0, body.indexOf('<section id="value"'));
 		// The headline is typed letter by letter: the h1 names itself in full, and its letters, hidden from screen readers, spell the same.
@@ -51,7 +51,7 @@ describe('landing page', () => {
 		assert.match(h1, /^<h1\b[^>]*aria-label="Let AI run your servers, without the keys\."[^>]*><span aria-hidden="true">/);
 		assert.equal(text(h1), 'Let AI run your servers, without the keys.');
 		assert.ok(text(hero).includes('it deploys to your own servers when you ask, without your server keys, the logins that open everything on a server.'));
-		assert.deepEqual([...hero.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start', '/docs#agent']);
+		assert.deepEqual([...hero.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start', 'https://demo.deploybot.dev/', '/docs#agent']);
 		assert.ok(text(hero).includes('For Linux servers. Early access.'), 'what to know before starting');
 		assert.deepEqual([...section('start').matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start'], 'the closing band');
 		assert.ok(hero.indexOf('data-site-video') > hero.indexOf('/docs#agent'), 'the video is under the actions');

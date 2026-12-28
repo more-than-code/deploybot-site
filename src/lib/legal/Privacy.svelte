@@ -59,8 +59,15 @@
 		<li>
 			<strong>Check for robots.</strong> When many people sign up or reset a password on the same day, the
 			console may ask you to confirm that you are a person, with Cloudflare Turnstile. Only then does your
-			browser load it. Cloudflare then sees your IP address and details of your browser, and tells us
+			browser load it there. Cloudflare then sees your IP address and details of your browser, and tells us
 			whether the check passed. We do not send Cloudflare your name or email address.
+		</li>
+		<li>
+			<strong>Public demo.</strong> demo.deploybot.dev needs no account. Every visit starts with a Cloudflare
+			Turnstile check, so your browser loads it on that page and Cloudflare sees your IP address and details
+			of your browser. A cookie holds your spot. We keep your IP address in memory, not on
+			disk, for up to a day, to give each visitor one spot and to limit the number of visits. What you deploy there is our sample app, and it
+			is removed when your visit ends.
 		</li>
 		<li>
 			<strong>Site visits.</strong> On deploybot.dev we count page views with GoatCounter: the page
@@ -132,7 +139,7 @@
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and measures visits to it with Cloudflare Web
-			Analytics. Its Turnstile runs the console's check for robots.
+			Analytics. Its Turnstile runs the console's and the demo's check for robots.
 		</li>
 		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the

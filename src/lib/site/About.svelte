@@ -100,6 +100,7 @@
 	</p>
 	<div class="mt-5 flex flex-wrap items-center gap-3">
 		<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
+		<a class={outlineButton} href={copy.demo.href}>{copy.demo.text}</a>
 		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
 	</div>
 	<div class="mt-5">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo player="/video/player" cover={FILM.cover} title={FILM.title} length={FILM.length} words={FILM.words} />{/if}</div>
