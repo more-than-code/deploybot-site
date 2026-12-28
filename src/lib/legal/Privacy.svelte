@@ -16,8 +16,8 @@
 	<h2>What we collect</h2>
 	<ul>
 		<li>
-			<strong>Account details.</strong> When you sign in with Google we receive your name, email address
-			and Google account ID. When you sign in with GitHub we receive your GitHub account number, login name
+			<strong>Account details.</strong> When you sign in with Google we receive your name, email address,
+			the web address of your profile picture and your Google account ID. When you sign in with GitHub we receive your GitHub account number, login name
 			and verified primary email address. GitHub also sends us the other email addresses on your account; we
 			use only the verified primary one and do not keep the rest. We do not get your Google or GitHub password.
 			When you sign up with an email address we receive that address, the name you give and the password
@@ -26,6 +26,9 @@
 			too and use it only for signing in, for resetting your password and for the emails about that. You can
 			remove it on the Sign-in methods page in the console. Your account's history of changes keeps a record of
 			it until the account is deleted.
+			If you upload a profile picture, we keep it until you remove it or your account is deleted. Your picture,
+			uploaded or from Google, shows beside your name to people in the same organizations and projects. Anyone
+			signed in to Deploybot who has the address of a picture you uploaded can open it.
 		</li>
 		<li>
 			<strong>Projects and members.</strong> The projects you create or join and who is a member of each.
