@@ -29,6 +29,8 @@
 			If you upload a profile picture, we keep it until you remove it or your account is deleted. Your picture,
 			uploaded or from Google, shows beside your name to people in the same organizations and projects. Anyone
 			signed in to Deploybot who has the address of a picture you uploaded can open it.
+			A picture from Google loads from Google's servers, so Google sees the IP address and browser of the people
+			who see it.
 		</li>
 		<li>
 			<strong>Projects and members.</strong> The projects you create or join and who is a member of each.
