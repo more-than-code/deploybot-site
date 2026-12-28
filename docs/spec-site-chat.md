@@ -1,6 +1,6 @@
 # A support chat on the landing page
 
-Rev 1, 2026-12-28. **Waits for Joe's approval; nothing here is built.** Defect Drainer `DEF-20261228-support-chat-for-visitors-on-deploybot-d-whov` (requirement, P2). Tier 3: a new flow that strangers reach. Two pull requests: bot-control-plane (`demo/`) first, then this repository. No api-v1 change and no migration.
+Rev 1, 2026-12-28. **Approved by Joe on 2026-12-28 (decision card: "Approve the design"). Being built; not live. Putting the button on the site still needs Joe's yes ("Turning it on").** Defect Drainer `DEF-20261228-support-chat-for-visitors-on-deploybot-d-whov` (requirement, P2). Tier 3: a new flow that strangers reach. Two pull requests: bot-control-plane (`demo/`) first, then this repository. No api-v1 change and no migration.
 
 Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a decision card the same day Joe chose **a frame that opens on click**: the demo server runs the chat, so the site still needs no chat script; questions only, a robot check first, at most US$1 a day.
 
