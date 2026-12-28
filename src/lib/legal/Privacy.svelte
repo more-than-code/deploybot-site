@@ -70,6 +70,10 @@
 			is removed when your visit ends.
 		</li>
 		<li>
+			<strong>Chats with our AI assistants.</strong> What you type in one, and what it looks up to answer you. The section
+			"AI assistants and AI agents" below says where that goes and how long it is kept.
+		</li>
+		<li>
 			<strong>Site visits.</strong> On deploybot.dev we count page views with GoatCounter: the page
 			address, the referring site, the browser and screen size, and the country worked out from your
 			IP address. GoatCounter sets no cookies. It holds your IP address and browser details in memory
@@ -115,10 +119,36 @@
 		notifications in the console's account menu.
 	</p>
 
-	<h2>AI agents</h2>
+	<h2>AI assistants and AI agents</h2>
 	<p>
-		Deploybot itself calls no AI service. If you connect an AI agent or other MCP client, it acts
-		with your own access, and what it reads or changes is up to you and that client.
+		In some places you can chat with an AI assistant of ours. Each says so before you write. Your messages, and what the
+		assistant looks up to answer them, are sent to Anthropic, whose AI model writes the answers. Using a chat is your choice,
+		and everything else works without it. Please do not write passwords, keys or other private details in one.
+	</p>
+	<ul>
+		<li>
+			<strong>For visitors</strong>, about Deploybot and in the public demo. We do not ask for your name or email address and
+			do not save the conversation: it is in our server's memory until 30 minutes after your last message, or until your
+			demo visit ends. A cookie connects your browser to it. We hold your IP address in memory for about a day to limit the
+			number of messages. A Cloudflare Turnstile check runs before your first question, or at the start of a demo visit.
+			The demo's assistant also reads the status and log of your sample app.
+		</li>
+		<li>
+			<strong>In the console</strong>, when you are signed in. The assistant can read what you can see: the status of your
+			projects, the names of your hosts, projects and services, and recent log lines of a service it looks into. A program
+			takes out secrets it recognises before anything is sent or saved, but it cannot find every one. We keep your chats
+			for 30 days, and you can delete one sooner. Log lines are not saved, except those the assistant quotes in an answer.
+			We also record what each answer cost, without its text.
+		</li>
+	</ul>
+	<p>
+		Anthropic says that it deletes what it receives and writes within 30 days. It keeps it longer where the law requires, and for
+		up to two years if its safety systems flag a conversation; the results of those safety checks for up to seven years. Its
+		terms do not allow it to train its models on these conversations.
+	</p>
+	<p>
+		If you connect your own AI agent or other MCP client, it acts with your own access, and what it reads or changes is up to
+		you and that client.
 	</p>
 
 	<h2>Who processes your data</h2>
@@ -140,10 +170,14 @@
 			<strong>Defect Drainer</strong>, run by the same person as Deploybot, is our issue tracker. It
 			receives the reports you send us, without your name or email address.
 		</li>
+		<li>
+			<strong>Anthropic</strong> provides the AI model behind our assistants. It receives your messages in those chats and
+			what the assistant looks up to answer you.
+		</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and the public demo's page, and measures visits to deploybot.dev
-			with Cloudflare Web Analytics. Its Turnstile runs the console's and the demo's check for robots.
+			with Cloudflare Web Analytics. Its Turnstile runs the check for robots in the console, in the demo and before a visitors' chat.
 		</li>
 		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the
@@ -153,7 +187,7 @@
 	<p>
 		Your data is stored and processed in the United States, which may be outside your country.
 		Only the public demo's sample apps run in New Zealand.
-		Google sign-in, GitHub sign-in, Resend, GoatCounter and Cloudflare may process data in other regions.
+		Google sign-in, GitHub sign-in, Resend, Anthropic, GoatCounter and Cloudflare may process data in other regions.
 	</p>
 
 	<h2>How long we keep it</h2>
