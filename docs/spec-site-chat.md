@@ -1,12 +1,12 @@
 # A support chat on the landing page
 
-Rev 2, 2026-12-28 (what changed since the approval is listed at the end). **Rev 1 approved by Joe on 2026-12-28 (decision card: "Approve the design"). Being built; not live. Putting the button on the site still needs Joe's yes ("Turning it on").** Defect Drainer `DEF-20261228-support-chat-for-visitors-on-deploybot-d-whov` (requirement, P2). Tier 3: a new flow that strangers reach. Three pull requests: bot-control-plane (`demo/`, [PR 354](https://github.com/more-than-code/bot-control-plane/pull/354), merged into `dev`), then in this repository the Privacy Policy with this spec, and last the button. No api-v1 change and no migration.
+Rev 2, 2026-12-29 (what changed since the approval is listed at the end). **Rev 1 approved by Joe on 2026-12-28 (decision card: "Approve the design"). The button goes live with pull request 70, on Joe's word of 2026-12-29: "can you release the assistant chat in landing page now".** Defect Drainer `DEF-20261228-support-chat-for-visitors-on-deploybot-d-whov` (requirement, P2). Tier 3: a new flow that strangers reach. Three pull requests: bot-control-plane (`demo/`, [PR 354](https://github.com/more-than-code/bot-control-plane/pull/354), merged into `dev`), then in this repository the Privacy Policy with this spec, and last the button. No api-v1 change and no migration.
 
 Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a decision card the same day Joe chose **a frame that opens on click**: the demo server runs the chat, so the site still needs no chat script; questions only, a robot check first, at most US$1 a day.
 
 ## What a visitor gets
 
-1. A button, **Ask a question**, in the bottom right corner of the landing page, in English, Simplified and Traditional Chinese.
+1. A button, **Ask the assistant**, in the bottom right corner of the landing page, in English, Simplified and Traditional Chinese.
 2. It opens a small panel in that corner (on a phone, most of the screen) with the chat, a few questions to start with, and a line that says it is an AI and that messages go to Anthropic.
 3. The robot check runs when the first question is sent. Most people see nothing of it.
 4. Answers come from the same public facts as the other chats, in the visitor's language. What the facts do not say, the chat does not know; it then names support@deploybot.dev.
@@ -23,7 +23,7 @@ Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a
 | D5 | What is kept | Nothing. The conversation is in memory for 30 minutes after the last message, at most 500 of them. The log says that a message came, never what it said. |
 | D6 | The key | The demo chat's own key and workspace, with the monthly limit of US$70 for both. No third key. The two daily budgets together can reach US$3, so a month of full days would end both chats early. |
 | D7 | Which pages | The landing page and the two Chinese overviews. Docs can follow when people use it. |
-| D8 | Shared parts | The button with its panel is not specific to Deploybot, so it is Product Kit's `SiteChat` (`site/v0.5.0`), checked by `site-check/v0.4.0`, as the film's frame is. The chat's screen, guardrail and limits are the kit's already. |
+| D8 | Shared parts | The button with its panel is not specific to Deploybot, so it is Product Kit's `SiteChat` (since `site/v0.5.0`), checked by `site-check` (since v0.4.0), as the film's frame is. The chat's screen, guardrail and limits are the kit's already. |
 | D9 | Escape while typing | A key pressed inside a frame never reaches the page around it, so Escape closes the panel only while the focus is outside the chat. The Close button and a click outside always close it. The button goes live like this, with no script of ours, as Joe approved. Product Kit has an optional script of a few lines that closes the panel from inside too. It would change the site's rule of no script of ours, so it needs Joe's word, and it waits for Product Kit's fix for Safari's engine (DD 3hoj). |
 
 ## How it is made
@@ -61,7 +61,7 @@ Every POST keeps the demo's check of the page's own origin and header. The rules
 
 1. The pull requests are reviewed, the first with the security lens. The server release is live, still without the chat, and so is the Privacy Policy.
 2. The key is saved and the demo page's chat has passed its trial.
-3. About 20 real questions through `/ask`, before any link to it. Cost, delay and wrong answers are written here.
+3. About 20 real questions through `/ask`, before any link to it. Cost, delay and wrong answers are written here. Asked on 2026-12-29 with server v0.2.70: 18 questions in two chats, an answer in 1.3 to 3.5 seconds (5.8 with the start of a chat), a refusal in under one. One question was refused wrongly ("Does it back up my Postgres database?"), and a link in a Chinese answer took the words after it. bot-control-plane PR 416 answers both and goes live with the next server release; these are asked again after it. The cost shows only in the Claude Console and is not measured here.
 4. Joe says yes. Then the button's pull request is merged, which puts it on the page.
 
 Off again: revert the site's pull request, or set `DEMO_ASK=off` and deploy the demo entry again; `/ask` then shows the support address.
