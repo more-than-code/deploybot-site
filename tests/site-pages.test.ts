@@ -338,7 +338,7 @@ describe('site pages', () => {
 		assert.doesNotMatch(words, /calls no AI service/);
 		assert.match(words, /are sent to Anthropic, whose AI model writes the answers/);
 		assert.match(words, /until 30 minutes after your last message, or until your demo visit ends/);
-		assert.match(words, /recent log lines of a service it looks into/);
+		assert.match(words, /recent log lines of a service it looks into, and the titles and dates of the reports you sent us/);
 		assert.match(words, /We keep your chats for 30 days, and you can delete one sooner/);
 		assert.match(words, /deletes what it receives and writes within 30 days\. It keeps it longer/);
 		assert.match(words.slice(words.indexOf('Who processes your data')), /Anthropic ?provides the AI model behind our assistant\./);
