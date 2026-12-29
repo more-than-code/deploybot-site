@@ -21,6 +21,7 @@
 		ZH_TW_PATH,
 		ZH_TW_SECURITY_PATH
 	} from '$lib/site/links';
+	import { DOCS_CN, DOCS_EN, DOCS_TW } from '$lib/site/docs-nav';
 
 	let {
 		children,
@@ -108,6 +109,8 @@
 		skillForge: '留下對你的程式開發 agent 真正有用的技能。'
 	};
 	const t = $derived({ en: EN, 'zh-cn': CN, 'zh-tw': TW }[lang]);
+	// The assistant is on each language's landing page and docs pages (docs/site.md, "The assistant").
+	const chatPaths = $derived([t.home, ...{ en: DOCS_EN, 'zh-cn': DOCS_CN, 'zh-tw': DOCS_TW }[lang].pages.map((p) => p.href)]);
 	const tags = { en: 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW' };
 	// This page in each language, or the nearest page that language has; the current language is this page itself.
 	const languages = $derived(
@@ -158,6 +161,6 @@
 		labels={t.footer}
 	/>
 </div>
-{#if data.path === t.home}
+{#if data.path && chatPaths.includes(data.path)}
 	<SiteChat page={lang === 'en' ? CHAT_URL : `${CHAT_URL}?lang=${tags[lang]}`} title={t.chat.title} labels={t.chat} />
 {/if}

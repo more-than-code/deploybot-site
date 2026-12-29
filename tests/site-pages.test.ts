@@ -242,23 +242,23 @@ describe('site pages', () => {
 		for (const page of [ZhCnPage, ZhCnInstallPage, ZhCnSecurityPage]) assert.equal(text(render(page).body).match(traditional)?.[0], undefined);
 	});
 
-	test('the chat button is on the three landing pages only, and asks for the chat in the page\'s language', () => {
+	test('the chat button is on the landing pages and the docs pages only, and asks for the chat in the page\'s language', () => {
 		const layout = (path: string) => {
 			const url = new URL(path, 'https://deploybot.dev');
 			return render(SiteLayout, { props: { children: child(), data: load({ url, data: DATA }) } }).body;
 		};
 		for (const [path, page, words] of [
-			['/', 'https://demo.deploybot.dev/ask', 'Ask the assistant'],
-			['/zh-cn', 'https://demo.deploybot.dev/ask?lang=zh-CN', '问问助手'],
-			['/zh-tw', 'https://demo.deploybot.dev/ask?lang=zh-TW', '問問助理']
-		] as const) {
+			...['/', '/docs', '/docs/security', '/guides/defect-drainer-worker'].map((path) => [path, 'https://demo.deploybot.dev/ask', 'Ask the assistant']),
+			...['/zh-cn', '/zh-cn/install', '/zh-cn/security'].map((path) => [path, 'https://demo.deploybot.dev/ask?lang=zh-CN', '问问助手']),
+			...['/zh-tw', '/zh-tw/install', '/zh-tw/security'].map((path) => [path, 'https://demo.deploybot.dev/ask?lang=zh-TW', '問問助理'])
+		]) {
 			const body = layout(path);
 			assert.equal(body.match(/data-site-chat/g)?.length, 1, path);
 			assert.match(body, new RegExp(`<iframe\\b[^>]*src="${page.replace(/[.?]/g, '\\$&')}"[^>]*loading="lazy"`), path);
 			assert.ok(text(body).includes(words), path);
 			assert.equal(body.includes('site-chat.js'), false, path);
 		}
-		for (const path of ['/docs', '/docs/security', '/privacy', '/terms', '/404', '/zh-cn/install', '/zh-tw/security']) {
+		for (const path of ['/privacy', '/terms', '/404']) {
 			assert.equal(layout(path).includes('data-site-chat'), false, path);
 		}
 	});
@@ -345,6 +345,14 @@ describe('site pages', () => {
 		assert.match(words, /We keep your chats for 30 days, and you can delete one sooner/);
 		assert.match(words, /deletes what it receives and writes within 30 days\. It keeps it longer/);
 		assert.match(words.slice(words.indexOf('Who processes your data')), /Anthropic ?provides the AI model behind our assistant\./);
+	});
+
+	test('the Privacy Policy says that dictation is done by the browser, and who may get the sound', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /Dictation\. Where a chat or a report form shows a microphone/);
+		assert.match(words, /we receive only the text you then send, never the sound/);
+		assert.match(words, /the sound may go to the browser's maker, such as Google or Apple/);
+		assert.match(words, /up to 15 seconds after you stop\. What you say in the first 3 seconds can still be added/);
 	});
 
 	test('the Privacy Policy says what goes with a report, who gets it and how to delete it', () => {
