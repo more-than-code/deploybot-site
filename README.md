@@ -11,7 +11,7 @@ Deploybot is a control plane for your own hosts: Raspberry Pis, mini PCs, VPSs a
 ## How it keeps AI agents safe
 
 - **Acts as you.** An MCP client signs in as you and gets your role in each project, no more.
-- **Catalog only.** Only entries in your project's catalog can run: container images and programs. There are no free-form commands, no shell and no file tools.
+- **Catalog only.** Only entries in your project's catalog can run: container images and programs. Free-form commands need an SSH session that you approve each time with your passkey ([how it works](https://deploybot.dev/docs/security#ssh)).
 - **Plan, then confirm.** Every change made over MCP first returns a plan, and nothing runs until the plan is confirmed. Your agent sends that confirmation, so the firm limits are your role, the catalog and the host allowlist.
 - **Hosts dial out.** No open ports for the control channel, and no SSH keys or cloud tokens for the agent.
 - **Host allowlist.** Each host keeps its own allowlist of images, projects and program commands, root-owned on the host. The server cannot change it, unless the host's owner lets organization owners and admins edit the edge, images and projects from the console.

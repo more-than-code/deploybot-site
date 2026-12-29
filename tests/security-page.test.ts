@@ -14,7 +14,7 @@ const shape = (value: unknown): unknown =>
 describe('security page', () => {
 	test('the three languages say the same: as many layers, ways back in, steps and warnings', () => {
 		for (const copy of [SECURITY_CN, SECURITY_TW]) assert.deepEqual(shape(copy), shape(SECURITY_EN));
-		assert.equal(SECURITY_EN.layers.rows.length, 6);
+		assert.equal(SECURITY_EN.layers.rows.length, 7);
 		assert.equal(SECURITY_EN.back.ways.length, 3);
 	});
 
@@ -23,6 +23,16 @@ describe('security page', () => {
 			const words = html(copy).replace(/<[^>]+>/g, ' ');
 			for (const number of [/\b5 (minutes|分钟|分鐘)/, /30 (minutes|分钟|分鐘)/, /7 (days|天)/, /24 (hours|小时|小時)/]) assert.match(words, number);
 		}
+	});
+
+	test('an SSH session: the person approves each one, and both keys say where they are kept and who checks them', () => {
+		for (const copy of [SECURITY_EN, SECURITY_CN, SECURITY_TW]) {
+			const page = html(copy);
+			const part = page.slice(page.indexOf('<section id="ssh"'), page.indexOf('<section id="back-in"'));
+			assert.equal(part.match(/<dt\b/g)?.length, 6);
+			for (const key of copy.ssh.keys) for (const words of [key.name, key.kept, key.signs, key.checked]) assert.ok(part.includes(words), words);
+		}
+		assert.ok(html(SECURITY_EN).includes('it can run any command on that server'), 'what a session lets the agent do');
 	});
 
 	test('the command is the released one, whole and selectable in one click', () => {

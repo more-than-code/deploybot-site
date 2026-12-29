@@ -223,7 +223,7 @@
 		{/each}
 	</ul>
 	<p class="text-muted-foreground mt-3 max-w-2xl">
-		When it asks, you get a link and decide on a console page. There is no shell tool and no file tool.
+		When it asks, you get a link and decide on a console page. A command line on a server needs your passkey each time: <a class={linkClass} href="{SECURITY_PATH}#ssh">how SSH sessions work</a>.
 	</p>
 
 	<h3 class={[h3, 'mt-8']}>What a change to your apps must pass</h3>
