@@ -66,7 +66,7 @@ describe('landing page', () => {
 			const links = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ href: m[1], text: text(m[2] ?? '') }));
 			const starts = links.flatMap((link, at) => (link.text === copy.start.text ? [at] : []));
 			assert.equal(starts.length, 2, 'the hero and the closing band');
-			for (const at of starts) assert.deepEqual(links[at + 1], { href: copy.demo.href, text: `${copy.demo.text} ${copy.demo.note}` });
+			for (const at of starts) assert.deepEqual(links[at + 1], { href: copy.demo.href, text: `${copy.demo.text} ${copy.demo.note} ${copy.demo.live}` });
 		}
 	});
 
