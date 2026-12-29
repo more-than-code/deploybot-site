@@ -6,6 +6,7 @@
 	import HouseIcon from '@lucide/svelte/icons/house';
 	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
 	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
+	import MousePointerClickIcon from '@lucide/svelte/icons/mouse-pointer-click';
 	import ServerIcon from '@lucide/svelte/icons/server';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import XIcon from '@lucide/svelte/icons/x';
@@ -19,9 +20,11 @@
 	let { copy = ABOUT_EN }: { copy?: AboutCopy } = $props();
 
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
-	const button = `fx-jumpy inline-flex min-h-12 items-center rounded-lg px-6 font-semibold ${focus}`;
+	// Closer sides on a phone, so Get started and Try the demo stay on one row.
+	const button = `fx-jumpy inline-flex min-h-12 items-center rounded-lg px-4 font-semibold sm:px-6 ${focus}`;
 	const primaryButton = `bg-primary text-primary-foreground hover:bg-primary/80 ${button}`;
 	const outlineButton = `border-input hover:bg-muted border ${button}`;
+	const demoButton = `border-primary text-primary bg-primary/10 hover:bg-primary/20 gap-2 border-2 ${button}`;
 	const linkClass = `text-fx rounded-sm underline underline-offset-4 ${focus}`;
 	const h2 = 'fx-heavy fx-title mt-5';
 	const section = 'fx-enter py-14 sm:py-20';
@@ -81,6 +84,15 @@
 	<p class="fx-eyebrow" aria-hidden="true">{pad(numbered.indexOf(id) + 1)} / {pad(numbered.length)}</p>
 {/snippet}
 
+<!-- Get started never stands without the demo beside it (docs/site.md, "Landing page sections"). -->
+{#snippet startAndDemo()}
+	<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
+	<a class={demoButton} href={copy.demo.href}>
+		<MousePointerClickIcon class="size-5 shrink-0" />
+		<span class="grid leading-tight">{copy.demo.text} <span class="text-foreground text-xs font-medium">{copy.demo.note}</span></span>
+	</a>
+{/snippet}
+
 <DigitRain />
 
 <section class="pt-6 pb-8 sm:pt-8" aria-labelledby="hero-title">
@@ -99,8 +111,7 @@
 		{copy.pitch}
 	</p>
 	<div class="mt-5 flex flex-wrap items-center gap-3">
-		<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
-		<a class={outlineButton} href={copy.demo.href}>{copy.demo.text}</a>
+		{@render startAndDemo()}
 		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
 	</div>
 	<div class="mt-5">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo player="/video/player" cover={FILM.cover} title={FILM.title} length={FILM.length} words={FILM.words} />{/if}</div>
@@ -272,7 +283,7 @@
 	{@render label('start')}
 	<h2 id="start-title" class={h2}>{copy.closing.title}</h2>
 	<p class="text-muted-foreground mt-5 text-lg">{copy.closing.body}</p>
-	<p class="mt-8"><a class={primaryButton} href={copy.start.href}>{copy.start.text}</a></p>
+	<div class="mt-8 flex flex-wrap items-center gap-3">{@render startAndDemo()}</div>
 	<div class="fx-bars mt-14" aria-hidden="true"></div>
 	<p class="fx-heavy fx-wordmark mt-8" aria-hidden="true">Deploybot</p>
 </section>

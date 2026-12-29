@@ -90,9 +90,13 @@ the sections changes the table in the same pull request; a new rank needs Joe's 
 | `fit` | Is it for me? | 3 | two cards, one line on what it does not do, one line on the Linux systems tested, link to Docs |
 | `limits` | What can my agent not do? | 3 | two short lists, one line on protected projects, links to Docs |
 | `source` | Can I check it or host it myself? | 5 | two sentences, link to Docs |
-| `start` | How do I begin? | 1 | closing band, repeats the hero's first button |
+| `start` | How do I begin? | 1 | closing band, repeats the hero's first two buttons |
 
 The Chinese landing pages have the same sections, and `region` (what to know before starting there) after `fit`; the header links to it.
+
+Try the demo stands beside Get started wherever that button is (Joe, 2026-12-29; DD 8sjy). It has its own look, a blue outline
+with a light fill, an icon and "No account needed", so people notice it; Get started, the filled one, stays the stronger. The
+icon is a pointer, not a play sign, which would read as the video under it.
 
 The page has no command, address, part name or tool jargon; that goes on `/docs`. It never says that a person approves every
 change (the plan is confirmed through the agent), and the limit an agent can't change is the server's own list, not the catalog.

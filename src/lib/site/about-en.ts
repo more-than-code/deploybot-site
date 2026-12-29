@@ -16,9 +16,9 @@ export type AboutCopy = {
 	/** The heading in parts that never break inside, so a phone doesn't split a Chinese word; one part in English. */
 	title: string[];
 	pitch: string;
-	/** The hero's three buttons; the closing band repeats the first. The demo's page is in English. */
+	/** The hero's three buttons; the closing band repeats the first two. The demo's `note` is the small line inside its button. */
 	start: { text: string; href: string };
-	demo: { text: string; href: string };
+	demo: { text: string; note: string; href: string };
 	agent: { text: string; href: string };
 	/** Beside the buttons: what a visitor must know before starting. The Terms describe the early access period. */
 	needs: string;
@@ -53,7 +53,7 @@ export const ABOUT_EN: AboutCopy = {
 	pitch:
 		'Your AI agent already writes the code. With Deploybot it can ship it too: it deploys to your own servers when you ask, without your server keys, the logins that open everything on a server.',
 	start: { text: 'Get started', href: `${DOCS_PATH}#start` },
-	demo: { text: 'Try the demo', href: DEMO_URL },
+	demo: { text: 'Try the demo', note: 'No account needed', href: DEMO_URL },
 	agent: { text: 'Connect your AI agent', href: `${DOCS_PATH}#agent` },
 	needs: 'For Linux servers. Early access.',
 	pause: 'Pause the motion',
