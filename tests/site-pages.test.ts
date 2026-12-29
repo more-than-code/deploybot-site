@@ -339,7 +339,7 @@ describe('site pages', () => {
 		assert.match(words, /are sent to Anthropic, whose AI model writes the answers/);
 		assert.match(words, /we keep what you and the assistant wrote for 30 days, to learn what visitors ask/);
 		assert.match(words, /we keep only the day, the page's language, which chat it was and whether each question was answered/);
-		assert.match(words, /press "Don't keep this chat" before it ends: that is at most 30 minutes after your last message, or the end of your demo visit/);
+		assert.match(words, /press "Don't keep" in the chat before it ends: that is at most 30 minutes after your last message, or the end of your demo visit/);
 		assert.match(words, /Copies in our database backups are deleted within 30 more days/);
 		assert.match(words, /We keep these summaries for a year/);
 		assert.match(words, /recent log lines of a service it looks into, and the titles and dates of the reports you sent us/);
