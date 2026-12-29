@@ -59,7 +59,7 @@ const RELEASED_TOOLS = [
 	'list_database_backups', 'run_restore_test', 'request_restore', 'request_database_move',
 	'create_org', 'create_project', 'request_removal', 'get_removal_request',
 	'request_unlock', 'get_unlock_request', 'request_host_approval', 'get_host_approval_request',
-	'send_report', 'request_sql_access', 'get_sql_request', 'run_sql'
+	'send_report', 'request_sql_access', 'request_sql_change', 'get_sql_request', 'run_sql'
 ];
 
 test('llms.txt lists the released MCP tools, with env-set and route edits under plan and confirm', () => {
