@@ -441,22 +441,25 @@ body {
 body:has(.fx-digits) [data-site-chat] > .open:hover {
 	animation: fx-jump 0.24s steps(1, end) 1;
 }
+/* A mask hides the strips, not clip-path: a clipped strip is no longer under the pointer, so the hover would end and the jump
+   start again. The mask needs an opaque colour, which one does not matter. */
 @keyframes fx-jump {
 	0%,
 	100% {
 		transform: none;
-		clip-path: none;
+		mask: none;
 	}
 	25% {
 		transform: translate(2px, -1px);
-		clip-path: inset(0 0 38% 0);
+		mask: linear-gradient(var(--foreground) 62%, transparent 0);
 	}
 	50% {
 		transform: translate(-2px, 1px);
-		clip-path: inset(30% 0 0 0);
+		mask: linear-gradient(transparent 30%, var(--foreground) 0);
 	}
 	75% {
 		transform: translate(1px, 0);
+		mask: none;
 	}
 }
 

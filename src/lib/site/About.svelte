@@ -89,7 +89,7 @@
 <!-- Get started never stands without the demo beside it (docs/site.md, "Landing page sections"). -->
 {#snippet startAndDemo()}
 	<a class={primaryButton} href={copy.start.href}><FlagIcon class="size-5 shrink-0" />{copy.start.text}</a>
-	<!-- The Live tag hangs over the button's edge, so it stands beside the link: the jump clips the link. -->
+	<!-- The Live tag hangs over the button's edge, so it stands beside the link: the jump hides strips of the link. -->
 	<span class="relative inline-flex">
 		<a class={demoButton} href={copy.demo.href}>
 			<MousePointerClickIcon class="size-5 shrink-0" />

@@ -79,6 +79,9 @@ describe('landing page', () => {
 		const css = readFileSync(new URL('../src/app.css', import.meta.url), 'utf8');
 		const both = /\.fx-jumpy:hover,\s*\[data-site-video\] summary:hover > \.play,\s*body:has\(\.fx-digits\) \[data-site-chat\] > \.open:hover\b/g;
 		assert.equal(css.match(both)?.length, 2, 'the jump and the less-motion rule');
+		const jump = css.match(/@keyframes fx-jump \{[\s\S]*?\n\}/)?.[0] ?? '';
+		assert.match(jump, /mask: linear-gradient/);
+		assert.doesNotMatch(jump, /clip-path/, 'a clipped strip ends the hover, and the jump starts again and again');
 		// The names the rule needs from the page and from Product Kit's two buttons.
 		assert.ok(body.includes('class="fx-digits'));
 		assert.match(body, /data-site-video[\s\S]*?<summary\b(?:(?!<\/summary>)[\s\S])*<span class="play\b/);
