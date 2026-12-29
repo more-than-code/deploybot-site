@@ -6,7 +6,7 @@ Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a
 
 ## What a visitor gets
 
-1. A button, **Ask a question**, in the bottom right corner of the landing page, in English, Simplified and Traditional Chinese.
+1. A button, **Ask the assistant**, in the bottom right corner of the landing page, in English, Simplified and Traditional Chinese.
 2. It opens a small panel in that corner (on a phone, most of the screen) with the chat, a few questions to start with, and a line that says it is an AI and that messages go to Anthropic.
 3. The robot check runs when the first question is sent. Most people see nothing of it.
 4. Answers come from the same public facts as the other chats, in the visitor's language. What the facts do not say, the chat does not know; it then names support@deploybot.dev.

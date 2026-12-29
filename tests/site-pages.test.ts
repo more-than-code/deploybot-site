@@ -248,9 +248,9 @@ describe('site pages', () => {
 			return render(SiteLayout, { props: { children: child(), data: load({ url, data: DATA }) } }).body;
 		};
 		for (const [path, page, words] of [
-			['/', 'https://demo.deploybot.dev/ask', 'Ask a question'],
-			['/zh-cn', 'https://demo.deploybot.dev/ask?lang=zh-CN', '提问'],
-			['/zh-tw', 'https://demo.deploybot.dev/ask?lang=zh-TW', '提問']
+			['/', 'https://demo.deploybot.dev/ask', 'Ask the assistant'],
+			['/zh-cn', 'https://demo.deploybot.dev/ask?lang=zh-CN', '问问助手'],
+			['/zh-tw', 'https://demo.deploybot.dev/ask?lang=zh-TW', '問問助理']
 		] as const) {
 			const body = layout(path);
 			assert.equal(body.match(/data-site-chat/g)?.length, 1, path);
