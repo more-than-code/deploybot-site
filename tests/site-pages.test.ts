@@ -344,6 +344,14 @@ describe('site pages', () => {
 		assert.match(words.slice(words.indexOf('Who processes your data')), /Anthropic ?provides the AI model behind our assistant\./);
 	});
 
+	test('the Privacy Policy says that dictation is done by the browser, and who may get the sound', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /Dictation\. Where a chat or a report form shows a microphone/);
+		assert.match(words, /we receive only the text you then send, never the sound/);
+		assert.match(words, /the sound may go to the browser's maker, such as Google or Apple/);
+		assert.match(words, /up to 15 seconds after you stop\. What you say in the first 3 seconds can still be added/);
+	});
+
 	test('the Privacy Policy says what goes with a report, who gets it and how to delete it', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.match(words, /Reports you send us\. When you send a report from Help and feedback, or ask your AI agent to send one/);
