@@ -7,6 +7,9 @@ export const SIGN_IN_URL = 'https://console.deploybot.dev/signin';
 /** The public demo: a visitor's own spot on a real server for 10 minutes, without an account (bot-control-plane `demo/`). */
 export const DEMO_URL = 'https://demo.deploybot.dev/';
 
+/** The assistant for visitors: the page that the landing pages' button opens in a frame (docs/site.md, "The assistant"). */
+export const CHAT_URL = `${DEMO_URL}ask`;
+
 export const SUPPORT_EMAIL = 'support@deploybot.dev';
 
 /**

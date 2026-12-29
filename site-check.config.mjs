@@ -23,6 +23,8 @@ export default {
 		// Product Kit's script that counts video plays, on the video's own page only (docs/site.md, "The hero's video").
 		{ tag: '<script src="/video-count.js" defer=""></script>', pages: ['video/player.html'] }
 	],
+	// The assistant, which Product Kit's button opens in a frame.
+	chat: 'https://demo.deploybot.dev/ask',
 	urls: [
 		'https://console.deploybot.dev',
 		'https://demo.deploybot.dev/', // the public demo
