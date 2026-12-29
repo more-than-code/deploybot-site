@@ -112,7 +112,7 @@ export const SECURITY_EN: SecurityCopy = {
 		labels: { kept: 'Kept', signs: 'Signs', checked: 'Checked by' },
 		keys: [
 			{ name: 'Your passkey', kept: 'On your device or in your password manager', signs: 'Your yes to one session', checked: 'The relay' },
-			{ name: 'The signing key', kept: "In Google's key service, which never hands it out", signs: 'A certificate for one login', checked: 'Your server' }
+			{ name: 'The signing key', kept: 'In a cloud key service, which never hands it out', signs: 'A certificate for one login', checked: 'Your server' }
 		],
 		after: [
 			'Both checks must pass before a command runs. So someone who takes over the Deploybot server still cannot start a session without you.',
@@ -268,7 +268,7 @@ export const SECURITY_CN: SecurityCopy = {
 		labels: { kept: '保存在', signs: '用来签署', checked: '由谁核对' },
 		keys: [
 			{ name: '你的通行密钥', kept: '你的设备或密码管理器中', signs: '你对一次会话的批准', checked: '中继' },
-			{ name: '签名密钥', kept: 'Google 的密钥服务中，从不交出', signs: '用于一次登录的证书', checked: '你的服务器' }
+			{ name: '签名密钥', kept: '云端密钥服务中，从不交出', signs: '用于一次登录的证书', checked: '你的服务器' }
 		],
 		after: [
 			'两处核对都通过，命令才能运行。所以，即使有人控制了 Deploybot 服务器，没有你也无法开始会话。',
@@ -421,7 +421,7 @@ export const SECURITY_TW: SecurityCopy = {
 		labels: { kept: '儲存在', signs: '用來簽署', checked: '由誰核對' },
 		keys: [
 			{ name: '你的通行金鑰', kept: '你的裝置或密碼管理工具中', signs: '你對一次工作階段的核准', checked: '中繼' },
-			{ name: '簽署金鑰', kept: 'Google 的金鑰服務中，從不交出', signs: '用於一次登入的憑證', checked: '你的伺服器' }
+			{ name: '簽署金鑰', kept: '雲端金鑰服務中，從不交出', signs: '用於一次登入的憑證', checked: '你的伺服器' }
 		],
 		after: [
 			'兩處核對都通過，指令才能執行。所以，即使有人控制了 Deploybot 伺服器，沒有你也無法開始工作階段。',
