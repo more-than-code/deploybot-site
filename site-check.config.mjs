@@ -19,7 +19,9 @@ export default {
 				'zh-tw/install.html',
 				'zh-tw/security.html'
 			]
-		}
+		},
+		// Product Kit's script that counts video plays, on the video's own page only (docs/site.md, "The hero's video").
+		{ tag: '<script src="/video-count.js" defer=""></script>', pages: ['video/player.html'] }
 	],
 	urls: [
 		'https://console.deploybot.dev',
