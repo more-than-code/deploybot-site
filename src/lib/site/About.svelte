@@ -2,7 +2,9 @@
 	// The landing page, in English and Chinese: what Deploybot is worth to a visitor, in the order of the ranking table
 	// in docs/site.md (tests/about-page.test.ts reads it). The words are in about-en.ts and about-zh.ts.
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
+	import BotIcon from '@lucide/svelte/icons/bot';
 	import CheckIcon from '@lucide/svelte/icons/check';
+	import FlagIcon from '@lucide/svelte/icons/flag';
 	import HouseIcon from '@lucide/svelte/icons/house';
 	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
 	import MessageSquareIcon from '@lucide/svelte/icons/message-square';
@@ -21,11 +23,11 @@
 
 	const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 	// Closer sides on a phone, so Get started and Try the demo stay on one row.
-	const button = `inline-flex min-h-12 items-center rounded-lg px-4 font-semibold sm:px-6 ${focus}`;
+	const button = `inline-flex min-h-12 items-center gap-2 rounded-lg px-3.5 font-semibold sm:px-6 ${focus}`;
 	const primaryButton = `fx-jumpy bg-primary text-primary-foreground hover:bg-primary/80 ${button}`;
 	const outlineButton = `fx-jumpy border-input hover:bg-muted border ${button}`;
 	// No jump on hover: the jump clips the button, and the Live tag hangs over its edge.
-	const demoButton = `fx-shine relative border-primary text-primary bg-primary/10 hover:bg-primary/20 gap-2 border-2 ${button}`;
+	const demoButton = `fx-shine relative border-primary text-primary bg-primary/10 hover:bg-primary/20 border-2 ${button}`;
 	const linkClass = `text-fx rounded-sm underline underline-offset-4 ${focus}`;
 	const h2 = 'fx-heavy fx-title mt-5';
 	const section = 'fx-enter py-14 sm:py-20';
@@ -87,7 +89,7 @@
 
 <!-- Get started never stands without the demo beside it (docs/site.md, "Landing page sections"). -->
 {#snippet startAndDemo()}
-	<a class={primaryButton} href={copy.start.href}>{copy.start.text}</a>
+	<a class={primaryButton} href={copy.start.href}><FlagIcon class="size-5 shrink-0" />{copy.start.text}</a>
 	<a class={demoButton} href={copy.demo.href}>
 		<MousePointerClickIcon class="size-5 shrink-0" />
 		<span class="grid leading-tight">{copy.demo.text} <span class="text-foreground text-xs font-medium">{copy.demo.note}</span></span>
@@ -112,9 +114,9 @@
 	<p class="text-muted-foreground mt-4 max-w-4xl text-lg">
 		{copy.pitch}
 	</p>
-	<div class="mt-6 flex flex-wrap items-center gap-3">
+	<div class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-3 sm:gap-3">
 		{@render startAndDemo()}
-		<a class={outlineButton} href={copy.agent.href}>{copy.agent.text}</a>
+		<a class={outlineButton} href={copy.agent.href}><BotIcon class="size-5 shrink-0" />{copy.agent.text}</a>
 	</div>
 	<div class="mt-5">{#if copy.picture}<HeroPicture picture={copy.picture} />{:else}<PitchVideo player="/video/player" cover={FILM.cover} title={FILM.title} length={FILM.length} words={FILM.words} />{/if}</div>
 	<div class="fx-strip mt-8" aria-hidden="true">
@@ -285,7 +287,7 @@
 	{@render label('start')}
 	<h2 id="start-title" class={h2}>{copy.closing.title}</h2>
 	<p class="text-muted-foreground mt-5 text-lg">{copy.closing.body}</p>
-	<div class="mt-8 flex flex-wrap items-center gap-3">{@render startAndDemo()}</div>
+	<div class="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3 sm:gap-3">{@render startAndDemo()}</div>
 	<div class="fx-bars mt-14" aria-hidden="true"></div>
 	<p class="fx-heavy fx-wordmark mt-8" aria-hidden="true">Deploybot</p>
 </section>

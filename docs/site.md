@@ -98,6 +98,8 @@ Try the demo stands beside Get started wherever that button is (Joe, 2026-12-29;
 with a light fill, an icon, "No account needed" and a green Live tag, so people notice it (Joe chose it from three looks,
 2026-12-29); Get started, the filled one, stays the stronger. The tag's dot pulses slowly, and a shine crosses the button once.
 The tag is fixed text: when the demo closes for longer (`DEMO_OPEN`), take it off (`live` in `about-en.ts` and `about-zh.ts`). The icon is a pointer, not a play sign, which would read as the video under it.
+Get started and Connect your AI agent have a still icon each, the flag and the robot of the Docs sections they lead to
+(Joe, 2026-12-29; DD 4fcs).
 
 The page has no command, address, part name or tool jargon; that goes on `/docs`. It never says that a person approves every
 change (the plan is confirmed through the agent), and the limit an agent can't change is the server's own list, not the catalog.
