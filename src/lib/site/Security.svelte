@@ -15,7 +15,7 @@
 	let { copy }: { copy: SecurityCopy } = $props();
 
 	type Icon = Component<{ class?: string }>;
-	const section = 'border-t py-9';
+	const section = '@container border-t py-9';
 	const text = 'mt-3 max-w-2xl';
 	const bullets = 'mt-3 max-w-2xl list-disc space-y-2 pl-5';
 </script>
@@ -67,7 +67,7 @@
 				{@render node(index + 1, index === copy.layers.rows.length - 1)}
 				<div>
 					<h3 class="pt-0.5 text-lg font-semibold">{row.name}</h3>
-					<div class="mt-2 grid gap-3 sm:grid-cols-2 sm:gap-6">
+					<div class="mt-2 grid gap-3 @min-[34rem]:grid-cols-2 @min-[34rem]:gap-6">
 						{@render side(ShieldCheckIcon, 'text-success', copy.layers.stops, row.stops)}
 						{@render side(TriangleAlertIcon, 'text-warning', copy.layers.past, row.past)}
 					</div>
@@ -88,7 +88,7 @@
 <section id="back-in" class={section} aria-labelledby="back-in-title">
 	{@render heading('back-in', copy.back.title, DoorOpenIcon)}
 	<p class={text}>{copy.back.intro}</p>
-	<div class="mt-5 grid gap-4 lg:grid-cols-3">
+	<div class="mt-5 grid gap-4 @min-[44rem]:grid-cols-3">
 		{#each copy.back.ways as way (way.title)}
 			<div class="bg-card min-w-0 rounded-lg border p-4">
 				<p class="flex items-center gap-2 text-xl font-semibold"><ClockIcon class="text-primary size-5 shrink-0" />{way.time}</p>

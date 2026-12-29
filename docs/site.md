@@ -15,15 +15,16 @@ the console's copies of these pages are no longer served there and go in a later
 
 SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
 `prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
-time and Svelte does not run in the browser. The build has three scripts. On the docs pages, `/docs-nav.js` marks the section
-being read ("Docs navigation" below). On the video's own page, `/video-count.js` counts plays ("The hero's video" below). On every page, GoatCounter counts page views
+time and Svelte does not run in the browser. The build has four scripts. On the docs pages, `/docs-nav.js` marks the section
+being read ("Docs navigation" below). On the video's own page, `/video-count.js` counts plays ("The hero's video" below). On the pages with
+the assistant, `/site-chat.js` works its panel ("The assistant" below). On every page, GoatCounter counts page views
 (Joe, 2026-12-13), with site code `deploybot` (`https://deploybot.goatcounter.com/count`); it sets no cookie, and
 the Privacy Policy names it. The public demo sends its own counts to the same site code (bot-control-plane `demo/README.md`, "Counting visits").
 After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
 `version.json` file that is not listed under `scripts` in `site-check.config.mjs`, then `site-check count` puts GoatCounter's script on every page and the 404
 page, but not in the video's frame (`noindex`). Product Kit pins the script's version and hash, so a changed script
 does not run; the code is `goatcounter` in `site-check.config.mjs`. Never add the script by hand as well. `pnpm dev`
-has no GoatCounter. `build/` then holds only HTML, CSS, images, text files, `docs-nav.js` and `video-count.js`.
+has no GoatCounter. `build/` then holds only HTML, CSS, images, text files, `docs-nav.js`, `video-count.js` and `site-chat.js`.
 
 Cloudflare adds one more counter to the live site: Web Analytics (`https://static.cloudflareinsights.com/beacon.min.js`), switched on
 in the Cloudflare dashboard, not in this repo (Joe, 2026-12-23). `pnpm guard` can't see it. The Privacy Policy describes it from
@@ -202,8 +203,18 @@ the footer, with our words. The chat is a page of the demo server, `https://demo
 in a frame that loads only when the button is pressed. Its address is `chat` in `site-check.config.mjs`, and `CHAT_URL` in `src/lib/site/links.ts`.
 
 - That server lets only `https://deploybot.dev` show the page in a frame, so on a preview host the panel stays empty.
-- It has no script of ours. So Escape closes the panel only while the focus is outside the chat; the Close button and a click outside
-  always do. Product Kit's optional script for Escape inside the chat waits for a fix there (Product Kit DD 3hoj; spec, D9).
+- It opens small. Its Enlarge button makes it a pane beside the page from 1200 px, and a larger box from 641 px; a phone has no such
+  button (Joe, 2026-12-29, "Side pane, with a small script"; DD o0zt). Product Kit's script `/site-chat.js`
+  (`src/routes/site-chat.js/+server.ts`) does this. If the script fails to load, the small panel
+  still opens and closes; with JavaScript off, the kit hides the button, because the chat needs it.
+- A link to this site in an answer changes the page, and the chat stays open; on a phone the chat closes so that the page shows. The
+  script keeps two words in the tab's `sessionStorage`, open or closed and large or small, which the Privacy Policy names ("Technical data").
+- The assistant's prompt lists the docs pages and the section ids it may link to (bot-control-plane `demo/ask.go`, "Pages you can send
+  them to"): rename or remove one of them there too.
+- With the pane open a page has 416 px less than the window, so the wide layouts of the docs pages go by the room of
+  their section (`@container`), not by the window's width.
+- The frame may ask for the microphone, for dictation. The site sends no `Permissions-Policy` header; one that turns the microphone
+  off would break it.
 - What the chat sends and keeps is in the Privacy Policy, "The assistant and AI agents": change both together.
 - To take the chat off the site, remove `SiteChat` from the layout. To close only the chat, set `DEMO_ASK=off` on the demo entry.
 
