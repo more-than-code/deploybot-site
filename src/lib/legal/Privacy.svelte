@@ -62,7 +62,9 @@
 			console's version. We pass the report on to our issue tracker with your role in Deploybot and the language you
 			use, but without your name or email address. We can see who sent a report, so that we can answer you.
 			You can add pictures. We pass them on without the place, time and device they may hold and without their
-			file names, but with everything they show, and we keep no copy in Deploybot.
+			file names, but with everything they show. We also keep a smaller, encrypted copy of each, so that you can see
+			what you sent under My reports. Only you can open it in Deploybot. When you delete the report or your
+			account, the copy can no longer be opened, and its file is removed, normally within a day.
 		</li>
 		<li>
 			<strong>Check for robots.</strong> When many people sign up or reset a password on the same day, the
@@ -209,6 +211,10 @@
 			receives the reports you send us, without your name or email address.
 		</li>
 		<li>
+			<strong>Supabase</strong> stores the smaller copies of the pictures in your reports, in Sydney, Australia. It
+			receives them encrypted, without your name or email address.
+		</li>
+		<li>
 			<strong>Anthropic</strong> provides the AI model behind our assistant. It receives your messages in those chats and
 			what the assistant looks up to answer you, and the visitors' chats it sums up for us once a week.
 		</li>
@@ -223,8 +229,9 @@
 		</li>
 	</ul>
 	<p>
-		Your data is stored and processed in the United States, which may be outside your country.
-		Only the public demo's sample apps run in New Zealand.
+		Your data is stored and processed in the United States, which may be outside your country. There are two
+		exceptions: the public demo's sample apps run in New Zealand, and the copies of the pictures in your reports are stored
+		in Australia.
 		Google sign-in, GitHub sign-in, Resend, Anthropic, GoatCounter and Cloudflare may process data in other regions.
 	</p>
 
