@@ -141,7 +141,8 @@
 			projects, the names of your hosts, projects and services, and recent log lines of a service it looks into. A program
 			takes out secrets it recognises before anything is sent or saved, but it cannot find every one. We keep your chats
 			for 30 days, and you can delete one sooner. Log lines are not saved, except those the assistant quotes in an answer.
-			We also record what each answer cost, without its text.
+			We also record what each answer
+			cost, without its text, and keep that for 90 days, even if you delete your account.
 		</li>
 	</ul>
 	<p>
