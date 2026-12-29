@@ -70,8 +70,8 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
 - Dark mode follows the system: the Tailwind `dark` variant is `@media (prefers-color-scheme: dark)`
   and the dark tokens sit in the same media query. No script, no cookie, no theme switch (the apex has
   only ever run in system mode).
-- Try the demo in the hero goes to `https://demo.deploybot.dev/`, the public demo (bot-control-plane `demo/`; DD 0fy2). Its page is in English,
-  so the Chinese pages say so on the button. The Privacy Policy has a "Public demo" entry: change both together.
+- Try the demo in the hero goes to `https://demo.deploybot.dev/`, the public demo (bot-control-plane `demo/`; DD 0fy2). Its page is in
+  English and both Chinese; the Chinese pages open it in their own with `?lang=zh-CN` and `?lang=zh-TW`. The Privacy Policy has a "Public demo" entry: change both together.
 - Get started on `/` goes to `/docs#start`; the header's Sign in, on every page, goes to
   `https://console.deploybot.dev/signin` (`src/lib/site/links.ts`). Until 2026-12-23 both went to the console, so the header
   left Sign in out on `/`.
