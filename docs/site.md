@@ -18,7 +18,8 @@ SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layou
 time and Svelte does not run in the browser. The build has two scripts. On the docs pages, `/docs-nav.js` marks the section
 being read ("Docs navigation" below). On every page, GoatCounter counts page views
 (Joe, 2026-12-13), with site code `deploybot` (`https://deploybot.goatcounter.com/count`); it sets no cookie, and
-the Privacy Policy names it. After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
+the Privacy Policy names it. The public demo sends its own counts to the same site code (bot-control-plane `demo/README.md`, "Counting visits").
+After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
 `version.json` file that is not listed under `scripts` in `site-check.config.mjs`, then `site-check count` puts GoatCounter's script on every page and the 404
 page, but not in the video's frame (`noindex`). Product Kit pins the script's version and hash, so a changed script
 does not run; the code is `goatcounter` in `site-check.config.mjs`. Never add the script by hand as well. `pnpm dev`

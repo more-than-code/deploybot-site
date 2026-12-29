@@ -74,13 +74,16 @@
 			"AI assistants and AI agents" below says where that goes and how long it is kept.
 		</li>
 		<li>
-			<strong>Site visits.</strong> On deploybot.dev we count page views with GoatCounter: the page
+			<strong>Site visits.</strong> On deploybot.dev and on the public demo's page we count page views with GoatCounter: the page
 			address, the referring site, the browser and screen size, and the country worked out from your
 			IP address. GoatCounter sets no cookies. It holds your IP address and browser details in memory
 			for less than a day after your last visit, to avoid counting you twice and to limit repeated
 			requests. When GoatCounter restarts, it saves some of them to its database for a short time and
 			deletes them from there when it starts again. It does not store your IP address with the visit
-			counts. We also use Cloudflare Web Analytics, which measures page views and how fast pages load: the page address,
+			counts. With GoatCounter we also count how many visitors start the demo, deploy in it, open its console, write
+			to its assistant or go on to create an account, and how many open our chat on deploybot.dev. It
+			receives only that this happened, with the same details as for a page view, never what you type.
+			On deploybot.dev we also use Cloudflare Web Analytics, which measures page views and how fast pages load: the page address,
 			the referring site, your country, browser, operating system and type of device. Cloudflare says
 			it uses no cookies or browser storage, and does not fingerprint visitors or track them across
 			websites.
@@ -174,7 +177,7 @@
 			<strong>Anthropic</strong> provides the AI model behind our assistants. It receives your messages in those chats and
 			what the assistant looks up to answer you.
 		</li>
-		<li><strong>GoatCounter</strong> counts page views on deploybot.dev.</li>
+		<li><strong>GoatCounter</strong> counts page views on deploybot.dev and the public demo's page, and the steps visitors take in the demo.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and the public demo's page, and measures visits to deploybot.dev
 			with Cloudflare Web Analytics. Its Turnstile runs the check for robots in the console, in the demo and before a visitors' chat.
