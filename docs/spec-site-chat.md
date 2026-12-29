@@ -1,0 +1,87 @@
+# A support chat on the landing page
+
+Rev 2, 2026-12-28 (what changed since the approval is listed at the end). **Rev 1 approved by Joe on 2026-12-28 (decision card: "Approve the design"). Being built; not live. Putting the button on the site still needs Joe's yes ("Turning it on").** Defect Drainer `DEF-20261228-support-chat-for-visitors-on-deploybot-d-whov` (requirement, P2). Tier 3: a new flow that strangers reach. Three pull requests: bot-control-plane (`demo/`, [PR 354](https://github.com/more-than-code/bot-control-plane/pull/354), merged into `dev`), then in this repository the Privacy Policy with this spec, and last the button. No api-v1 change and no migration.
+
+Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a decision card the same day Joe chose **a frame that opens on click**: the demo server runs the chat, so the site still needs no chat script; questions only, a robot check first, at most US$1 a day.
+
+## What a visitor gets
+
+1. A button, **Ask a question**, in the bottom right corner of the landing page, in English, Simplified and Traditional Chinese.
+2. It opens a small panel in that corner (on a phone, most of the screen) with the chat, a few questions to start with, and a line that says it is an AI and that messages go to Anthropic.
+3. The robot check runs when the first question is sent. Most people see nothing of it.
+4. Answers come from the same public facts as the other chats, in the visitor's language. What the facts do not say, the chat does not know; it then names support@deploybot.dev.
+5. It has no tools. It cannot look at an account or a server, deploy, or send a report. For trying it points to the demo, for an own server to sign-up, for a problem in an account to Help in the console.
+
+## Decisions
+
+| # | Question | Proposal |
+|---|---|---|
+| D1 | How it opens without a script | A button with `popovertarget` and a panel with `popover`, both plain HTML, around `<iframe loading="lazy">`. Tried in Chromium on 2026-12-28: the frame is asked for only after the click. A browser that has no popovers shows a plain link to the same page instead. |
+| D2 | Where the chat runs | A page `/ask` of the demo server at `demo.deploybot.dev`, from the code of the demo page's chat (bot-control-plane PR 352). It works also while the demo itself is closed. |
+| D3 | Who may put it in a frame | Only `https://deploybot.dev`, and only the page `/ask` (`frame-ancestors`, no `X-Frame-Options` there). Every other page of the demo stays unframeable. The page `/ask` holds no button that changes anything. |
+| D4 | Limits | 10 messages of 500 characters in a conversation, 20 messages a day and 5 new conversations a day per address, 600 tokens an answer, 10 answers at once, US$1 a day for all. Its own budget: it cannot use up the demo chat's US$2, nor the reverse. |
+| D5 | What is kept | Nothing. The conversation is in memory for 30 minutes after the last message, at most 500 of them. The log says that a message came, never what it said. |
+| D6 | The key | The demo chat's own key and workspace, with the monthly limit of US$70 for both. No third key. The two daily budgets together can reach US$3, so a month of full days would end both chats early. |
+| D7 | Which pages | The landing page and the two Chinese overviews. Docs can follow when people use it. |
+| D8 | Shared parts | The button with its panel is not specific to Deploybot, so it is Product Kit's `SiteChat` (`site/v0.5.0`), checked by `site-check/v0.4.0`, as the film's frame is. The chat's screen, guardrail and limits are the kit's already. |
+| D9 | Escape while typing | A key pressed inside a frame never reaches the page around it, so Escape closes the panel only while the focus is outside the chat. The Close button and a click outside always close it. The button goes live like this, with no script of ours, as Joe approved. Product Kit has an optional script of a few lines that closes the panel from inside too. It would change the site's rule of no script of ours, so it needs Joe's word, and it waits for Product Kit's fix for Safari's engine (DD 3hoj). |
+
+## How it is made
+
+**bot-control-plane, `demo/`**
+
+| Route | What it does |
+|---|---|
+| `GET /ask` | The page, with the header of D3. `?lang=zh-CN` or `zh-TW` picks its words. |
+| `POST /demo/ask/start` | `{"turnstile": "…"}`: the robot check, then a conversation behind an HttpOnly, SameSite=Strict, `__Host-` cookie of its own. |
+| `POST /demo/ask` | One message and its streamed answer, as `POST /demo/chat`. |
+| `POST /demo/ask/{turn_id}/stop` | Stops the answer. |
+
+Every POST keeps the demo's check of the page's own origin and header. The rules are a second set for the kit's guardrail (`Name: "ask"`, visitors, no tools), with the topics "what Deploybot is and does, and how to start with it". `deploybot.dev` and `demo.deploybot.dev` are one site to a browser, so the cookie works in the frame without being a third-party cookie. This conversation and a demo visit know nothing of each other.
+
+**This repository**
+
+- The button and panel on the three pages, with their words. The address of the frame joins `urls` in `site-check.config.mjs`.
+- `AGENTS.md` and `docs/site.md` name the frame.
+- Privacy Policy, in a pull request of its own that is live before the chat's key is saved, since it is wrong from the day a chat is on: "Deploybot itself calls no AI service" goes. In its place: what the chats send to Anthropic, that the visitors' chats are not kept by us, what Anthropic keeps and for how long (from its API terms as they read that day), and Cloudflare's robot check on the chat. One edit covers the console's assistant, the demo's chat and this one.
+
+## What can go wrong
+
+| Case | What happens |
+|---|---|
+| Someone uses it as a free AI | The topic check comes first, on every message, and answers off-topic ones with one line. The limits of D4 hold whatever the model does. |
+| A flood of messages | The day's US$1 ends and the chat says so, with the support address. The site, the demo and the console do not notice. |
+| A made-up or wrong answer | The chat has only the public facts and is told to say when it does not know. The line under the box says that it is an AI. About 20 real questions are tried before it opens, and the wrong ones are fixed in the facts file, which helps every agent. |
+| A question that tries to make it promise something | It has no price list, no tool and no way to send anything. Nothing it says is stored or acted on. |
+| The demo server is down | The panel shows the browser's own error. The support address stays in the footer. |
+| Mainland China | Cloudflare's check may not load there; the panel then shows the support address. |
+| Memory on us1 (about 220 MB free) | The page is part of the demo's build and the conversations are at most a few MB. Measured before opening. |
+
+## Turning it on
+
+1. The pull requests are reviewed, the first with the security lens. The server release is live, still without the chat, and so is the Privacy Policy.
+2. The key is saved and the demo page's chat has passed its trial.
+3. About 20 real questions through `/ask`, before any link to it. Cost, delay and wrong answers are written here.
+4. Joe says yes. Then the button's pull request is merged, which puts it on the page.
+
+Off again: revert the site's pull request, or set `DEMO_ASK=off` and deploy the demo entry again; `/ask` then shows the support address.
+
+## Acceptance
+
+1. The landing page loads nothing from `demo.deploybot.dev` until the button is pressed, and the build holds no new script.
+2. Keyboard only: the button opens the panel, Escape closes it while the focus is outside the chat, the Close button always, and the focus returns to the button.
+3. At 390x844 and 1280x900, light and dark, in three languages: nothing scrolls sideways and the button covers no other control.
+4. An off-topic question gets the one line. The 11th message is refused without a model call. At US$1 the chat rests, and the demo's chat goes on.
+5. Without a passed robot check no model is called.
+6. No page but `deploybot.dev` can show `/ask` in a frame, and no page can show any other page of the demo in one.
+7. No log line holds a message or the key.
+
+## Tests
+
+The kit's `guardrailtest` over the route; the routes without a cookie, with another conversation's cookie and from another origin; the two budgets apart; the headers of `/ask` and of every other page; the site's build and guard tests, and the panel opened in a browser.
+
+## Changes since rev 1
+
+- D9 is new: Escape cannot close the panel from inside the frame without a script. Rev 1 promised both "no script" and "Escape closes". It goes live without the script (2026-12-29).
+- The Privacy Policy has its own pull request, because it must be live before the key and the button comes only after the trial.
+- D8 names Product Kit's release. D6 says what the two daily budgets add up to.

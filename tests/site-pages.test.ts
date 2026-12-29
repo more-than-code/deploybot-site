@@ -311,6 +311,17 @@ describe('site pages', () => {
 		assert.match(processors, /Only the public demo's sample apps run in New Zealand/);
 	});
 
+	test('the Privacy Policy says what our AI assistants send to Anthropic, and how long a chat is kept', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.doesNotMatch(words, /calls no AI service/);
+		assert.match(words, /are sent to Anthropic, whose AI model writes the answers/);
+		assert.match(words, /until 30 minutes after your last message, or until your demo visit ends/);
+		assert.match(words, /recent log lines of a service it looks into/);
+		assert.match(words, /We keep your chats for 30 days, and you can delete one sooner/);
+		assert.match(words, /deletes what it receives and writes within 30 days\. It keeps it longer/);
+		assert.match(words.slice(words.indexOf('Who processes your data')), /Anthropic ?provides the AI model behind our assistants/);
+	});
+
 	test('the Privacy Policy says what goes with a report, who gets it and how to delete it', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.match(words, /Reports you send us\. When you send a report from Help and feedback, or ask your AI agent to send one/);
