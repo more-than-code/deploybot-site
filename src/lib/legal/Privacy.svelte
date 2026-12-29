@@ -76,8 +76,8 @@
 			is removed when your visit ends.
 		</li>
 		<li>
-			<strong>Chats with our AI assistants.</strong> What you type in one, and what it looks up to answer you. The section
-			"AI assistants and AI agents" below says where that goes and how long it is kept.
+			<strong>Chats with our assistant.</strong> What you type in one, and what it looks up to answer you. The section
+			"The assistant and AI agents" below says where that goes and how long it is kept.
 		</li>
 		<li>
 			<strong>Site visits.</strong> On deploybot.dev and on the public demo's page we count page views with GoatCounter: the page
@@ -87,7 +87,7 @@
 			requests. When GoatCounter restarts, it saves some of them to its database for a short time and
 			deletes them from there when it starts again. It does not store your IP address with the visit
 			counts. With GoatCounter we also count how many visitors start the demo, deploy in it, open its console, write
-			to its assistant or go on to create an account, how many open our chat on deploybot.dev, and how many play the
+			to its assistant or go on to create an account, how many open the assistant on deploybot.dev, and how many play the
 			video there and how much of it they watch, in steps from 3 seconds to the end. It
 			receives only that this happened, with the same details as for a page view, never what you type.
 			On deploybot.dev we also use Cloudflare Web Analytics, which measures page views and how fast pages load: the page address,
@@ -130,9 +130,9 @@
 		notifications in the console's account menu.
 	</p>
 
-	<h2>AI assistants and AI agents</h2>
+	<h2>The assistant and AI agents</h2>
 	<p>
-		In some places you can chat with an AI assistant of ours. Each says so before you write. Your messages, and what the
+		In some places you can chat with our assistant, which is an AI. Each place says so before you write. Your messages, and what the
 		assistant looks up to answer them, are sent to Anthropic, whose AI model writes the answers. Using a chat is your choice,
 		and everything else works without it. Please do not write passwords, keys or other private details in one.
 	</p>
@@ -160,7 +160,8 @@
 		</li>
 		<li>
 			<strong>In the console</strong>, when you are signed in. The assistant can read what you can see: the status of your
-			projects, the names of your hosts, projects and services, and recent log lines of a service it looks into. A program
+			projects, the names of your hosts, projects and services, recent log lines of a service it looks into, and the titles
+			and dates of the reports you sent us. A program
 			takes out secrets it recognises before anything is sent or saved, but it cannot find every one. We keep your chats
 			for 30 days, and you can delete one sooner. Log lines are not saved, except those the assistant quotes in an answer.
 			We also record what each answer
@@ -197,13 +198,13 @@
 			receives the reports you send us, without your name or email address.
 		</li>
 		<li>
-			<strong>Anthropic</strong> provides the AI model behind our assistants. It receives your messages in those chats and
+			<strong>Anthropic</strong> provides the AI model behind our assistant. It receives your messages in those chats and
 			what the assistant looks up to answer you, and the visitors' chats it sums up for us once a week.
 		</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev and the public demo's page, the steps visitors take in the demo, and plays of the video on deploybot.dev.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and the public demo's page, and measures visits to deploybot.dev
-			with Cloudflare Web Analytics. Its Turnstile runs the check for robots in the console, in the demo and before a visitors' chat.
+			with Cloudflare Web Analytics. Its Turnstile runs the check for robots in the console, in the demo and before a visitor's first question to the assistant.
 		</li>
 		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the

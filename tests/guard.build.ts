@@ -85,7 +85,7 @@ describe('built site guard', () => {
 		assert.match(hero, /src="\/video\/pitch-2-cover\.webp"/);
 		assert.match(hero, /<iframe\b[^>]*src="\/video\/player"/);
 		assert.match(hero, /Watch the video[\s\S]*1:00/);
-		assert.equal(hero.match(/<(video|iframe|figure|img|svg)\b/g)?.length, 3, 'the cover, its play icon and the frame');
+		assert.equal(hero.match(/<(video|iframe|figure|img|svg)\b/g)?.length, 4, 'the icon of Try the demo, then the cover, its play icon and the frame');
 		const page = file('video/player.html');
 		assert.match(page, /<video controls autoplay playsinline poster="\/video\/pitch-2-cover\.webp" src="\/video\/pitch-4\.mp4"/);
 		assert.match(page, /<meta name="robots" content="noindex">/);

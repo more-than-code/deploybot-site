@@ -90,9 +90,14 @@ the sections changes the table in the same pull request; a new rank needs Joe's 
 | `fit` | Is it for me? | 3 | two cards, one line on what it does not do, one line on the Linux systems tested, link to Docs |
 | `limits` | What can my agent not do? | 3 | two short lists, one line on protected projects, links to Docs |
 | `source` | Can I check it or host it myself? | 5 | two sentences, link to Docs |
-| `start` | How do I begin? | 1 | closing band, repeats the hero's first button |
+| `start` | How do I begin? | 1 | closing band, repeats the hero's first two buttons |
 
 The Chinese landing pages have the same sections, and `region` (what to know before starting there) after `fit`; the header links to it.
+
+Try the demo stands beside Get started wherever that button is (Joe, 2026-12-29; DD 8sjy). It has its own look, a blue outline
+with a light fill, an icon, "No account needed" and a green Live tag, so people notice it (Joe chose it from three looks,
+2026-12-29); Get started, the filled one, stays the stronger. The tag's dot pulses slowly, and a shine crosses the button once.
+The tag is fixed text: when the demo closes for longer (`DEMO_OPEN`), take it off (`live` in `about-en.ts` and `about-zh.ts`). The icon is a pointer, not a play sign, which would read as the video under it.
 
 The page has no command, address, part name or tool jargon; that goes on `/docs`. It never says that a person approves every
 change (the plan is confirmed through the agent), and the limit an agent can't change is the server's own list, not the catalog.
@@ -131,7 +136,7 @@ that, "On this page" under the header opens the same list. The links and the lis
 The landing page, in each language, takes its style from the Marketing OS landing page (Joe, 2026-12-25; DD rk5g):
 falling digits and scan lines behind the page, a headline typed with a block cursor, small spaced labels behind an
 accent square, very large tight headings closed by a small square, a running strip of the four value titles under the
-hero, rows on hairlines with one plain icon each, a light that runs along the lines of the how-it-works picture, buttons that jump once
+hero, a shine and a pulsing dot on Try the demo, rows on hairlines with one plain icon each, a light that runs along the lines of the how-it-works picture, buttons that jump once
 on hover, sections that fade and rise as they scroll in, and a closing poster with the product's name very large over
 a row of bars.
 
@@ -154,6 +159,8 @@ a row of bars.
   where the browser can tie an animation to scrolling (`animation-timeline: view()`); elsewhere they are simply shown.
 - The idea is Marketing OS's; the code, class names and values are our own, and none of its pictures or video is used.
   Its repository is private: do not copy from it or from its stylesheet.
+- The closing band has `overflow-clip`, not `overflow-hidden`: a hidden box counts as a scroller, so the shine there would
+  follow it and never run.
 - To see a whole page in one screenshot, give the browser a viewport as tall as the page: a full-page capture leaves the
   sections that have not scrolled in invisible.
 
@@ -180,6 +187,22 @@ Above 640 px everything is in one row, which scrolls away with the page; at 640 
 Menu, and stays at the top. From 641 to 704 px the Chinese rows are set closer and a little smaller, so the logo keeps its shape.
 The page links' icons show from 800 px and in Menu; from 641 to 799 px the row has their words only.
 A new page under another page needs a `WayBack`, unless it stands in the docs navigation.
+
+## The assistant
+
+Every AI chat of ours is called Assistant (助手, 助理), here, in the demo and in the console, and by no other name (Joe, 2026-12-29;
+bot-control-plane `console/docs/i18n-terms.md`). "Chat" is one conversation.
+
+The three landing pages have a button in the bottom corner, **Ask the assistant**, which opens the assistant (Joe, 2026-12-28;
+DD whov; design: `docs/spec-site-chat.md`). The button and its panel are Product Kit's `SiteChat`; the layout puts them on a landing page after
+the footer, with our words. The chat is a page of the demo server, `https://demo.deploybot.dev/ask` (bot-control-plane `demo/ask.go`),
+in a frame that loads only when the button is pressed. Its address is `chat` in `site-check.config.mjs`, and `CHAT_URL` in `src/lib/site/links.ts`.
+
+- That server lets only `https://deploybot.dev` show the page in a frame, so on a preview host the panel stays empty.
+- It has no script of ours. So Escape closes the panel only while the focus is outside the chat; the Close button and a click outside
+  always do. Product Kit's optional script for Escape inside the chat waits for a fix there (Product Kit DD 3hoj; spec, D9).
+- What the chat sends and keeps is in the Privacy Policy, "The assistant and AI agents": change both together.
+- To take the chat off the site, remove `SiteChat` from the layout. To close only the chat, set `DEMO_ASK=off` on the demo entry.
 
 ## The hero's video
 
