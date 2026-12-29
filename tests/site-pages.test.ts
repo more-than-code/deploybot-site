@@ -353,6 +353,14 @@ describe('site pages', () => {
 		assert.match(words, /When GoatCounter restarts, it saves some of them to its database for a short time/);
 	});
 
+	test('the Privacy Policy says that the public demo counts visits and steps, and never what a visitor types', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /On deploybot\.dev and on the public demo's page we count page views with GoatCounter/);
+		assert.match(words, /how many visitors start the demo, deploy in it, open its console, write to its assistant or go on to create an account, and how many open our chat on deploybot\.dev/);
+		assert.match(words, /only that this happened, with the same details as for a page view, never what you type/);
+		assert.match(words.slice(words.indexOf('Who processes your data')), /GoatCounter ?counts page views on deploybot\.dev and the public demo's page, and the steps visitors take in the demo/);
+	});
+
 	test('the site layout has header, main and footer with the sign-in and footer links', () => {
 		const { body } = render(SiteLayout, { props: { children: child(), data: DATA } });
 		for (const tag of ['<header', '<main', '<footer']) assert.ok(body.includes(tag), tag);
