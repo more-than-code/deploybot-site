@@ -434,8 +434,11 @@ body {
 	}
 }
 
-/* A hover makes the page's buttons jump once. Their shape stays the header button's. */
-.fx-jumpy:hover {
+/* A hover makes the page's buttons jump once. Their shape stays the header button's. The video's and the
+   assistant's buttons are Product Kit's, so they are named here; on the docs pages the assistant's stays plain, like the rest there. */
+.fx-jumpy:hover,
+[data-site-video] summary:hover > .play,
+body:has(.fx-digits) [data-site-chat] > .open:hover {
 	animation: fx-jump 0.24s steps(1, end) 1;
 }
 @keyframes fx-jump {
@@ -632,6 +635,8 @@ body {
 	.fx-trace,
 	.fx-enter,
 	.fx-jumpy:hover,
+	[data-site-video] summary:hover > .play,
+	body:has(.fx-digits) [data-site-chat] > .open:hover,
 	.fx-shine::before,
 	.fx-enter .fx-shine::before,
 	.fx-live::before,

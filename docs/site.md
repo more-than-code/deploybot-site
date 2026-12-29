@@ -140,7 +140,7 @@ The landing page, in each language, takes its style from the Marketing OS landin
 falling digits and scan lines behind the page, a headline typed with a block cursor, small spaced labels behind an
 accent square, very large tight headings closed by a small square, a running strip of the four value titles under the
 hero, a shine and a pulsing dot on Try the demo, rows on hairlines with one plain icon each, a light that runs along the lines of the how-it-works picture, buttons that jump once
-on hover, sections that fade and rise as they scroll in, and a closing poster with the product's name very large over
+on hover (the video's and the assistant's, which are Product Kit's, too: `app.css` names them), sections that fade and rise as they scroll in, and a closing poster with the product's name very large over
 a row of bars.
 
 - Only the landing page. Docs, the guides, Privacy, Terms and the 404 page are for reading and stay plain; the header
