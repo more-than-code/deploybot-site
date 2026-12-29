@@ -20,7 +20,7 @@ Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a
 | D2 | Where the chat runs | A page `/ask` of the demo server at `demo.deploybot.dev`, from the code of the demo page's chat (bot-control-plane PR 352). It works also while the demo itself is closed. |
 | D3 | Who may put it in a frame | Only `https://deploybot.dev`, and only the page `/ask` (`frame-ancestors`, no `X-Frame-Options` there). Every other page of the demo stays unframeable. The page `/ask` holds no button that changes anything. |
 | D4 | Limits | 10 messages of 500 characters in a conversation, 20 messages a day and 5 new conversations a day per address, 600 tokens an answer, 10 answers at once, US$1 a day for all. Its own budget: it cannot use up the demo chat's US$2, nor the reverse. |
-| D5 | What is kept | Nothing. The conversation is in memory for 30 minutes after the last message, at most 500 of them. The log says that a message came, never what it said. |
+| D5 | What is kept | An ended chat for 30 days, without anything that says whose it was, unless the visitor pressed "Don't keep this chat" (Joe, 2026-12-29; bot-control-plane `docs/spec-visitor-questions.md`). Until the owner switches keeping on, nothing. The running conversation is in memory for 30 minutes after the last message, at most 500 of them. The log says that a message came, never what it said. |
 | D6 | The key | The demo chat's own key and workspace, with the monthly limit of US$70 for both. No third key. The two daily budgets together can reach US$3, so a month of full days would end both chats early. |
 | D7 | Which pages | The landing page, the two Chinese overviews, and since 2026-12-29 every docs page in the three languages (Joe: "it should be also displayed from docs page"; DD o0zt). |
 | D8 | Shared parts | The button with its panel is not specific to Deploybot, so it is Product Kit's `SiteChat` (since `site/v0.5.0`), checked by `site-check` (since v0.4.0), as the film's frame is. The chat's screen, guardrail and limits are the kit's already. |
@@ -52,7 +52,7 @@ Every POST keeps the demo's check of the page's own origin and header. The rules
 | Someone uses it as a free AI | The topic check comes first, on every message, and answers off-topic ones with one line. The limits of D4 hold whatever the model does. |
 | A flood of messages | The day's US$1 ends and the chat says so, with the support address. The site, the demo and the console do not notice. |
 | A made-up or wrong answer | The chat has only the public facts and is told to say when it does not know. The line under the box says that it is an AI. About 20 real questions are tried before it opens, and the wrong ones are fixed in the facts file, which helps every agent. |
-| A question that tries to make it promise something | It has no price list, no tool and no way to send anything. Nothing it says is stored or acted on. |
+| A question that tries to make it promise something | It has no price list, no tool and no way to send anything. Nothing it says is acted on. |
 | The demo server is down | The panel shows the browser's own error. The support address stays in the footer. |
 | Mainland China | Cloudflare's check may not load there; the panel then shows the support address. |
 | Memory on us1 (about 220 MB free) | The page is part of the demo's build and the conversations are at most a few MB. Measured before opening. |
