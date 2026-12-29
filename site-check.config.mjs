@@ -19,9 +19,7 @@ export default {
 				'zh-tw/install.html',
 				'zh-tw/security.html'
 			]
-		},
-		// Product Kit's script that closes the visitors' chat on Escape while they type in it (docs/site.md, "Support chat").
-		{ tag: '<script src="/site-chat.js" defer=""></script>', pages: ['index.html', 'zh-cn.html', 'zh-tw.html'] }
+		}
 	],
 	// The visitors' chat, which Product Kit's button opens in a frame.
 	chat: 'https://demo.deploybot.dev/ask',

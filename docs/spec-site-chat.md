@@ -24,7 +24,7 @@ Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a
 | D6 | The key | The demo chat's own key and workspace, with the monthly limit of US$70 for both. No third key. The two daily budgets together can reach US$3, so a month of full days would end both chats early. |
 | D7 | Which pages | The landing page and the two Chinese overviews. Docs can follow when people use it. |
 | D8 | Shared parts | The button with its panel is not specific to Deploybot, so it is Product Kit's `SiteChat` (`site/v0.5.0`), checked by `site-check/v0.4.0`, as the film's frame is. The chat's screen, guardrail and limits are the kit's already. |
-| D9 | Escape while typing | A key pressed inside a frame never reaches the page around it, so without a script Escape closes the panel only while the focus is outside the chat. Product Kit has an optional script of a few lines (`/site-chat.js`) that closes the panel when the chat's page, and only that page, sends one fixed word. It stores and sends nothing. **Added after Joe approved the design, and it changes the site's rule of no script of ours. It is the project coordinator's choice of 2026-12-28, not yet Joe's: the button's pull request says so, and Joe decides by merging it. Without it, only `script` on `SiteChat` and the file go.** The chat's page sends the word once Product Kit's web package has that part. |
+| D9 | Escape while typing | A key pressed inside a frame never reaches the page around it, so Escape closes the panel only while the focus is outside the chat. The Close button and a click outside always close it. The button goes live like this, with no script of ours, as Joe approved. Product Kit has an optional script of a few lines that closes the panel from inside too. It would change the site's rule of no script of ours, so it needs Joe's word, and it waits for Product Kit's fix for Safari's engine (DD 3hoj). |
 
 ## How it is made
 
@@ -42,7 +42,7 @@ Every POST keeps the demo's check of the page's own origin and header. The rules
 **This repository**
 
 - The button and panel on the three pages, with their words. The address of the frame joins `urls` in `site-check.config.mjs`.
-- `AGENTS.md` and `docs/site.md` name the frame and the script of D9.
+- `AGENTS.md` and `docs/site.md` name the frame.
 - Privacy Policy, in a pull request of its own that is live before the chat's key is saved, since it is wrong from the day a chat is on: "Deploybot itself calls no AI service" goes. In its place: what the chats send to Anthropic, that the visitors' chats are not kept by us, what Anthropic keeps and for how long (from its API terms as they read that day), and Cloudflare's robot check on the chat. One edit covers the console's assistant, the demo's chat and this one.
 
 ## What can go wrong
@@ -68,8 +68,8 @@ Off again: revert the site's pull request, or set `DEMO_ASK=off` and deploy the 
 
 ## Acceptance
 
-1. The landing page loads nothing from `demo.deploybot.dev` until the button is pressed, and the build holds no new script but the one of D9.
-2. Keyboard only: the button opens the panel, Escape closes it (while the focus is in the chat, only with the script of D9), and the focus returns to the button.
+1. The landing page loads nothing from `demo.deploybot.dev` until the button is pressed, and the build holds no new script.
+2. Keyboard only: the button opens the panel, Escape closes it while the focus is outside the chat, the Close button always, and the focus returns to the button.
 3. At 390x844 and 1280x900, light and dark, in three languages: nothing scrolls sideways and the button covers no other control.
 4. An off-topic question gets the one line. The 11th message is refused without a model call. At US$1 the chat rests, and the demo's chat goes on.
 5. Without a passed robot check no model is called.

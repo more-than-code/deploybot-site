@@ -86,7 +86,7 @@ const DATA = { updated: '2026-12-05' };
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoints are the video\'s page and the scripts of the docs navigation and the chat, and the only server load the Updated date', () => {
+	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoints are the video\'s page and the docs navigation\'s script, and the only server load the Updated date', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.server.ts',
 			'src/routes/+layout.svelte',
@@ -98,7 +98,6 @@ describe('site pages', () => {
 			'src/routes/docs/security/+page.svelte',
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
 			'src/routes/privacy/+page.svelte',
-			'src/routes/site-chat.js/+server.ts',
 			'src/routes/terms/+page.svelte',
 			'src/routes/video/player/+server.ts',
 			'src/routes/zh-cn/+page.svelte',
@@ -256,6 +255,7 @@ describe('site pages', () => {
 			assert.equal(body.match(/data-site-chat/g)?.length, 1, path);
 			assert.match(body, new RegExp(`<iframe\\b[^>]*src="${page.replace(/[.?]/g, '\\$&')}"[^>]*loading="lazy"`), path);
 			assert.ok(text(body).includes(words), path);
+			assert.equal(body.includes('site-chat.js'), false, path);
 		}
 		for (const path of ['/docs', '/docs/security', '/privacy', '/terms', '/404', '/zh-cn/install', '/zh-tw/security']) {
 			assert.equal(layout(path).includes('data-site-chat'), false, path);
@@ -423,7 +423,7 @@ describe('site pages', () => {
 		const allowed = (spec: string) =>
 			spec === 'svelte' ||
 			spec === '../app.css' ||
-			/^@more-than-code\/product-kit-site(\/(chat|docs-nav|player|updated))?$/.test(spec) ||
+			/^@more-than-code\/product-kit-site(\/(docs-nav|player|updated))?$/.test(spec) ||
 			/^@lucide\/svelte\/icons\/[a-z0-9-]+$/.test(spec) ||
 			spec.startsWith('$lib/site/') ||
 			spec.startsWith('$lib/legal/') ||

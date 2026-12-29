@@ -1,5 +1,5 @@
-// No Svelte in the browser: every page is rendered once at build time (spec-site-pages §3.1). The three scripts are
-// GoatCounter's page views, added after the build, the docs side bar's and the chat's (docs/site.md, "How it is built").
+// No Svelte in the browser: every page is rendered once at build time (spec-site-pages §3.1). The two scripts are
+// GoatCounter's page views, added after the build, and the docs side bar's (docs/site.md, "How it is built").
 export const prerender = true;
 export const csr = false;
 export const trailingSlash = 'never';

@@ -159,5 +159,5 @@
 	/>
 </div>
 {#if data.path === t.home}
-	<SiteChat page={lang === 'en' ? CHAT_URL : `${CHAT_URL}?lang=${tags[lang]}`} title={t.chat.title} labels={t.chat} script="/site-chat.js" />
+	<SiteChat page={lang === 'en' ? CHAT_URL : `${CHAT_URL}?lang=${tags[lang]}`} title={t.chat.title} labels={t.chat} />
 {/if}
