@@ -328,6 +328,7 @@ describe('site pages', () => {
 		assert.match(words, /Dictation\. Where a chat or a report form shows a microphone/);
 		assert.match(words, /we receive only the text you then send, never the sound/);
 		assert.match(words, /the sound may go to the browser's maker, such as Google or Apple/);
+		assert.match(words, /up to 15 seconds after you stop\. What you say in the first 3 seconds can still be added/);
 	});
 
 	test('the Privacy Policy says what goes with a report, who gets it and how to delete it', () => {

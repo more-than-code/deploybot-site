@@ -84,7 +84,8 @@
 			listens only after you press it. Your browser turns what you say into text, and we receive only the text you then
 			send, never the sound. Depending on your browser and device, the sound may go to the browser's maker, such as Google
 			or Apple, which handles it under its own privacy policy. On an iPhone or iPad the microphone can stay on for up to
-			10 seconds after you stop; what it hears then is not used.
+			15 seconds after you stop. What you say in the first 3 seconds can still be added to your text; what it hears after
+			that is not used.
 		</li>
 		<li>
 			<strong>Site visits.</strong> On deploybot.dev and on the public demo's page we count page views with GoatCounter: the page
