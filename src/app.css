@@ -457,6 +457,46 @@ body {
 	}
 }
 
+/* Try the demo: a shine crosses the button once, on load in the hero and on the way into view in the closing band.
+   The dot of its Live tag pulses slowly. */
+.fx-shine::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	background: linear-gradient(105deg, transparent 40%, color-mix(in oklab, var(--fx) 45%, transparent) 50%, transparent 60%) 150% 0 / 250% 100% no-repeat;
+	animation: fx-shine 1.4s ease-out 0.6s;
+}
+@supports (animation-timeline: view()) {
+	.fx-enter .fx-shine::before {
+		animation: fx-shine linear;
+		animation-timeline: view();
+		animation-range: entry 100% cover 50%;
+	}
+}
+@keyframes fx-shine {
+	to {
+		background-position: -50% 0;
+	}
+}
+.fx-live::before {
+	content: '';
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.3rem;
+	border-radius: 50%;
+	background: currentColor;
+	animation: fx-pulse 2.4s ease-in-out infinite;
+}
+@keyframes fx-pulse {
+	50% {
+		opacity: 0.35;
+		transform: scale(0.75);
+	}
+}
+
 /* The strip of words that runs under the hero: the four value titles again, so they are in a data attribute and
    are not page text twice. */
 .fx-strip {
@@ -555,7 +595,8 @@ body {
 
 /* The visitor's own switch, under the strip: everything that moves for ever stops where it is. */
 :root:has(.fx-pause:checked) :is(.fx-digits span, .fx-strip > div, .fx-trace),
-:root:has(.fx-pause:checked) .fx-digits::after {
+:root:has(.fx-pause:checked) .fx-digits::after,
+:root:has(.fx-pause:checked) .fx-live::before {
 	animation-play-state: paused;
 }
 /* A browser restores the tick on Back, before the typing starts: paused shows the whole headline. */
@@ -591,6 +632,9 @@ body {
 	.fx-trace,
 	.fx-enter,
 	.fx-jumpy:hover,
+	.fx-shine::before,
+	.fx-enter .fx-shine::before,
+	.fx-live::before,
 	.fx-typed b,
 	.fx-typed b.flick,
 	.fx-typed b::after,
