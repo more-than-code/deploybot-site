@@ -205,7 +205,8 @@ in a frame that loads only when the button is pressed. Its address is `chat` in 
 - That server lets only `https://deploybot.dev` show the page in a frame, so on a preview host the panel stays empty.
 - It opens small. Its Enlarge button makes it a pane beside the page from 1200 px, and a larger box from 641 px; a phone has no such
   button (Joe, 2026-12-29, "Side pane, with a small script"; DD o0zt). Product Kit's script `/site-chat.js`
-  (`src/routes/site-chat.js/+server.ts`) does this. Without JavaScript the small panel still opens and closes.
+  (`src/routes/site-chat.js/+server.ts`) does this. If the script fails to load, the small panel
+  still opens and closes; with JavaScript off, the kit hides the button, because the chat needs it.
 - A link to this site in an answer changes the page, and the chat stays open; on a phone the chat closes so that the page shows. The
   script keeps two words in the tab's `sessionStorage`, open or closed and large or small, which the Privacy Policy names ("Technical data").
 - The assistant's prompt lists the docs pages and the section ids it may link to (bot-control-plane `demo/ask.go`, "Pages you can send
