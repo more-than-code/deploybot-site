@@ -163,7 +163,7 @@
 		</li>
 		<li>
 			<strong>While a visitors' chat runs.</strong> It is in our server's memory until it ends and, if we keep it, for up to about 6 hours more. A cookie connects
-			your browser to it. We hold your IP address in memory for about a day to limit the number of messages. A Cloudflare
+			your browser to it. We hold your IP address in memory for about a day to limit how fast requests come in. A Cloudflare
 			Turnstile check runs before your first question, or at the start of a demo visit. The demo's assistant also reads the
 			status and log of your sample app, and an answer can quote a line of that log, which is then kept with the chat.
 		</li>
