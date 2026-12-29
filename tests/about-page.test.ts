@@ -7,6 +7,9 @@ import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { render } from 'svelte/server';
 import AboutPage from '../src/routes/+page.svelte';
+import About from '../src/lib/site/About.svelte';
+import { ABOUT_EN } from '../src/lib/site/about-en.ts';
+import { ABOUT_CN, ABOUT_TW } from '../src/lib/site/about-zh.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const body = render(AboutPage).body.replace(/<!--[\s\S]*?-->/g, '');
@@ -53,8 +56,18 @@ describe('landing page', () => {
 		assert.ok(text(hero).includes('it deploys to your own servers when you ask, without your server keys, the logins that open everything on a server.'));
 		assert.deepEqual([...hero.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start', 'https://demo.deploybot.dev/', '/docs#agent']);
 		assert.ok(text(hero).includes('For Linux servers. Early access.'), 'what to know before starting');
-		assert.deepEqual([...section('start').matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start'], 'the closing band');
+		assert.deepEqual([...section('start').matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]), ['/docs#start', 'https://demo.deploybot.dev/'], 'the closing band');
 		assert.ok(hero.indexOf('data-site-video') > hero.indexOf('/docs#agent'), 'the video is under the actions');
+	});
+
+	test('Try the demo stands right after every Get started, in every language, and says no account is needed', () => {
+		for (const copy of [ABOUT_EN, ABOUT_CN, ABOUT_TW]) {
+			const page = render(About, { props: { copy } }).body;
+			const links = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ href: m[1], text: text(m[2] ?? '') }));
+			const starts = links.flatMap((link, at) => (link.text === copy.start.text ? [at] : []));
+			assert.equal(starts.length, 2, 'the hero and the closing band');
+			for (const at of starts) assert.deepEqual(links[at + 1], { href: copy.demo.href, text: `${copy.demo.text} ${copy.demo.note} ${copy.demo.live}` });
+		}
 	});
 
 	test('no commands, addresses, part names or tool jargon: those are on /docs', () => {
@@ -63,7 +76,7 @@ describe('landing page', () => {
 			words,
 			/\b(MCP|SSH|API|OAuth|bot-agent|bot-control-plane|PostgreSQL|allowlist|systemd|Docker|digest|catalog)\b|deploybot\.dev|wss:/i
 		);
-		assert.ok(words.split(' ').length < 725, `${words.split(' ').length} words, the video's text included`);
+		assert.ok(words.split(' ').length < 735, `${words.split(' ').length} words, the video's text included`);
 	});
 
 	test('the claims keep their limits', () => {
