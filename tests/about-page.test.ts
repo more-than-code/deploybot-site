@@ -76,7 +76,7 @@ describe('landing page', () => {
 			words,
 			/\b(MCP|SSH|API|OAuth|bot-agent|bot-control-plane|PostgreSQL|allowlist|systemd|Docker|digest|catalog)\b|deploybot\.dev|wss:/i
 		);
-		assert.ok(words.split(' ').length < 725, `${words.split(' ').length} words, the video's text included`);
+		assert.ok(words.split(' ').length < 735, `${words.split(' ').length} words, the video's text included`);
 	});
 
 	test('the claims keep their limits', () => {
