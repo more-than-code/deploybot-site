@@ -81,7 +81,8 @@
 			requests. When GoatCounter restarts, it saves some of them to its database for a short time and
 			deletes them from there when it starts again. It does not store your IP address with the visit
 			counts. With GoatCounter we also count how many visitors start the demo, deploy in it, open its console, write
-			to its assistant or go on to create an account, and how many open our chat on deploybot.dev. It
+			to its assistant or go on to create an account, how many open our chat on deploybot.dev, and how many play the
+			video there and how much of it they watch, in steps from 3 seconds to the end. It
 			receives only that this happened, with the same details as for a page view, never what you type.
 			On deploybot.dev we also use Cloudflare Web Analytics, which measures page views and how fast pages load: the page address,
 			the referring site, your country, browser, operating system and type of device. Cloudflare says
@@ -178,7 +179,7 @@
 			<strong>Anthropic</strong> provides the AI model behind our assistants. It receives your messages in those chats and
 			what the assistant looks up to answer you.
 		</li>
-		<li><strong>GoatCounter</strong> counts page views on deploybot.dev and the public demo's page, and the steps visitors take in the demo.</li>
+		<li><strong>GoatCounter</strong> counts page views on deploybot.dev and the public demo's page, the steps visitors take in the demo, and plays of the video on deploybot.dev.</li>
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and the public demo's page, and measures visits to deploybot.dev
 			with Cloudflare Web Analytics. Its Turnstile runs the check for robots in the console, in the demo and before a visitors' chat.
