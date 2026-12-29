@@ -86,7 +86,7 @@ const DATA = { updated: '2026-12-05' };
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoints are the video\'s page and the docs navigation\'s script, and the only server load the Updated date', () => {
+	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoints are the video\'s page, the script that counts its plays and the docs navigation\'s script, and the only server load the Updated date', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.server.ts',
 			'src/routes/+layout.svelte',
@@ -99,6 +99,7 @@ describe('site pages', () => {
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
 			'src/routes/privacy/+page.svelte',
 			'src/routes/terms/+page.svelte',
+			'src/routes/video-count.js/+server.ts',
 			'src/routes/video/player/+server.ts',
 			'src/routes/zh-cn/+page.svelte',
 			'src/routes/zh-cn/install/+page.svelte',
@@ -372,6 +373,14 @@ describe('site pages', () => {
 		assert.doesNotMatch(words, /does not keep your IP address/);
 		assert.match(words, /holds your IP address and browser details in memory for less than a day after your last visit/);
 		assert.match(words, /When GoatCounter restarts, it saves some of them to its database for a short time/);
+	});
+
+	test('the Privacy Policy says that the public demo counts visits and steps, and never what a visitor types', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /On deploybot\.dev and on the public demo's page we count page views with GoatCounter/);
+		assert.match(words, /how many visitors start the demo, deploy in it, open its console, write to its assistant or go on to create an account, how many open our chat on deploybot\.dev, and how many play the video there and how much of it they watch, in steps from 3 seconds to the end/);
+		assert.match(words, /only that this happened, with the same details as for a page view, never what you type/);
+		assert.match(words.slice(words.indexOf('Who processes your data')), /GoatCounter ?counts page views on deploybot\.dev and the public demo's page, the steps visitors take in the demo, and plays of the video on deploybot\.dev/);
 	});
 
 	test('the site layout has header, main and footer with the sign-in and footer links', () => {

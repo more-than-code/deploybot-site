@@ -15,14 +15,15 @@ the console's copies of these pages are no longer served there and go in a later
 
 SvelteKit 2 with `@sveltejs/adapter-static` (`strict: true`). `src/routes/+layout.ts` sets
 `prerender = true`, `csr = false` and `trailingSlash = 'never'`, so every page is HTML written at build
-time and Svelte does not run in the browser. The build has two scripts. On the docs pages, `/docs-nav.js` marks the section
-being read ("Docs navigation" below). On every page, GoatCounter counts page views
+time and Svelte does not run in the browser. The build has three scripts. On the docs pages, `/docs-nav.js` marks the section
+being read ("Docs navigation" below). On the video's own page, `/video-count.js` counts plays ("The hero's video" below). On every page, GoatCounter counts page views
 (Joe, 2026-12-13), with site code `deploybot` (`https://deploybot.goatcounter.com/count`); it sets no cookie, and
-the Privacy Policy names it. After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
+the Privacy Policy names it. The public demo sends its own counts to the same site code (bot-control-plane `demo/README.md`, "Counting visits").
+After the build, `site-check prune` (see Tests) deletes any `.js`, `__data.json` and
 `version.json` file that is not listed under `scripts` in `site-check.config.mjs`, then `site-check count` puts GoatCounter's script on every page and the 404
 page, but not in the video's frame (`noindex`). Product Kit pins the script's version and hash, so a changed script
 does not run; the code is `goatcounter` in `site-check.config.mjs`. Never add the script by hand as well. `pnpm dev`
-has no GoatCounter. `build/` then holds only HTML, CSS, images, text files and `docs-nav.js`.
+has no GoatCounter. `build/` then holds only HTML, CSS, images, text files, `docs-nav.js` and `video-count.js`.
 
 Cloudflare adds one more counter to the live site: Web Analytics (`https://static.cloudflareinsights.com/beacon.min.js`), switched on
 in the Cloudflare dashboard, not in this repo (Joe, 2026-12-23). `pnpm guard` can't see it. The Privacy Policy describes it from
@@ -198,8 +199,8 @@ in a frame that loads only when the button is pressed. Its address is `chat` in 
 The home page's hero has the one-minute pitch video (Joe, 2026-12-23; DD 7uxv): Product Kit's `PitchVideo`, with our cover, title
 and words from `src/lib/site/film.ts` and the files in `static/video/`. It has sound, so it plays only on a click, and it is on the
 English page only, because the voice is English. The whole cover opens a lazy frame that loads only then, `/video/player`
-(`src/routes/video/player/+server.ts`, the kit's `playerPage()`), whose video plays at once with the browser's own controls and no
-JavaScript of ours. `static/_headers` lets only our own pages frame it. In a browser with JavaScript switched off, the film waits for
+(`src/routes/video/player/+server.ts`, the kit's `playerPage()`), whose video plays at once with the browser's own controls; its one
+script only counts (below). `static/_headers` lets only our own pages frame it. In a browser with JavaScript switched off, the film waits for
 a second press.
 
 Every claim in the film must match the latest release, like the rest of the page; when one stops being true, change the film
@@ -207,6 +208,20 @@ and the text under it. Browsers and Cloudflare keep a video file for hours, so a
 (`pitch-5.mp4`). The film's first frame is the cover picture, a full scene, so play starts without a jump: a new cover
 means a new opening. The play button lies on the cover's empty left side, with the length, and shows on the first screen at
 1280x800. The voice is synthesized with Kokoro (open weights, Apache 2.0); the music and effects are our own.
+
+Plays are counted in the site's GoatCounter (Joe, 2026-12-29; DD ukzz) by Product Kit's `/video-count.js`
+(`src/routes/video-count.js/+server.ts`), which runs on the player's page only and counts through the GoatCounter script of the page around it:
+
+| Event in the dashboard | Counted when |
+|---|---|
+| `video-play` | the film starts |
+| `video-3s`, `-10s`, `-20s`, `-30s`, `-45s` | the visitor has watched that many seconds of it |
+| `video-end` | the visitor has watched all but the last second |
+
+A part skipped, a pause and a part seen twice add nothing. The figures are people, not plays: GoatCounter counts each event once per
+visitor in about 8 hours, and keeps no number with it, so there are steps and no exact or average time. Its dashboard adds events to the
+total of page visits unless its settings leave them out. The Privacy Policy, "Site visits", says all this is counted: a change to what is
+sent changes that text too.
 
 ## The link preview image
 

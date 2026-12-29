@@ -23,7 +23,7 @@ Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a
 | D5 | What is kept | Nothing. The conversation is in memory for 30 minutes after the last message, at most 500 of them. The log says that a message came, never what it said. |
 | D6 | The key | The demo chat's own key and workspace, with the monthly limit of US$70 for both. No third key. The two daily budgets together can reach US$3, so a month of full days would end both chats early. |
 | D7 | Which pages | The landing page and the two Chinese overviews. Docs can follow when people use it. |
-| D8 | Shared parts | The button with its panel is not specific to Deploybot, so it is Product Kit's `SiteChat` (`site/v0.5.0`), checked by `site-check/v0.4.0`, as the film's frame is. The chat's screen, guardrail and limits are the kit's already. |
+| D8 | Shared parts | The button with its panel is not specific to Deploybot, so it is Product Kit's `SiteChat` (since `site/v0.5.0`), checked by `site-check` (since v0.4.0), as the film's frame is. The chat's screen, guardrail and limits are the kit's already. |
 | D9 | Escape while typing | A key pressed inside a frame never reaches the page around it, so Escape closes the panel only while the focus is outside the chat. The Close button and a click outside always close it. The button goes live like this, with no script of ours, as Joe approved. Product Kit has an optional script of a few lines that closes the panel from inside too. It would change the site's rule of no script of ours, so it needs Joe's word, and it waits for Product Kit's fix for Safari's engine (DD 3hoj). |
 
 ## How it is made

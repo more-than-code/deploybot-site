@@ -12,11 +12,11 @@ importers:
         specifier: 1.23.0
         version: 1.23.0(svelte@5.57.2)
       '@more-than-code/product-kit-site':
-        specifier: https://github.com/more-than-code/product-kit/releases/download/site/v0.5.0/more-than-code-product-kit-site-0.5.0.tgz
-        version: https://github.com/more-than-code/product-kit/releases/download/site/v0.5.0/more-than-code-product-kit-site-0.5.0.tgz(svelte@5.57.2)
+        specifier: https://github.com/more-than-code/product-kit/releases/download/site/v0.6.0/more-than-code-product-kit-site-0.6.0.tgz
+        version: https://github.com/more-than-code/product-kit/releases/download/site/v0.6.0/more-than-code-product-kit-site-0.6.0.tgz(svelte@5.57.2)
       '@more-than-code/product-kit-site-check':
-        specifier: https://github.com/more-than-code/product-kit/releases/download/site-check/v0.4.0/more-than-code-product-kit-site-check-0.4.0.tgz
-        version: https://github.com/more-than-code/product-kit/releases/download/site-check/v0.4.0/more-than-code-product-kit-site-check-0.4.0.tgz
+        specifier: https://github.com/more-than-code/product-kit/releases/download/site-check/v0.5.0/more-than-code-product-kit-site-check-0.5.0.tgz
+        version: https://github.com/more-than-code/product-kit/releases/download/site-check/v0.5.0/more-than-code-product-kit-site-check-0.5.0.tgz
       '@sveltejs/adapter-static':
         specifier: 3.0.10
         version: 3.0.10(@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@6.2.4(svelte@5.57.2)(vite@7.3.7(@types/node@26.6.5)(jiti@2.7.0)(lightningcss@1.32.0)))(svelte@5.57.2)(typescript@5.9.3)(vite@7.3.7(@types/node@26.6.5)(jiti@2.7.0)(lightningcss@1.32.0)))
@@ -227,15 +227,15 @@ packages:
     peerDependencies:
       svelte: ^5
 
-  '@more-than-code/product-kit-site-check@https://github.com/more-than-code/product-kit/releases/download/site-check/v0.4.0/more-than-code-product-kit-site-check-0.4.0.tgz':
-    resolution: {integrity: sha512-JVH9nW3q5wOc35XNtQoXnjkFSmqTyjrEWN57PgddesaIRGZzMwhSB9FuHj/ZooN/MPfyIkeZstqF9u3XYg8E7w==, tarball: https://github.com/more-than-code/product-kit/releases/download/site-check/v0.4.0/more-than-code-product-kit-site-check-0.4.0.tgz}
-    version: 0.4.0
+  '@more-than-code/product-kit-site-check@https://github.com/more-than-code/product-kit/releases/download/site-check/v0.5.0/more-than-code-product-kit-site-check-0.5.0.tgz':
+    resolution: {integrity: sha512-uCKaBnIV59A70LE0dORTz/lqkJJax7vmjq6UTz5v1hwFKscEm4MCetbFSgKwBdbl7ZPmqztR7L4yr4KJ9odtjw==, tarball: https://github.com/more-than-code/product-kit/releases/download/site-check/v0.5.0/more-than-code-product-kit-site-check-0.5.0.tgz}
+    version: 0.5.0
     engines: {node: '>=22'}
     hasBin: true
 
-  '@more-than-code/product-kit-site@https://github.com/more-than-code/product-kit/releases/download/site/v0.5.0/more-than-code-product-kit-site-0.5.0.tgz':
-    resolution: {integrity: sha512-CzngCS2nSEXzKfvNWmH9xOA8c7ZBBHxmzYUS104N2VZrWqDQR1i04h88eB4aclDWmvwVPWfmnsoshPG2YqVdeA==, tarball: https://github.com/more-than-code/product-kit/releases/download/site/v0.5.0/more-than-code-product-kit-site-0.5.0.tgz}
-    version: 0.5.0
+  '@more-than-code/product-kit-site@https://github.com/more-than-code/product-kit/releases/download/site/v0.6.0/more-than-code-product-kit-site-0.6.0.tgz':
+    resolution: {integrity: sha512-GQBXt4WdpMrpARC2KND70rrichglBirfAPQH/lxfbi2U8LJirNFbEQy4piY4/i6GSQDC3GtQU2oN4/EMWg+trA==, tarball: https://github.com/more-than-code/product-kit/releases/download/site/v0.6.0/more-than-code-product-kit-site-0.6.0.tgz}
+    version: 0.6.0
     engines: {node: '>=22'}
     peerDependencies:
       svelte: ^5.57.2
@@ -921,9 +921,9 @@ snapshots:
     dependencies:
       svelte: 5.57.2
 
-  '@more-than-code/product-kit-site-check@https://github.com/more-than-code/product-kit/releases/download/site-check/v0.4.0/more-than-code-product-kit-site-check-0.4.0.tgz': {}
+  '@more-than-code/product-kit-site-check@https://github.com/more-than-code/product-kit/releases/download/site-check/v0.5.0/more-than-code-product-kit-site-check-0.5.0.tgz': {}
 
-  '@more-than-code/product-kit-site@https://github.com/more-than-code/product-kit/releases/download/site/v0.5.0/more-than-code-product-kit-site-0.5.0.tgz(svelte@5.57.2)':
+  '@more-than-code/product-kit-site@https://github.com/more-than-code/product-kit/releases/download/site/v0.6.0/more-than-code-product-kit-site-0.6.0.tgz(svelte@5.57.2)':
     dependencies:
       svelte: 5.57.2
 

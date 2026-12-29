@@ -4,4 +4,4 @@ import { FILM } from '$lib/site/film';
 
 export const prerender = true;
 
-export const GET = () => playerPage({ film: FILM.film, cover: FILM.cover, title: FILM.title });
+export const GET = () => playerPage({ film: FILM.film, cover: FILM.cover, title: FILM.title, script: '/video-count.js' });
