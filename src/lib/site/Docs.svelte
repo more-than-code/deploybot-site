@@ -63,13 +63,14 @@
 
 	const linkClass =
 		'text-primary rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
-	const section = 'border-t py-9';
+	// The wide layouts go by the room a section has: with the assistant beside the page there is less than the window's.
+	const section = '@container border-t py-9';
 	const h2 = 'text-2xl font-semibold tracking-tight';
 	const h3 = 'text-lg font-semibold';
 	const text = 'mt-3 max-w-2xl';
 	const tile = 'bg-card min-w-0 rounded-lg border p-4';
 	// A list of tiles; on a phone, one box with a line between the rows, which is much shorter.
-	const tiles = 'mt-4 grid max-sm:divide-y max-sm:rounded-lg max-sm:border sm:grid-cols-2 sm:gap-3 lg:grid-cols-3';
+	const tiles = 'mt-4 grid max-sm:divide-y max-sm:rounded-lg max-sm:border sm:grid-cols-2 sm:gap-3 @min-[44rem]:grid-cols-3';
 	const tileRow = 'min-w-0 px-4 py-3 sm:bg-card sm:rounded-lg sm:border sm:py-4';
 	const cell = 'py-1.5 pr-2 align-top last:pr-0 sm:pr-4';
 	// The site has no copy script, so a click selects the whole line (select-all) instead of a copy button.
@@ -132,11 +133,11 @@
 	</h2>
 {/snippet}
 
-<!-- A number on the line that joins the steps: down the left side, or from lg up across. -->
+<!-- A number on the line that joins the steps: down the left side, or, where there is room, across. -->
 {#snippet node(label: string, last: boolean, across: boolean)}
 	{#if !last}
 		<span
-			class={['bg-border absolute top-8 bottom-0 left-4 w-px -translate-x-1/2', across && 'lg:top-4 lg:right-0 lg:bottom-auto lg:left-8 lg:h-px lg:w-auto lg:translate-x-0']}
+			class={['bg-border absolute top-8 bottom-0 left-4 w-px -translate-x-1/2', across && '@min-[44rem]:top-4 @min-[44rem]:right-0 @min-[44rem]:bottom-auto @min-[44rem]:left-8 @min-[44rem]:h-px @min-[44rem]:w-auto @min-[44rem]:translate-x-0']}
 			aria-hidden="true"
 		></span>
 	{/if}
@@ -157,16 +158,16 @@
 <section id="start" class={section} aria-labelledby="start-title">
 	{@render heading('start', 'Get started')}
 	{#snippet step(n: number, title: string, Icon: Icon, place: string, words: Snippet)}
-		<li class="relative grid grid-cols-[2rem_1fr] gap-x-4 pb-6 last:pb-0 lg:block lg:pr-6 lg:pb-0">
+		<li class="relative grid grid-cols-[2rem_1fr] gap-x-4 pb-6 last:pb-0 @min-[44rem]:block @min-[44rem]:pr-6 @min-[44rem]:pb-0">
 			{@render node(String(n), n === 4, true)}
-			<div class="lg:mt-3">
+			<div class="@min-[44rem]:mt-3">
 				<h3 class={h3}>{title}</h3>
 				{@render where(Icon, place)}
 				<p class="mt-2">{@render words()}</p>
 			</div>
 		</li>
 	{/snippet}
-	<ol class="mt-5 grid lg:grid-cols-4" role="list">
+	<ol class="mt-5 grid @min-[44rem]:grid-cols-4" role="list">
 		{#snippet project()}<a class={linkClass} href={SIGN_IN_URL}>Sign in to the console</a> and create a project.{/snippet}
 		{@render step(1, 'Create a project', MonitorIcon, 'In the console', project)}
 		{#snippet host()}Run the command from the console on a Linux machine (amd64 or arm64, with systemd). Then approve the host from the
@@ -182,7 +183,7 @@
 <section id="agent" class={section} aria-labelledby="agent-title">
 	{@render heading('agent', 'Connect your agent')}
 	<p class={text}>Two ways. Either way, your agent signs in as you.</p>
-	<div class="mt-4 grid gap-4 md:grid-cols-2">
+	<div class="mt-4 grid gap-4 @min-[40rem]:grid-cols-2">
 		<div class="bg-card border-primary min-w-0 rounded-lg border-2 p-4">
 			<h3 class={[h3, 'flex flex-wrap items-center gap-2']}>
 				Paste one line<span class="bg-primary text-primary-foreground rounded-full px-2 py-0.5 text-xs">Easiest</span>
@@ -248,7 +249,7 @@
 		<a class={linkClass} href={SECURITY_PATH}>Security layers and getting back in</a>: what each lock stops, how to protect a
 		project, and what to do when you lose your passkeys.
 	</p>
-	<div class="mt-6 grid gap-4 md:grid-cols-2">
+	<div class="mt-6 grid gap-4 @min-[40rem]:grid-cols-2">
 		<div class={[tile, 'flex gap-3']}>
 			<UndoIcon class="text-primary mt-0.5 size-5 shrink-0" />
 			<div>
@@ -362,7 +363,7 @@
 
 <section id="parts" class={section} aria-labelledby="parts-title">
 	{@render heading('parts', 'Parts and self-hosting')}
-	<div class="mt-4 grid gap-4 md:grid-cols-2">
+	<div class="mt-4 grid gap-4 @min-[40rem]:grid-cols-2">
 		<div class={tile}>
 			<h3 class={h3}>{@render external(APP_REPO_URL, 'bot-control-plane')}</h3>
 			{@render where(MonitorIcon, 'Hosted by us, or on your own server')}

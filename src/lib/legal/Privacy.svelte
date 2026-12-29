@@ -52,7 +52,9 @@
 		</li>
 		<li>
 			<strong>Technical data.</strong> A session cookie that keeps you signed in, a cookie that remembers
-			your theme preference, and request logs kept to run and secure the service.
+			your theme preference, and request logs kept to run and secure the service. On deploybot.dev your browser
+			remembers in that tab only whether the assistant is open and how large it is, so that it stays open on the next
+			page. That note is not sent to us and goes when you close the tab.
 		</li>
 		<li>
 			<strong>Reports you send us.</strong> When you send a report from Help and feedback, or ask your AI
@@ -121,6 +123,7 @@
 		<li>To run the service: sign-in, your projects, and the deploys and monitoring you ask for.</li>
 		<li>To keep the service secure.</li>
 		<li>To find and fix problems.</li>
+		<li>To learn what visitors ask our assistant, and to improve its answers and this site.</li>
 		<li>
 			To see how far people get in setting up Deploybot, so that we can help them and improve the
 			product. For this, the person who runs Deploybot can see which steps you have completed, how
@@ -147,11 +150,26 @@
 	</p>
 	<ul>
 		<li>
-			<strong>For visitors</strong>, about Deploybot and in the public demo. We do not ask for your name or email address and
-			do not save the conversation: it is in our server's memory until 30 minutes after your last message, or until your
-			demo visit ends. A cookie connects your browser to it. We hold your IP address in memory for about a day to limit the
-			number of messages. A Cloudflare Turnstile check runs before your first question, or at the start of a demo visit.
-			In the demo, the assistant also reads the status and log of your sample app.
+			<strong>For visitors</strong>, about Deploybot and in the public demo. We do not ask for your name or email address.
+			When the chat has ended, we keep what you and the assistant wrote for 30 days, to learn what visitors ask and to
+			improve our answers and this site. The person who runs Deploybot can read it. With it we keep only the day, the page's language,
+			which chat it was and whether each question was answered. Nothing says who you are: not your IP address, not the
+			cookie that connected your browser to it. A program first takes
+			out the passwords, keys, email addresses, phone numbers and similar details it recognises, but it cannot find every
+			one. If you don't want a chat kept, press "Don't keep" in the chat before it ends: that is at most 30 minutes after your
+			last message, or the end of your demo visit. To have one deleted later, write to us with the day and some words of
+			it, since nothing we keep tells us whose it was. Copies in our database backups are deleted within 30 more days.
+		</li>
+		<li>
+			<strong>Our weekly summary of visitors' chats.</strong> Once a week Anthropic's AI model sums up for us what was asked. We keep these summaries for a year and send them to
+			ourselves by email. They count questions and are written to name nobody. The emails stay in our mailbox, and deleting
+			a chat does not change a summary.
+		</li>
+		<li>
+			<strong>While a visitors' chat runs.</strong> It is in our server's memory until it ends and, if we keep it, for up to about 6 hours more. A cookie connects
+			your browser to it. We hold your IP address in memory for about a day to limit how fast requests come in. A Cloudflare
+			Turnstile check runs before your first question, or at the start of a demo visit. The demo's assistant also reads the
+			status and log of your sample app, and an answer can quote a line of that log, which is then kept with the chat.
 		</li>
 		<li>
 			<strong>In the console</strong>, when you are signed in. The assistant can read what you can see: the status of your
@@ -186,7 +204,7 @@
 		<li><strong>GitHub</strong> provides GitHub sign-in.</li>
 		<li>
 			<strong>Resend</strong> delivers the emails we send. It receives your email address and what the
-			email says.
+			email says. It also delivers our own weekly summaries of what visitors asked.
 		</li>
 		<li>
 			<strong>Defect Drainer</strong>, run by the same person as Deploybot, is our issue tracker. It
@@ -198,7 +216,7 @@
 		</li>
 		<li>
 			<strong>Anthropic</strong> provides the AI model behind our assistant. It receives your messages in those chats and
-			what the assistant looks up to answer you.
+			what the assistant looks up to answer you, and the visitors' chats it sums up for us once a week.
 		</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev and the public demo's page, the steps visitors take in the demo, and plays of the video on deploybot.dev.</li>
 		<li>
