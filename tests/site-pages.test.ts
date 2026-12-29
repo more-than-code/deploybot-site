@@ -86,7 +86,7 @@ const DATA = { updated: '2026-12-05' };
 const child = () => createRawSnippet(() => ({ render: () => '<p>child</p>' }));
 
 describe('site pages', () => {
-	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoints are the video\'s page, the script that counts its plays and the docs navigation\'s script, and the only server load the Updated date', () => {
+	test('the route tree: /, /docs, the security page, the worker guide, /privacy, /terms, the six Chinese pages and /404, one layout; the only endpoints are the video\'s page, the script that counts its plays, the docs navigation\'s script and the chat panel\'s, and the only server load the Updated date', () => {
 		assert.deepEqual(filesUnder('src/routes').sort(), [
 			'src/routes/+layout.server.ts',
 			'src/routes/+layout.svelte',
@@ -98,6 +98,7 @@ describe('site pages', () => {
 			'src/routes/docs/security/+page.svelte',
 			'src/routes/guides/defect-drainer-worker/+page.svelte',
 			'src/routes/privacy/+page.svelte',
+			'src/routes/site-chat.js/+server.ts',
 			'src/routes/terms/+page.svelte',
 			'src/routes/video-count.js/+server.ts',
 			'src/routes/video/player/+server.ts',
@@ -247,19 +248,22 @@ describe('site pages', () => {
 			const url = new URL(path, 'https://deploybot.dev');
 			return render(SiteLayout, { props: { children: child(), data: load({ url, data: DATA }) } }).body;
 		};
-		for (const [path, page, words] of [
-			...['/', '/docs', '/docs/security', '/guides/defect-drainer-worker'].map((path) => [path, 'https://demo.deploybot.dev/ask', 'Ask the assistant']),
-			...['/zh-cn', '/zh-cn/install', '/zh-cn/security'].map((path) => [path, 'https://demo.deploybot.dev/ask?lang=zh-CN', '问问助手']),
-			...['/zh-tw', '/zh-tw/install', '/zh-tw/security'].map((path) => [path, 'https://demo.deploybot.dev/ask?lang=zh-TW', '問問助理'])
+		for (const [path, page, words, enlarge] of [
+			...['/', '/docs', '/docs/security', '/guides/defect-drainer-worker'].map((path) => [path, 'https://demo.deploybot.dev/ask', 'Ask the assistant', 'Enlarge']),
+			...['/zh-cn', '/zh-cn/install', '/zh-cn/security'].map((path) => [path, 'https://demo.deploybot.dev/ask?lang=zh-CN', '问问助手', '放大']),
+			...['/zh-tw', '/zh-tw/install', '/zh-tw/security'].map((path) => [path, 'https://demo.deploybot.dev/ask?lang=zh-TW', '問問助理', '放大'])
 		]) {
 			const body = layout(path);
 			assert.equal(body.match(/data-site-chat/g)?.length, 1, path);
 			assert.match(body, new RegExp(`<iframe\\b[^>]*src="${page.replace(/[.?]/g, '\\$&')}"[^>]*loading="lazy"`), path);
 			assert.ok(text(body).includes(words), path);
-			assert.equal(body.includes('site-chat.js'), false, path);
+			assert.ok(body.includes(`aria-label="${enlarge}"`), path);
+			assert.equal(body.match(/<script src="\/site-chat\.js" defer/g)?.length, 1, path);
+			assert.match(body, /<iframe\b[^>]*allow="microphone"/, path);
 		}
 		for (const path of ['/privacy', '/terms', '/404']) {
 			assert.equal(layout(path).includes('data-site-chat'), false, path);
+			assert.equal(layout(path).includes('site-chat.js'), false, path);
 		}
 	});
 
@@ -346,6 +350,10 @@ describe('site pages', () => {
 		assert.match(words, /We keep your chats for 30 days, and you can delete one sooner/);
 		assert.match(words, /deletes what it receives and writes within 30 days\. It keeps it longer/);
 		assert.match(words.slice(words.indexOf('Who processes your data')), /Anthropic ?provides the AI model behind our assistant\./);
+	});
+
+	test('the Privacy Policy says what the tab remembers of the assistant', () => {
+		assert.match(text(render(PrivacyPage).body), /your browser remembers in that tab only whether the assistant is open and how large it is/);
 	});
 
 	test('the Privacy Policy says that dictation is done by the browser, and who may get the sound', () => {
@@ -444,7 +452,7 @@ describe('site pages', () => {
 		const allowed = (spec: string) =>
 			spec === 'svelte' ||
 			spec === '../app.css' ||
-			/^@more-than-code\/product-kit-site(\/(docs-nav|player|updated))?$/.test(spec) ||
+			/^@more-than-code\/product-kit-site(\/(chat|docs-nav|player|updated))?$/.test(spec) ||
 			/^@lucide\/svelte\/icons\/[a-z0-9-]+$/.test(spec) ||
 			spec.startsWith('$lib/site/') ||
 			spec.startsWith('$lib/legal/') ||

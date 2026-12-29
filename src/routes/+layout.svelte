@@ -36,7 +36,7 @@
 		header: { main: 'Main', menu: 'Menu', language: 'Language' },
 		nav: [{ label: 'Docs', href: DOCS_PATH, icon: 'docs' }] as SiteHeaderLink[],
 		signIn: 'Sign in',
-		chat: { title: 'Ask about Deploybot', open: 'Ask the assistant', close: 'Close', wait: 'Opening the assistant…' },
+		chat: { title: 'Ask about Deploybot', open: 'Ask the assistant', enlarge: 'Enlarge', close: 'Close', wait: 'Opening the assistant…' },
 		footer: {
 			site: 'Site',
 			docs: 'Docs',
@@ -63,7 +63,7 @@
 			{ label: '安装指南', href: ZH_CN_INSTALL_PATH, icon: 'install' }
 		],
 		signIn: '登录',
-		chat: { title: '咨询 Deploybot', open: '问问助手', close: '关闭', wait: '正在打开助手…' },
+		chat: { title: '咨询 Deploybot', open: '问问助手', enlarge: '放大', close: '关闭', wait: '正在打开助手…' },
 		footer: {
 			site: '网站链接',
 			docs: '文档（英文）',
@@ -90,7 +90,7 @@
 			{ label: '安裝指南', href: ZH_TW_INSTALL_PATH, icon: 'install' }
 		],
 		signIn: '登入',
-		chat: { title: '詢問 Deploybot', open: '問問助理', close: '關閉', wait: '正在開啟助理…' },
+		chat: { title: '詢問 Deploybot', open: '問問助理', enlarge: '放大', close: '關閉', wait: '正在開啟助理…' },
 		footer: {
 			site: '網站連結',
 			docs: '文件（英文）',
@@ -162,5 +162,11 @@
 	/>
 </div>
 {#if data.path && chatPaths.includes(data.path)}
-	<SiteChat page={lang === 'en' ? CHAT_URL : `${CHAT_URL}?lang=${tags[lang]}`} title={t.chat.title} labels={t.chat} />
+	<SiteChat
+		page={lang === 'en' ? CHAT_URL : `${CHAT_URL}?lang=${tags[lang]}`}
+		title={t.chat.title}
+		labels={t.chat}
+		script="/site-chat.js"
+		microphone
+	/>
 {/if}

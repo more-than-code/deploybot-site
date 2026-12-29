@@ -52,7 +52,9 @@
 		</li>
 		<li>
 			<strong>Technical data.</strong> A session cookie that keeps you signed in, a cookie that remembers
-			your theme preference, and request logs kept to run and secure the service.
+			your theme preference, and request logs kept to run and secure the service. On deploybot.dev your browser
+			remembers in that tab only whether the assistant is open and how large it is, so that it stays open on the next
+			page. That note is not sent to us and goes when you close the tab.
 		</li>
 		<li>
 			<strong>Reports you send us.</strong> When you send a report from Help and feedback, or ask your AI

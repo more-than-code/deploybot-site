@@ -1,6 +1,16 @@
 // What the built pages may carry and name; `pnpm guard` runs Product Kit's site-check with it (docs/site.md, "Tests").
 // Cloudflare adds its Web Analytics script when it serves the site, after this check, so it is not listed.
 
+const docsPages = [
+	'docs.html',
+	'docs/security.html',
+	'guides/defect-drainer-worker.html',
+	'zh-cn/install.html',
+	'zh-cn/security.html',
+	'zh-tw/install.html',
+	'zh-tw/security.html'
+];
+
 /** @type {import('@more-than-code/product-kit-site-check').Settings} */
 export default {
 	origin: 'https://deploybot.dev',
@@ -8,20 +18,11 @@ export default {
 	goatcounter: 'deploybot',
 	// Product Kit's script that marks the section being read, on the docs pages only (docs/site.md, "Docs navigation").
 	scripts: [
-		{
-			tag: '<script src="/docs-nav.js" defer=""></script>',
-			pages: [
-				'docs.html',
-				'docs/security.html',
-				'guides/defect-drainer-worker.html',
-				'zh-cn/install.html',
-				'zh-cn/security.html',
-				'zh-tw/install.html',
-				'zh-tw/security.html'
-			]
-		},
+		{ tag: '<script src="/docs-nav.js" defer=""></script>', pages: docsPages },
 		// Product Kit's script that counts video plays, on the video's own page only (docs/site.md, "The hero's video").
-		{ tag: '<script src="/video-count.js" defer=""></script>', pages: ['video/player.html'] }
+		{ tag: '<script src="/video-count.js" defer=""></script>', pages: ['video/player.html'] },
+		// Product Kit's script of the assistant's panel, wherever its button is (docs/site.md, "The assistant").
+		{ tag: '<script src="/site-chat.js" defer=""></script>', pages: ['index.html', 'zh-cn.html', 'zh-tw.html', ...docsPages] }
 	],
 	// The assistant, which Product Kit's button opens in a frame.
 	chat: 'https://demo.deploybot.dev/ask',

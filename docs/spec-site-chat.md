@@ -1,6 +1,6 @@
 # A support chat on the landing page
 
-Rev 2, 2026-12-29 (what changed since the approval is listed at the end). **Rev 1 approved by Joe on 2026-12-28 (decision card: "Approve the design"). The button goes live with pull request 70, on Joe's word of 2026-12-29: "can you release the assistant chat in landing page now".** Defect Drainer `DEF-20261228-support-chat-for-visitors-on-deploybot-d-whov` (requirement, P2). Tier 3: a new flow that strangers reach. Three pull requests: bot-control-plane (`demo/`, [PR 354](https://github.com/more-than-code/bot-control-plane/pull/354), merged into `dev`), then in this repository the Privacy Policy with this spec, and last the button. No api-v1 change and no migration.
+Rev 3, 2026-12-29 (what changed since the approval is listed at the end). **Rev 1 approved by Joe on 2026-12-28 (decision card: "Approve the design"). The button goes live with pull request 70, on Joe's word of 2026-12-29: "can you release the assistant chat in landing page now".** Defect Drainer `DEF-20261228-support-chat-for-visitors-on-deploybot-d-whov` (requirement, P2). Tier 3: a new flow that strangers reach. Three pull requests: bot-control-plane (`demo/`, [PR 354](https://github.com/more-than-code/bot-control-plane/pull/354), merged into `dev`), then in this repository the Privacy Policy with this spec, and last the button. No api-v1 change and no migration.
 
 Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a decision card the same day Joe chose **a frame that opens on click**: the demo server runs the chat, so the site still needs no chat script; questions only, a robot check first, at most US$1 a day.
 
@@ -24,7 +24,9 @@ Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a
 | D6 | The key | The demo chat's own key and workspace, with the monthly limit of US$70 for both. No third key. The two daily budgets together can reach US$3, so a month of full days would end both chats early. |
 | D7 | Which pages | The landing page, the two Chinese overviews, and since 2026-12-29 every docs page in the three languages (Joe: "it should be also displayed from docs page"; DD o0zt). |
 | D8 | Shared parts | The button with its panel is not specific to Deploybot, so it is Product Kit's `SiteChat` (since `site/v0.5.0`), checked by `site-check` (since v0.4.0), as the film's frame is. The chat's screen, guardrail and limits are the kit's already. |
-| D9 | Escape while typing | A key pressed inside a frame never reaches the page around it, so Escape closes the panel only while the focus is outside the chat. The Close button and a click outside always close it. The button goes live like this, with no script of ours, as Joe approved. Product Kit has an optional script of a few lines that closes the panel from inside too. It would change the site's rule of no script of ours, so it needs Joe's word, and it waits for Product Kit's fix for Safari's engine (DD 3hoj). |
+| D9 | Escape while typing (replaced by D10) | A key pressed inside a frame never reaches the page around it, so Escape closes the panel only while the focus is outside the chat. The Close button and a click outside always close it. The button goes live like this, with no script of ours, as Joe approved. Product Kit has an optional script of a few lines that closes the panel from inside too. It would change the site's rule of no script of ours, so it needs Joe's word, and it waits for Product Kit's fix for Safari's engine (DD 3hoj). |
+| D10 | Size and links | Joe, 2026-12-29: "that chat box cannot be enlarged", "Chat can give links and the user can click it, then the page should change to the link", and on a decision card **"Side pane, with a small script"**. It opens small and grows to a pane beside the page. A link to this site in an answer changes the page and the chat stays open. Product Kit's `siteChatScript()` (`site/v0.7.0`) does both and also closes the panel on Escape from inside the chat. The tab remembers only whether the chat is open and its size. |
+| D11 | Speaking | The frame may ask for the microphone, so a visitor can dictate where the browser offers it (Joe, 2026-12-29; DD f9dv). |
 
 ## How it is made
 
@@ -68,8 +70,8 @@ Off again: revert the site's pull request, or set `DEMO_ASK=off` and deploy the 
 
 ## Acceptance
 
-1. The landing page loads nothing from `demo.deploybot.dev` until the button is pressed, and the build holds no new script.
-2. Keyboard only: the button opens the panel, Escape closes it while the focus is outside the chat, the Close button always, and the focus returns to the button.
+1. The landing page loads nothing from `demo.deploybot.dev` until the button is pressed, and no script but Product Kit's `/site-chat.js` (D10).
+2. Keyboard only: the button opens the panel, Escape and the Close button close it, also while the focus is in the chat, and the focus returns to the button.
 3. At 390x844 and 1280x900, light and dark, in three languages: nothing scrolls sideways and the button covers no other control.
 4. An off-topic question gets the one line. The 11th message is refused without a model call. At US$1 the chat rests, and the demo's chat goes on.
 5. Without a passed robot check no model is called.
@@ -85,4 +87,5 @@ The kit's `guardrailtest` over the route; the routes without a cookie, with anot
 - D9 is new: Escape cannot close the panel from inside the frame without a script. Rev 1 promised both "no script" and "Escape closes". It goes live without the script (2026-12-29).
 - The Privacy Policy has its own pull request, because it must be live before the key and the button comes only after the trial.
 - D8 names Product Kit's release. D6 says what the two daily budgets add up to.
+- D10 and D11 are new: the side pane, links that change the page, and dictation, with one script of Product Kit's (Joe, 2026-12-29). They replace "no script" in D1 and D9.
 - D7: the button is on the docs pages too (Joe, 2026-12-29).
