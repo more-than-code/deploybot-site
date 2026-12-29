@@ -148,8 +148,9 @@
 		<li>
 			<strong>For visitors</strong>, about Deploybot and in the public demo. We do not ask for your name or email address.
 			When the chat has ended, we keep what you and the assistant wrote for 30 days, to learn what visitors ask and to
-			improve our answers and this site. The person who runs Deploybot can read it. We keep nothing with it that says who
-			you are: not your IP address, not the cookie that connected your browser to it, only the day. A program first takes
+			improve our answers and this site. The person who runs Deploybot can read it. With it we keep only the day, the page's language,
+			which chat it was and whether each question was answered. Nothing says who you are: not your IP address, not the
+			cookie that connected your browser to it. A program first takes
 			out the passwords, keys, email addresses, phone numbers and similar details it recognises, but it cannot find every
 			one. If you don't want a chat kept, press "Don't keep this chat" before it ends: that is at most 30 minutes after your
 			last message, or the end of your demo visit. To have one deleted later, write to us with the day and some words of
