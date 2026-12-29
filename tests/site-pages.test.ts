@@ -333,7 +333,7 @@ describe('site pages', () => {
 		assert.match(processors, /Only the public demo's sample apps run in New Zealand/);
 	});
 
-	test('the Privacy Policy says what our AI assistants send to Anthropic, and how long a chat is kept', () => {
+	test('the Privacy Policy says what the assistant sends to Anthropic, and how long a chat is kept', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.doesNotMatch(words, /calls no AI service/);
 		assert.match(words, /are sent to Anthropic, whose AI model writes the answers/);
@@ -341,7 +341,7 @@ describe('site pages', () => {
 		assert.match(words, /recent log lines of a service it looks into/);
 		assert.match(words, /We keep your chats for 30 days, and you can delete one sooner/);
 		assert.match(words, /deletes what it receives and writes within 30 days\. It keeps it longer/);
-		assert.match(words.slice(words.indexOf('Who processes your data')), /Anthropic ?provides the AI model behind our assistants/);
+		assert.match(words.slice(words.indexOf('Who processes your data')), /Anthropic ?provides the AI model behind our assistant\./);
 	});
 
 	test('the Privacy Policy says what goes with a report, who gets it and how to delete it', () => {
@@ -378,7 +378,7 @@ describe('site pages', () => {
 	test('the Privacy Policy says that the public demo counts visits and steps, and never what a visitor types', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.match(words, /On deploybot\.dev and on the public demo's page we count page views with GoatCounter/);
-		assert.match(words, /how many visitors start the demo, deploy in it, open its console, write to its assistant or go on to create an account, how many open our chat on deploybot\.dev, and how many play the video there and how much of it they watch, in steps from 3 seconds to the end/);
+		assert.match(words, /how many visitors start the demo, deploy in it, open its console, write to its assistant or go on to create an account, how many open the assistant on deploybot\.dev, and how many play the video there and how much of it they watch, in steps from 3 seconds to the end/);
 		assert.match(words, /only that this happened, with the same details as for a page view, never what you type/);
 		assert.match(words.slice(words.indexOf('Who processes your data')), /GoatCounter ?counts page views on deploybot\.dev and the public demo's page, the steps visitors take in the demo, and plays of the video on deploybot\.dev/);
 	});

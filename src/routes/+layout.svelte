@@ -35,7 +35,7 @@
 		header: { main: 'Main', menu: 'Menu', language: 'Language' },
 		nav: [{ label: 'Docs', href: DOCS_PATH, icon: 'docs' }] as SiteHeaderLink[],
 		signIn: 'Sign in',
-		chat: { title: 'Ask about Deploybot', open: 'Ask a question', close: 'Close', wait: 'Opening the chat…' },
+		chat: { title: 'Ask about Deploybot', open: 'Ask a question', close: 'Close', wait: 'Opening the assistant…' },
 		footer: {
 			site: 'Site',
 			docs: 'Docs',
@@ -62,7 +62,7 @@
 			{ label: '安装指南', href: ZH_CN_INSTALL_PATH, icon: 'install' }
 		],
 		signIn: '登录',
-		chat: { title: '咨询 Deploybot', open: '提问', close: '关闭', wait: '正在打开对话…' },
+		chat: { title: '咨询 Deploybot', open: '提问', close: '关闭', wait: '正在打开助手…' },
 		footer: {
 			site: '网站链接',
 			docs: '文档（英文）',
@@ -89,7 +89,7 @@
 			{ label: '安裝指南', href: ZH_TW_INSTALL_PATH, icon: 'install' }
 		],
 		signIn: '登入',
-		chat: { title: '詢問 Deploybot', open: '提問', close: '關閉', wait: '正在開啟對話…' },
+		chat: { title: '詢問 Deploybot', open: '提問', close: '關閉', wait: '正在開啟助理…' },
 		footer: {
 			site: '網站連結',
 			docs: '文件（英文）',
