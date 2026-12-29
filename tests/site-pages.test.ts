@@ -242,23 +242,23 @@ describe('site pages', () => {
 		for (const page of [ZhCnPage, ZhCnInstallPage, ZhCnSecurityPage]) assert.equal(text(render(page).body).match(traditional)?.[0], undefined);
 	});
 
-	test('the chat button is on the three landing pages only, and asks for the chat in the page\'s language', () => {
+	test('the chat button is on the landing pages and the docs pages only, and asks for the chat in the page\'s language', () => {
 		const layout = (path: string) => {
 			const url = new URL(path, 'https://deploybot.dev');
 			return render(SiteLayout, { props: { children: child(), data: load({ url, data: DATA }) } }).body;
 		};
 		for (const [path, page, words] of [
-			['/', 'https://demo.deploybot.dev/ask', 'Ask the assistant'],
-			['/zh-cn', 'https://demo.deploybot.dev/ask?lang=zh-CN', '问问助手'],
-			['/zh-tw', 'https://demo.deploybot.dev/ask?lang=zh-TW', '問問助理']
-		] as const) {
+			...['/', '/docs', '/docs/security', '/guides/defect-drainer-worker'].map((path) => [path, 'https://demo.deploybot.dev/ask', 'Ask the assistant']),
+			...['/zh-cn', '/zh-cn/install', '/zh-cn/security'].map((path) => [path, 'https://demo.deploybot.dev/ask?lang=zh-CN', '问问助手']),
+			...['/zh-tw', '/zh-tw/install', '/zh-tw/security'].map((path) => [path, 'https://demo.deploybot.dev/ask?lang=zh-TW', '問問助理'])
+		]) {
 			const body = layout(path);
 			assert.equal(body.match(/data-site-chat/g)?.length, 1, path);
 			assert.match(body, new RegExp(`<iframe\\b[^>]*src="${page.replace(/[.?]/g, '\\$&')}"[^>]*loading="lazy"`), path);
 			assert.ok(text(body).includes(words), path);
 			assert.equal(body.includes('site-chat.js'), false, path);
 		}
-		for (const path of ['/docs', '/docs/security', '/privacy', '/terms', '/404', '/zh-cn/install', '/zh-tw/security']) {
+		for (const path of ['/privacy', '/terms', '/404']) {
 			assert.equal(layout(path).includes('data-site-chat'), false, path);
 		}
 	});

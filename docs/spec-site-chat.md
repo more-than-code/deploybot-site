@@ -22,7 +22,7 @@ Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a
 | D4 | Limits | 10 messages of 500 characters in a conversation, 20 messages a day and 5 new conversations a day per address, 600 tokens an answer, 10 answers at once, US$1 a day for all. Its own budget: it cannot use up the demo chat's US$2, nor the reverse. |
 | D5 | What is kept | Nothing. The conversation is in memory for 30 minutes after the last message, at most 500 of them. The log says that a message came, never what it said. |
 | D6 | The key | The demo chat's own key and workspace, with the monthly limit of US$70 for both. No third key. The two daily budgets together can reach US$3, so a month of full days would end both chats early. |
-| D7 | Which pages | The landing page and the two Chinese overviews. Docs can follow when people use it. |
+| D7 | Which pages | The landing page, the two Chinese overviews, and since 2026-12-29 every docs page in the three languages (Joe: "it should be also displayed from docs page"; DD o0zt). |
 | D8 | Shared parts | The button with its panel is not specific to Deploybot, so it is Product Kit's `SiteChat` (since `site/v0.5.0`), checked by `site-check` (since v0.4.0), as the film's frame is. The chat's screen, guardrail and limits are the kit's already. |
 | D9 | Escape while typing | A key pressed inside a frame never reaches the page around it, so Escape closes the panel only while the focus is outside the chat. The Close button and a click outside always close it. The button goes live like this, with no script of ours, as Joe approved. Product Kit has an optional script of a few lines that closes the panel from inside too. It would change the site's rule of no script of ours, so it needs Joe's word, and it waits for Product Kit's fix for Safari's engine (DD 3hoj). |
 
@@ -85,3 +85,4 @@ The kit's `guardrailtest` over the route; the routes without a cookie, with anot
 - D9 is new: Escape cannot close the panel from inside the frame without a script. Rev 1 promised both "no script" and "Escape closes". It goes live without the script (2026-12-29).
 - The Privacy Policy has its own pull request, because it must be live before the key and the button comes only after the trial.
 - D8 names Product Kit's release. D6 says what the two daily budgets add up to.
+- D7: the button is on the docs pages too (Joe, 2026-12-29).

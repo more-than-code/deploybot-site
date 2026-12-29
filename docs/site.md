@@ -193,8 +193,9 @@ A new page under another page needs a `WayBack`, unless it stands in the docs na
 Every AI chat of ours is called Assistant (助手, 助理), here, in the demo and in the console, and by no other name (Joe, 2026-12-29;
 bot-control-plane `console/docs/i18n-terms.md`). "Chat" is one conversation.
 
-The three landing pages have a button in the bottom corner, **Ask the assistant**, which opens the assistant (Joe, 2026-12-28;
-DD whov; design: `docs/spec-site-chat.md`). The button and its panel are Product Kit's `SiteChat`; the layout puts them on a landing page after
+The three landing pages and every docs page (the pages in `src/lib/site/docs-nav.ts`) have a button in the bottom corner, **Ask the
+assistant**, which opens the assistant (Joe, 2026-12-28, DD whov; docs pages 2026-12-29, DD o0zt; design: `docs/spec-site-chat.md`).
+The button and its panel are Product Kit's `SiteChat`; the layout puts them on these pages after
 the footer, with our words. The chat is a page of the demo server, `https://demo.deploybot.dev/ask` (bot-control-plane `demo/ask.go`),
 in a frame that loads only when the button is pressed. Its address is `chat` in `site-check.config.mjs`, and `CHAT_URL` in `src/lib/site/links.ts`.
 
