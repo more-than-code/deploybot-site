@@ -9,7 +9,7 @@ at the repo root). Read `docs/site.md` first; the release path is `docs/spec-sit
   Kit's: on the docs pages, the one that marks the section being read (`/docs-nav.js`, DD ag3x); on the video's own page, the one
   that counts video plays (`/video-count.js`, DD ukzz). Cloudflare adds its Web
   Analytics script when it serves the live site (Joe, 2026-12-23); the Privacy Policy names both counters. No colour literals outside the theme tokens, no URL outside our hosts,
-  `github.com/more-than-code/` and the two sister products in the footer (the tests and `pnpm guard` enforce it). The one page of another host in a frame is the visitors' chat, `https://demo.deploybot.dev/ask`.
+  `github.com/more-than-code/` and the two sister products in the footer (the tests and `pnpm guard` enforce it). The one page of another host in a frame is the assistant, `https://demo.deploybot.dev/ask`.
 - The header, footer, way back, head tags, video and Updated date are Product Kit's shared landing page frame
   (`@more-than-code/product-kit-site`, pinned in `package.json`; `docs/site.md`, "Frame"). Never copy or patch it here: file the change in the DD project "Product Kit" and adopt the new tag.
 - `pnpm guard` starts with Product Kit's `site-check` (settings: `site-check.config.mjs`), pinned and frozen the same way.

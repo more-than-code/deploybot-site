@@ -125,7 +125,7 @@
 
 	<h2>The assistant and AI agents</h2>
 	<p>
-		In some places you can chat with our assistant, which is an AI. Each says so before you write. Your messages, and what the
+		In some places you can chat with our assistant, which is an AI. Each place says so before you write. Your messages, and what the
 		assistant looks up to answer them, are sent to Anthropic, whose AI model writes the answers. Using a chat is your choice,
 		and everything else works without it. Please do not write passwords, keys or other private details in one.
 	</p>
