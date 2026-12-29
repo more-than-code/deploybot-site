@@ -4,6 +4,9 @@
 /** The console's sign-in page. Absolute: the site and the console are separate hosts. */
 export const SIGN_IN_URL = 'https://console.deploybot.dev/signin';
 
+/** The public demo: a visitor's own spot on a real server for 10 minutes, without an account (bot-control-plane `demo/`). */
+export const DEMO_URL = 'https://demo.deploybot.dev/';
+
 export const SUPPORT_EMAIL = 'support@deploybot.dev';
 
 /**

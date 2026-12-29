@@ -3,12 +3,13 @@
 // mainland one covers registries and blocked sites, which Traditional readers mostly don't need. Setup detail is in
 // the install guides, since /docs is in English.
 import type { AboutCopy } from './about-en.ts';
-import { ZH_CN_INSTALL_PATH, ZH_CN_SECURITY_PATH, ZH_TW_INSTALL_PATH, ZH_TW_SECURITY_PATH } from './links.ts';
+import { DEMO_URL, ZH_CN_INSTALL_PATH, ZH_CN_SECURITY_PATH, ZH_TW_INSTALL_PATH, ZH_TW_SECURITY_PATH } from './links.ts';
 
 export const ABOUT_CN: AboutCopy = {
 	title: ['让 AI 管理你的', '服务器，', '不用交出', '密钥。'],
 	pitch: '你的 AI agent 已经会写代码了。有了 Deploybot，它还能帮你上线：你说一声，它就部署到你自己的服务器上，不需要服务器的密钥，也就是能打开服务器上一切的登录凭证。',
 	start: { text: '开始使用', href: ZH_CN_INSTALL_PATH },
+	demo: { text: '试用演示（英文）', href: DEMO_URL },
 	agent: { text: '连接你的 AI agent', href: `${ZH_CN_INSTALL_PATH}#connect` },
 	needs: '适用于 Linux 服务器，目前是早期试用阶段。',
 	pause: '暂停动画',
@@ -107,6 +108,7 @@ export const ABOUT_TW: AboutCopy = {
 	title: ['讓 AI 管理你的', '伺服器，', '不必交出', '金鑰。'],
 	pitch: '你的 AI agent 已經會寫程式了。有了 Deploybot，它還能幫你上線：你說一聲，它就部署到你自己的伺服器上，不需要伺服器的金鑰，也就是能打開伺服器上一切的登入憑證。',
 	start: { text: '開始使用', href: ZH_TW_INSTALL_PATH },
+	demo: { text: '試用示範（英文）', href: DEMO_URL },
 	agent: { text: '連接你的 AI agent', href: `${ZH_TW_INSTALL_PATH}#connect` },
 	needs: '適用於 Linux 伺服器，目前是搶先體驗階段。',
 	pause: '暫停動畫',

@@ -302,6 +302,15 @@ describe('site pages', () => {
 		}
 	});
 
+	test('the Privacy Policy says what the public demo collects, and where its sample apps run', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /demo\.deploybot\.dev needs no account\. Every visit starts with a Cloudflare Turnstile check/);
+		assert.match(words, /We keep your IP address in memory, not on disk, for about a day/);
+		const processors = words.slice(words.indexOf('Who processes your data'));
+		assert.match(processors, /Microsoft Azure ?provides the server, in New Zealand, that runs the public demo's sample apps/);
+		assert.match(processors, /Only the public demo's sample apps run in New Zealand/);
+	});
+
 	test('the Privacy Policy says what goes with a report, who gets it and how to delete it', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.match(words, /Reports you send us\. When you send a report from Help and feedback, or ask your AI agent to send one/);
