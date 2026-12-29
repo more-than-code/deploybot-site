@@ -1,6 +1,6 @@
 # A support chat on the landing page
 
-Rev 2, 2026-12-29 (what changed since the approval is listed at the end). **Rev 1 approved by Joe on 2026-12-28 (decision card: "Approve the design"). Being built; not live. Putting the button on the site still needs Joe's yes ("Turning it on").** Defect Drainer `DEF-20261228-support-chat-for-visitors-on-deploybot-d-whov` (requirement, P2). Tier 3: a new flow that strangers reach. Three pull requests: bot-control-plane (`demo/`, [PR 354](https://github.com/more-than-code/bot-control-plane/pull/354), merged into `dev`), then in this repository the Privacy Policy with this spec, and last the button. No api-v1 change and no migration.
+Rev 2, 2026-12-29 (what changed since the approval is listed at the end). **Rev 1 approved by Joe on 2026-12-28 (decision card: "Approve the design"). The button goes live with pull request 70, on Joe's word of 2026-12-29: "can you release the assistant chat in landing page now".** Defect Drainer `DEF-20261228-support-chat-for-visitors-on-deploybot-d-whov` (requirement, P2). Tier 3: a new flow that strangers reach. Three pull requests: bot-control-plane (`demo/`, [PR 354](https://github.com/more-than-code/bot-control-plane/pull/354), merged into `dev`), then in this repository the Privacy Policy with this spec, and last the button. No api-v1 change and no migration.
 
 Joe, 2026-12-28: "support chat also sits in the landing page site for Q&A". On a decision card the same day Joe chose **a frame that opens on click**: the demo server runs the chat, so the site still needs no chat script; questions only, a robot check first, at most US$1 a day.
 
@@ -61,7 +61,7 @@ Every POST keeps the demo's check of the page's own origin and header. The rules
 
 1. The pull requests are reviewed, the first with the security lens. The server release is live, still without the chat, and so is the Privacy Policy.
 2. The key is saved and the demo page's chat has passed its trial.
-3. About 20 real questions through `/ask`, before any link to it. Cost, delay and wrong answers are written here.
+3. About 20 real questions through `/ask`, before any link to it. Cost, delay and wrong answers are written here. Asked on 2026-12-29 with server v0.2.70: 18 questions in two chats, an answer in 1.3 to 3.5 seconds (5.8 with the start of a chat), a refusal in under one. One question was refused wrongly ("Does it back up my Postgres database?"), and a link in a Chinese answer took the words after it. bot-control-plane PR 416 answers both and goes live with the next server release; these are asked again after it. The cost shows only in the Claude Console and is not measured here.
 4. Joe says yes. Then the button's pull request is merged, which puts it on the page.
 
 Off again: revert the site's pull request, or set `DEMO_ASK=off` and deploy the demo entry again; `/ask` then shows the support address.
