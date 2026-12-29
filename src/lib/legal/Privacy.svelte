@@ -45,6 +45,12 @@
 		</li>
 		<li><strong>History.</strong> Deploy history and an audit log of actions in your projects.</li>
 		<li>
+			<strong>SQL on your databases.</strong> When you run SQL from the console, or allow your AI agent to,
+			it runs on your host. We keep the text and the outcome for 90 days, so please do not write a password
+			or key in it. The rows pass through our server. It keeps them encrypted until you or your agent has read
+			them, for 10 minutes at most.
+		</li>
+		<li>
 			<strong>Technical data.</strong> A session cookie that keeps you signed in, a cookie that remembers
 			your theme preference, and request logs kept to run and secure the service.
 		</li>
