@@ -82,6 +82,6 @@ The kit's `guardrailtest` over the route; the routes without a cookie, with anot
 
 ## Changes since rev 1
 
-- D9 is new: Escape cannot close the panel from inside the frame without a script. Rev 1 promised both "no script" and "Escape closes".
+- D9 is new: Escape cannot close the panel from inside the frame without a script. Rev 1 promised both "no script" and "Escape closes". It goes live without the script (2026-12-29).
 - The Privacy Policy has its own pull request, because it must be live before the key and the button comes only after the trial.
 - D8 names Product Kit's release. D6 says what the two daily budgets add up to.
