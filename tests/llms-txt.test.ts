@@ -42,7 +42,7 @@ test('llms.txt sends secrets through one-time console pages, never chat', () => 
 	assert.ok(instructions.includes('Call `whats_new` when a tool you expect is missing or behaves differently.'));
 });
 
-// Every tool of the latest server release, v0.2.75 (bot-control-plane mcp/server_test.go at the tag),
+// Every tool of the latest server release, v0.2.76 (bot-control-plane mcp/server_test.go at the tag),
 // without the SSH session tools: they join once an SSH relay has been set up and tried.
 const RELEASED_TOOLS = [
 	'list_orgs', 'list_projects', 'list_hosts', 'list_services', 'query_metrics', 'list_processes',
@@ -56,7 +56,7 @@ const RELEASED_TOOLS = [
 	'host_policy_snippet', 'update_env_set', 'delete_env_set', 'shared_network_snippet', 'whats_new',
 	'set_routes', 'list_routes', 'list_domains', 'add_domain', 'verify_domain', 'list_problems',
 	'upgrade_agent', 'get_alert_settings', 'set_alert_settings', 'host_disk_usage', 'check_host',
-	'list_databases', 'run_database_backup', 'request_database_setup', 'get_database_request',
+	'list_databases', 'run_database_backup', 'request_backup_storage', 'request_database_setup', 'get_database_request',
 	'list_database_backups', 'run_restore_test', 'request_restore', 'request_database_move',
 	'create_org', 'create_project', 'request_removal', 'get_removal_request',
 	'request_unlock', 'get_unlock_request', 'request_host_approval', 'get_host_approval_request',
