@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { render } from 'svelte/server';
 import { ABOUT_EN } from '../src/lib/site/about-en.ts';
 import { ABOUT_CN, ABOUT_TW } from '../src/lib/site/about-zh.ts';
-import { SELINUX_LIMITS, TESTED_AGENT, TESTED_SYSTEMS } from '../src/lib/site/tested-systems.ts';
+import { DEBIAN_ARM64_AGENT, TESTED_AGENT, TESTED_SYSTEMS } from '../src/lib/site/tested-systems.ts';
 import DocsPage from '../src/routes/docs/+page.svelte';
 import { INSTALL_GUIDE_URL, LLMS_PROMPT, MCP_URL, SIGN_IN_URL } from '../src/lib/site/links.ts';
 
@@ -78,10 +78,10 @@ describe('Docs page', () => {
 		);
 		assert.deepEqual(table, [
 			['System', 'AMD64', 'ARM64'],
-			['Ubuntu 26.04.1 LTS', '0.2.26', '0.2.26'],
-			['Debian 13', '0.2.26', '0.2.26'],
-			['AlmaLinux 10.3', '0.2.26', '0.2.26'],
-			['SUSE Linux Enterprise Server 16.0', '0.2.26', '0.2.26'],
+			['Ubuntu 26.04.1 LTS', '0.2.32', '0.2.32'],
+			['Debian 13', '0.2.32', '0.2.26'],
+			['AlmaLinux 10.3', '0.2.32', '0.2.32'],
+			['SUSE Linux Enterprise Server 16.0', '0.2.32', '0.2.32'],
 			['Amazon Linux', 'Not tested', 'Not tested'],
 			['', 'Ubuntu 26.04.1 LTS', 'Debian 13', 'AlmaLinux 10.3', 'SUSE Linux Enterprise Server 16.0'],
 			['Kernel', '7.0', '6.12', '6.12', '6.12'],
@@ -89,16 +89,14 @@ describe('Docs page', () => {
 			['Docker', '29.1.3', '26.1.5', '29.10.2', '29.7.2'],
 			['SELinux', 'Not used', 'Not used', 'Enforcing', 'Enforcing']
 		]);
-		assert.equal(text(systems).match(/don't work/g)?.length, 1, 'the SELinux note shows once (Joe, 2026-12-27)');
-		assert.ok(text(systems).includes(`AlmaLinux and SUSE: with SELinux on, web addresses and files mounted into a container don't work with ${TESTED_AGENT}.`));
-		assert.ok(text(systems).includes('We tested on 25 and 26 December 2026,'));
-		assert.ok(text(systems).includes(`On Ubuntu and Debian on AMD64, those three steps have not been run with ${TESTED_AGENT} yet.`));
-		assert.deepEqual([...new Set(text(systems).match(/\b0\.\d+\.\d+/g))], [TESTED_AGENT], 'only the latest bot-agent version (Joe, 2026-12-26)');
+		assert.doesNotMatch(text(systems), /don't work/, 'the SELinux limits passed their tests on 2026-12-31');
+		assert.ok(text(systems).includes('We tested Ubuntu, AlmaLinux and SUSE on 31 December 2026,'));
+		assert.ok(text(systems).includes(`have not been tested with it there. Debian on ARM64: last tested on 26 December 2026 with ${DEBIAN_ARM64_AGENT}:`));
+		assert.deepEqual([...new Set(text(systems).match(/\b0\.\d+\.\d+/g))].sort(), [DEBIAN_ARM64_AGENT, TESTED_AGENT], 'the latest bot-agent version (Joe, 2026-12-26), and Debian on ARM64');
 		assert.doesNotMatch(text(systems), /upgrade/i, 'no upgrade wording: it reads as upgrading Linux (Joe, 2026-12-26)');
 		assert.ok(text(systems).includes('Also not tested yet: Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of the four systems above.'));
-		assert.ok(text(systems).includes('Web addresses, and files that Deploybot mounts into a container, were not part of these tests on any system.'));
 		const llms = readFileSync(join(root, 'static/llms.txt'), 'utf8');
-		for (const limit of SELINUX_LIMITS) assert.ok(llms.includes(limit), `llms.txt: ${limit}`);
+		assert.ok(llms.includes(`bot-agent ${TESTED_AGENT} was tested on`));
 		for (const name of TESTED_SYSTEMS) {
 			assert.ok(llms.includes(name), `llms.txt: ${name}`);
 			const family = name.replace(/( Server)? [\d.]+( LTS)?$/, '');
