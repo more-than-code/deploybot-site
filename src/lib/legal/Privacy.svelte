@@ -211,10 +211,6 @@
 			receives the reports you send us, without your name or email address.
 		</li>
 		<li>
-			<strong>Supabase</strong> stores the smaller copies of the pictures in your reports, in Sydney, Australia. It
-			receives them encrypted, without your name or email address.
-		</li>
-		<li>
 			<strong>Anthropic</strong> provides the AI model behind our assistant. It receives your messages in those chats and
 			what the assistant looks up to answer you, and the visitors' chats it sums up for us once a week.
 		</li>
@@ -222,6 +218,7 @@
 		<li>
 			<strong>Cloudflare</strong> delivers deploybot.dev and the public demo's page, and measures visits to deploybot.dev
 			with Cloudflare Web Analytics. Its Turnstile runs the check for robots in the console, in the demo and before a visitor's first question to the assistant.
+			Cloudflare also stores the smaller copies of the pictures in your reports, in its Oceania region. It receives them encrypted, without your name or email address.
 		</li>
 		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the
@@ -231,7 +228,7 @@
 	<p>
 		Your data is stored and processed in the United States, which may be outside your country. There are two
 		exceptions: the public demo's sample apps run in New Zealand, and the copies of the pictures in your reports are stored
-		in Australia.
+		in Cloudflare's Oceania region.
 		Google sign-in, GitHub sign-in, Resend, Anthropic, GoatCounter and Cloudflare may process data in other regions.
 	</p>
 

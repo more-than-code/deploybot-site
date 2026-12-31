@@ -334,14 +334,15 @@ describe('site pages', () => {
 		assert.match(words, /We keep your IP address in memory, not on disk, for about a day/);
 		const processors = words.slice(words.indexOf('Who processes your data'));
 		assert.match(processors, /Microsoft Azure ?provides the server, in New Zealand, that runs the public demo's sample apps/);
-		assert.match(processors, /two exceptions: the public demo's sample apps run in New Zealand, and the copies of the pictures in your reports are stored in Australia/);
+		assert.match(processors, /two exceptions: the public demo's sample apps run in New Zealand, and the copies of the pictures in your reports are stored in Cloudflare's Oceania region/);
 	});
 
 	test('the Privacy Policy says that copies of the pictures in reports are kept, and where', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.doesNotMatch(words, /we keep no copy/);
 		assert.match(words, /We also keep a smaller, encrypted copy of each/);
-		assert.match(words.slice(words.indexOf('Who processes your data')), /Supabase ?stores the smaller copies of the pictures in your reports, in Sydney, Australia/);
+		assert.match(words.slice(words.indexOf('Who processes your data')), /Cloudflare also stores the smaller copies of the pictures in your reports, in its Oceania region/);
+		assert.doesNotMatch(words, /Supabase/);
 	});
 
 	test('the Privacy Policy says what the assistant sends to Anthropic, and how long a chat is kept', () => {
