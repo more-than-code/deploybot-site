@@ -30,17 +30,22 @@
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import CircleDashedIcon from '@lucide/svelte/icons/circle-dashed';
+	import CopyIcon from '@lucide/svelte/icons/copy';
 	import DatabaseIcon from '@lucide/svelte/icons/database';
 	import FileTextIcon from '@lucide/svelte/icons/file-text';
+	import FingerprintIcon from '@lucide/svelte/icons/fingerprint';
 	import GlobeIcon from '@lucide/svelte/icons/globe';
 	import HandIcon from '@lucide/svelte/icons/hand';
 	import HistoryIcon from '@lucide/svelte/icons/history';
 	import KeyIcon from '@lucide/svelte/icons/key';
+	import LinkIcon from '@lucide/svelte/icons/link';
 	import LockIcon from '@lucide/svelte/icons/lock';
 	import MonitorIcon from '@lucide/svelte/icons/monitor';
+	import PackageIcon from '@lucide/svelte/icons/package';
 	import RocketIcon from '@lucide/svelte/icons/rocket';
 	import SlidersIcon from '@lucide/svelte/icons/sliders-horizontal';
 	import SquarePlayIcon from '@lucide/svelte/icons/square-play';
+	import TerminalIcon from '@lucide/svelte/icons/terminal';
 	import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
 	import UndoIcon from '@lucide/svelte/icons/undo-2';
 	import UsersIcon from '@lucide/svelte/icons/users';
@@ -57,7 +62,8 @@
 		REPO_URL,
 		SECURITY_PATH,
 		SERVER_GUIDE_URL,
-		SIGN_IN_URL
+		SIGN_IN_URL,
+		TESTED_REPORT_URL
 	} from './links';
 	import { SELINUX_LIMITS, TESTED_AGENT, TESTED_SETUP, TESTED_SUMMARY, TESTED_SYSTEMS } from './tested-systems';
 
@@ -70,7 +76,8 @@
 	const text = 'mt-3 max-w-2xl';
 	const tile = 'bg-card min-w-0 rounded-lg border p-4';
 	// A list of tiles; on a phone, one box with a line between the rows, which is much shorter.
-	const tiles = 'mt-4 grid max-sm:divide-y max-sm:rounded-lg max-sm:border sm:grid-cols-2 sm:gap-3 @min-[44rem]:grid-cols-3';
+	const tilesByTwo = 'mt-4 grid max-sm:divide-y max-sm:rounded-lg max-sm:border sm:grid-cols-2 sm:gap-3';
+	const tiles = `${tilesByTwo} @min-[44rem]:grid-cols-3`;
 	const tileRow = 'min-w-0 px-4 py-3 sm:bg-card sm:rounded-lg sm:border sm:py-4';
 	const cell = 'py-1.5 pr-2 align-top last:pr-0 sm:pr-4';
 	// The site has no copy script, so a click selects the whole line (select-all) instead of a copy button.
@@ -83,7 +90,7 @@
 		{ name: 'Host files', icon: FileTextIcon, asks: true, text: "The host's own list of what may run on it." },
 		{ name: 'Programs', icon: SquarePlayIcon, asks: false, text: 'Deploy, restart, stop and roll back what is in your catalog.' },
 		{ name: 'Secrets', icon: LockIcon, asks: true, text: 'You fill them in on a one-time page. They are encrypted, and MCP tools never return them.' },
-		{ name: 'Data', icon: DatabaseIcon, asks: true, text: 'Restoring or moving a database. Backups you set up run without asking.' }
+		{ name: 'Data', icon: DatabaseIcon, asks: true, text: "Restoring, moving or reading a database, and copying an app's files. Backups you set up run without asking." }
 	];
 	// The checks a change passes, in the order they happen.
 	const gates: Row[] = [
@@ -97,14 +104,31 @@
 		}
 	];
 
+	// The extra locks, each with its place on the security page. None of the five icons above.
+	const locks: { name: string; icon: Icon; anchor: string; text: string; note?: string }[] = [
+		{ name: 'Passkey steps', icon: FingerprintIcon, anchor: 'layers', text: 'Showing a saved secret, replacing a database or running SQL asks for your Face ID, fingerprint or screen lock.' },
+		{ name: 'One-time links', icon: LinkIcon, anchor: 'layers', text: 'When your agent needs more, you get a link that shows what will happen. Nothing changes until you say yes.' },
+		{ name: 'Protected projects', icon: ShieldCheckIcon, anchor: 'protect', text: 'No change to the project or its servers without your passkey.' },
+		{
+			name: 'SSH sessions',
+			icon: TerminalIcon,
+			anchor: 'ssh',
+			text: 'A command line for your agent, for one server and a short time. You approve each one with your passkey and watch every command.',
+			note: 'Not open to every account yet'
+		}
+	];
+
 	type Row = { term: string; text: string; href?: string };
 	const features: (Row & { icon: Icon })[] = [
 		{ term: 'Deploys', icon: RocketIcon, text: 'Health checks, automatic rollback for containers, and systemd programs' },
 		{ term: 'Configuration', icon: SlidersIcon, text: 'Env sets, secrets, managed files, registry logins' },
 		{ term: 'Networking', icon: GlobeIcon, text: 'Your own domain over HTTPS, shared networks between projects' },
-		{ term: 'Visibility', icon: ActivityIcon, text: 'Host metrics, processes, health history, live logs' },
-		{ term: 'Databases', icon: DatabaseIcon, text: 'Postgres backups to your own S3 bucket, restore tests, restore and move' },
-		{ term: 'Teams', icon: UsersIcon, text: 'Organizations, project roles, rights per entry, invite links' }
+		{ term: 'Visibility', icon: ActivityIcon, text: 'Host metrics, processes, health history, live logs, a check of what is on a host, emails about host problems' },
+		{ term: 'Databases', icon: DatabaseIcon, text: 'Postgres backups to your own S3 bucket, restore tests, restore and move, SQL from the console' },
+		{ term: 'File copy', icon: CopyIcon, text: "An app's files to another of your servers. Every file is compared, and the old ones stay" },
+		{ term: 'Built-in services', icon: PackageIcon, text: "Deploybot's own web server, database jobs and file copy, listed with their state. Turn one off for one project" },
+		{ term: 'Assistant', icon: BotIcon, text: 'Ask in the console how something works, or what is wrong with your servers' },
+		{ term: 'Teams', icon: UsersIcon, text: 'Organizations, project roles, rights per entry, invite links, projects the whole organization can read' }
 	];
 	const selfHost = [
 		'A Linux server',
@@ -224,7 +248,7 @@
 		{/each}
 	</ul>
 	<p class="text-muted-foreground mt-3 max-w-2xl">
-		When it asks, you get a link and decide on a console page. There is no shell tool and no file tool.
+		When it asks, you get a link and decide on a console page. It has no open command line on your servers.
 	</p>
 
 	<h3 class={[h3, 'mt-8']}>What a change to your apps must pass</h3>
@@ -245,9 +269,25 @@
 			<p class="font-semibold">It runs</p>
 		</li>
 	</ol>
+
+	<h3 class={[h3, 'mt-8']}>Extra locks for what matters most</h3>
+	<ul class={tilesByTwo} role="list">
+		{#each locks as lock (lock.name)}
+			<li class={[tileRow, 'flex gap-3']}>
+				<lock.icon class="text-primary mt-0.5 size-5 shrink-0" />
+				<div>
+					<h4 class="font-semibold"><a class={linkClass} href="{SECURITY_PATH}#{lock.anchor}">{lock.name}</a></h4>
+					<p class="text-muted-foreground mt-1">{lock.text}</p>
+					{#if lock.note}
+						<p class="text-warning mt-1.5 flex items-center gap-1.5 text-sm font-medium"><CircleDashedIcon class="size-4 shrink-0" />{lock.note}</p>
+					{/if}
+				</div>
+			</li>
+		{/each}
+	</ul>
 	<p class="mt-5 max-w-2xl">
 		<a class={linkClass} href={SECURITY_PATH}>Security layers and getting back in</a>: what each lock stops, how to protect a
-		project, and what to do when you lose your passkeys.
+		project, how an SSH session is approved, and what to do when you lose your passkeys.
 	</p>
 	<div class="mt-6 grid gap-4 @min-[40rem]:grid-cols-2">
 		<div class={[tile, 'flex gap-3']}>
@@ -358,6 +398,7 @@
 				the four systems above.
 			</li>
 		</ul>
+		<p class="mt-3 text-sm">{@render external(TESTED_REPORT_URL, 'The full test report, on GitHub')}</p>
 	</details>
 </section>
 

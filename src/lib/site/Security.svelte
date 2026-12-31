@@ -7,6 +7,8 @@
 	import CircleSlashIcon from '@lucide/svelte/icons/circle-slash';
 	import DoorOpenIcon from '@lucide/svelte/icons/door-open';
 	import LayersIcon from '@lucide/svelte/icons/layers';
+	import KeyRoundIcon from '@lucide/svelte/icons/key-round';
+	import TerminalIcon from '@lucide/svelte/icons/terminal';
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check';
 	import SplitIcon from '@lucide/svelte/icons/split';
 	import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
@@ -83,6 +85,40 @@
 	<p class={text}>{copy.protect.intro}</p>
 	{@render flow(copy.protect.steps)}
 	{#each copy.protect.after as words (words)}<p class={text}>{words}</p>{/each}
+</section>
+
+<section id="ssh" class={section} aria-labelledby="ssh-title">
+	{@render heading('ssh', copy.ssh.title, TerminalIcon)}
+	<p class={text}>{copy.ssh.intro}</p>
+	<div class="text-warning bg-warning/10 border-warning/40 mt-4 flex max-w-2xl gap-2.5 rounded-md border px-3 py-2.5">
+		<TriangleAlertIcon class="mt-0.5 size-5 shrink-0" />
+		<div>
+			<p class="font-semibold">{copy.ssh.now.title}</p>
+			<p class="text-foreground mt-0.5">{copy.ssh.now.words}</p>
+		</div>
+	</div>
+	{@render flow(copy.ssh.steps)}
+	<h3 class="mt-7 text-lg font-semibold">{copy.ssh.keysTitle}</h3>
+	<div class="mt-3 grid gap-4 sm:grid-cols-2">
+		{#each copy.ssh.keys as key (key.name)}
+			<div class="bg-card min-w-0 rounded-lg border p-4">
+				<h4 class="flex items-center gap-2 font-semibold"><KeyRoundIcon class="text-primary size-5 shrink-0" />{key.name}</h4>
+				<dl class="mt-3 space-y-2">
+					{#each [[copy.ssh.labels.kept, key.kept], [copy.ssh.labels.signs, key.signs], [copy.ssh.labels.checked, key.checked]] as [term, words] (term)}
+						<div>
+							<dt class="text-muted-foreground text-sm">{term}</dt>
+							<dd>{words}</dd>
+						</div>
+					{/each}
+				</dl>
+			</div>
+		{/each}
+	</div>
+	{#each copy.ssh.after as words (words)}<p class={text}>{words}</p>{/each}
+	<h3 class="mt-7 text-lg font-semibold">{copy.ssh.stopTitle}</h3>
+	<ul class={bullets}>
+		{#each copy.ssh.stop as item (item)}<li>{item}</li>{/each}
+	</ul>
 </section>
 
 <section id="back-in" class={section} aria-labelledby="back-in-title">
