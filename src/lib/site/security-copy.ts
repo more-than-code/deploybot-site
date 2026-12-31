@@ -1,7 +1,7 @@
 // The words of the security page (Security.svelte: /docs/security, /zh-cn/security, /zh-tw/security), one object per
 // language with the same claims; change them together. What the console shows is quoted in the console's own words
 // (bot-control-plane console/src/lib/i18n). The authority is bot-control-plane docs/spec-protected-projects.md and
-// api/README.md, "Protected projects".
+// api/README.md, "Protected projects"; for SSH sessions, docs/ssh-access-security.md there.
 import { DOCS_PATH, SUPPORT_EMAIL, ZH_CN_PATH, ZH_TW_PATH } from './links';
 
 export type Layer = { name: string; stops: string; past: string };
@@ -10,6 +10,15 @@ export type SecurityCopy = {
 	intro: string[];
 	layers: { title: string; name: string; stops: string; past: string; rows: Layer[]; after: string };
 	protect: { title: string; intro: string; steps: string[]; after: string[] };
+	ssh: {
+		title: string;
+		intro: string;
+		steps: string[];
+		keysTitle: string;
+		labels: { kept: string; signs: string; checked: string };
+		keys: { name: string; kept: string; signs: string; checked: string }[];
+		after: string[];
+	};
 	back: {
 		title: string;
 		intro: string;
@@ -58,9 +67,14 @@ export const SECURITY_EN: SecurityCopy = {
 				past: 'What that agent does in those 30 minutes. You can end them early with Lock now.'
 			},
 			{
+				name: 'Your yes to an SSH session',
+				stops: 'Every SSH login by an AI agent. It holds no SSH key. Each session needs your passkey, for one server and 2 hours at most.',
+				past: 'What the agent does in that session: it can run any command on that server. You see each one and can stop it with End now.'
+			},
+			{
 				name: "The host's own list",
 				stops: 'Anything the list does not name: other images, other commands, other projects. It is a file on the host that belongs to root, and AI agents cannot change it.',
-				past: 'Root on that host. Organization owners and admins too, for the parts the host lets them edit from the console.'
+				past: 'Root on that host, which includes an SSH session you approved. Organization owners and admins too, for the parts the host lets them edit from the console.'
 			},
 			{
 				name: 'The server itself',
@@ -82,6 +96,27 @@ export const SECURITY_EN: SecurityCopy = {
 		after: [
 			'From then on, an AI agent that wants to change the project sends you a link and a short code. Approve only when the page shows the same code as your chat.',
 			'Automatic restarts and rollbacks, health checks and scheduled backups go on without asking.'
+		]
+	},
+	ssh: {
+		title: 'When an AI agent needs SSH',
+		intro: 'Some repairs need a command line on the server. Your agent can ask for one, but it never gets a key. It gets a short session that you approve.',
+		steps: [
+			'The agent asks. It names the server, the reason and how long, and sends you a link and a short code.',
+			'You approve. A separate page, which the Deploybot server does not run, shows exactly what is asked. You confirm with a passkey used only for this.',
+			'The relay checks your yes. The relay is a small server that accepts no incoming connections. If one letter of the request was changed, it refuses.',
+			'The server checks too. It lets the relay in only with a certificate made for that server, which can start a login for two minutes.',
+			'You watch. Every command and its output appear as they run. At the end time, or when you press End now, the server stops what still runs.'
+		],
+		keysTitle: 'Two keys, checked in two places',
+		labels: { kept: 'Kept', signs: 'Signs', checked: 'Checked by' },
+		keys: [
+			{ name: 'Your passkey', kept: 'On your device or in your password manager', signs: 'Your yes to one session', checked: 'The relay' },
+			{ name: 'The signing key', kept: 'In a cloud key service, which never hands it out', signs: 'A certificate for one login', checked: 'Your server' }
+		],
+		after: [
+			'Both checks must pass before a command runs. So someone who takes over the Deploybot server still cannot start a session without you.',
+			'What an agent changes in a session stays after it ends. Approve only when the code matches your chat and the reason makes sense.'
 		]
 	},
 	back: {
@@ -188,9 +223,14 @@ export const SECURITY_CN: SecurityCopy = {
 				past: '这个 agent 在这 30 分钟里做的事。你可以选择“立即锁定”提前结束。'
 			},
 			{
+				name: '你对 SSH 会话的批准',
+				stops: 'AI agent 的每次 SSH 登录。它手里没有 SSH 密钥。每次会话都要用你的通行密钥批准，只限一台服务器，最多 2 小时。',
+				past: '这个 agent 在会话里做的事：它可以在那台服务器上运行任何命令。每条命令你都能看到，也可以用“立即结束”停止。'
+			},
+			{
 				name: '主机自己的清单',
 				stops: '清单上没有的一切：其他镜像、其他命令、其他项目。它是主机上属于 root 的一个文件，AI agent 改不了。',
-				past: '这台主机的 root。如果主机允许在控制台中编辑其中一部分，组织的所有者和管理员也可以更改那一部分。'
+				past: '这台主机的 root，包括你批准的 SSH 会话。如果主机允许在控制台中编辑其中一部分，组织的所有者和管理员也可以更改那一部分。'
 			},
 			{
 				name: '服务器本身',
@@ -212,6 +252,27 @@ export const SECURITY_CN: SecurityCopy = {
 		after: [
 			'从此以后，AI agent 想更改这个项目时，会发给你一个链接和一个短代码。只有当页面上的代码和聊天中的相同时，才批准。',
 			'自动重启和回滚、健康检查和定时备份照常进行，不会问你。'
+		]
+	},
+	ssh: {
+		title: 'AI agent 需要 SSH 时',
+		intro: '有些修复要在服务器的命令行里做。你的 agent 可以提出请求，但它拿不到密钥，只能得到一次由你批准的短时会话。',
+		steps: [
+			'agent 提出请求。它写明服务器、原因和时长，并发给你一个链接和一个短代码。',
+			'你来批准。一个单独的页面会原样显示请求的内容，这个页面不由 Deploybot 服务器提供。你用一个专用的通行密钥确认。',
+			'中继核对你的批准。中继是一台不接受任何外来连接的小服务器。请求哪怕被改了一个字，它也会拒绝。',
+			'服务器也要核对。中继必须持有专为这台服务器签发的证书才能登录，而证书只能在两分钟内用来登录。',
+			'你可以全程查看。每条命令和它的输出都会实时显示。到了结束时间，或你选择“立即结束”时，服务器会停止仍在运行的命令。'
+		],
+		keysTitle: '两把密钥，在两处核对',
+		labels: { kept: '保存在', signs: '用来签署', checked: '由谁核对' },
+		keys: [
+			{ name: '你的通行密钥', kept: '你的设备或密码管理器中', signs: '你对一次会话的批准', checked: '中继' },
+			{ name: '签名密钥', kept: '云端密钥服务中，从不交出', signs: '用于一次登录的证书', checked: '你的服务器' }
+		],
+		after: [
+			'两处核对都通过，命令才能运行。所以，即使有人控制了 Deploybot 服务器，没有你也无法开始会话。',
+			'agent 在会话中所做的更改，在会话结束后仍会保留。只有当代码和聊天中的相同、原因也合理时，才批准。'
 		]
 	},
 	back: {
@@ -315,9 +376,14 @@ export const SECURITY_TW: SecurityCopy = {
 				past: '這個 agent 在這 30 分鐘裡做的事。你可以選擇「立即鎖定」提前結束。'
 			},
 			{
+				name: '你對 SSH 工作階段的核准',
+				stops: 'AI agent 的每次 SSH 登入。它手裡沒有 SSH 金鑰。每次工作階段都要用你的通行金鑰核准，只限一台伺服器，最多 2 小時。',
+				past: '這個 agent 在工作階段裡做的事：它可以在那台伺服器上執行任何指令。每個指令你都能看到，也可以用「立即結束」停止。'
+			},
+			{
 				name: '主機自己的清單',
 				stops: '清單上沒有的一切：其他映像檔、其他指令、其他專案。它是主機上屬於 root 的一個檔案，AI agent 改不了。',
-				past: '這台主機的 root。如果主機允許在主控台中編輯其中一部分，組織的擁有者和管理員也可以變更那一部分。'
+				past: '這台主機的 root，包括你核准的 SSH 工作階段。如果主機允許在主控台中編輯其中一部分，組織的擁有者和管理員也可以變更那一部分。'
 			},
 			{
 				name: '伺服器本身',
@@ -339,6 +405,27 @@ export const SECURITY_TW: SecurityCopy = {
 		after: [
 			'從此以後，AI agent 想變更這個專案時，會傳給你一個連結和一個短代碼。只有當頁面上的代碼和聊天中的相同時，才核准。',
 			'自動重新啟動和還原、健康檢查和排程備份照常進行，不會問你。'
+		]
+	},
+	ssh: {
+		title: 'AI agent 需要 SSH 時',
+		intro: '有些修復要在伺服器的命令列裡做。你的 agent 可以提出請求，但它拿不到金鑰，只能得到一次由你核准的短時工作階段。',
+		steps: [
+			'agent 提出請求。它寫明伺服器、原因和時長，並傳給你一個連結和一個短代碼。',
+			'你來核准。一個單獨的頁面會原樣顯示請求的內容，這個頁面不由 Deploybot 伺服器提供。你用一個專用的通行金鑰確認。',
+			'中繼核對你的核准。中繼是一台不接受任何外來連線的小伺服器。請求哪怕被改了一個字，它也會拒絕。',
+			'伺服器也要核對。中繼必須持有專為這台伺服器簽發的憑證才能登入，而憑證只能在兩分鐘內用來登入。',
+			'你可以全程查看。每個指令和它的輸出都會即時顯示。到了結束時間，或你選擇「立即結束」時，伺服器會停止仍在執行的指令。'
+		],
+		keysTitle: '兩把金鑰，在兩處核對',
+		labels: { kept: '儲存在', signs: '用來簽署', checked: '由誰核對' },
+		keys: [
+			{ name: '你的通行金鑰', kept: '你的裝置或密碼管理工具中', signs: '你對一次工作階段的核准', checked: '中繼' },
+			{ name: '簽署金鑰', kept: '雲端金鑰服務中，從不交出', signs: '用於一次登入的憑證', checked: '你的伺服器' }
+		],
+		after: [
+			'兩處核對都通過，指令才能執行。所以，即使有人控制了 Deploybot 伺服器，沒有你也無法開始工作階段。',
+			'agent 在工作階段中所做的變更，在工作階段結束後仍會保留。只有當代碼和聊天中的相同、原因也合理時，才核准。'
 		]
 	},
 	back: {
@@ -413,6 +500,7 @@ export const SECURITY_TW: SecurityCopy = {
 export const securitySections = (copy: SecurityCopy) => [
 	{ id: 'layers', label: copy.layers.title },
 	{ id: 'protect', label: copy.protect.title },
+	{ id: 'ssh', label: copy.ssh.title },
 	{ id: 'back-in', label: copy.back.title },
 	{ id: 'warning', label: copy.warning.title },
 	{ id: 'ways-around', label: copy.around.title },

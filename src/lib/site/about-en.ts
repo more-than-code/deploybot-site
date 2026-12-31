@@ -78,7 +78,7 @@ export const ABOUT_EN: AboutCopy = {
 		},
 		limits: {
 			title: 'Only what you allowed can run',
-			body: "Every server keeps its own list of what may run on it. Your agent can't change that list.",
+			body: "Every server keeps its own list of what may run on it. Your agent can't change that list on its own.",
 			on: 'on the list, runs',
 			off: 'not on it, refused'
 		},
@@ -137,7 +137,7 @@ export const ABOUT_EN: AboutCopy = {
 		cannot: {
 			title: "It can't",
 			items: [
-				'Open a command line on your server through Deploybot',
+				'Open a command line on your server without your passkey',
 				'Approve a new server, or change who has access',
 				'Do more than your own role allows'
 			]

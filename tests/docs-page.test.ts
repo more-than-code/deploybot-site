@@ -65,7 +65,7 @@ describe('Docs page', () => {
 			['Secrets', 'Asks you'],
 			['Data', 'Asks you']
 		]);
-		assert.ok(text(section('safety')).includes('There is no shell tool and no file tool.'));
+		assert.ok(text(section('safety')).includes('A command line on a server needs your passkey each time'));
 	});
 
 	test('tested systems: exact versions, what was not tested, and the same names on the landing page and in llms.txt', () => {
