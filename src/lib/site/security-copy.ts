@@ -130,9 +130,9 @@ export const SECURITY_EN: SecurityCopy = {
 			{ name: 'The signing key', kept: 'In a cloud key service, which never hands it out', signs: 'A certificate for one login', checked: 'Your server' }
 		],
 		after: [
-			'Both checks must pass before a command runs. So someone who takes over the Deploybot server still cannot start a session without you.',
+			'Both checks must pass before a command runs. So someone who takes over the Deploybot server still cannot start a session without you. While a session is open, its commands go through that server, so approve only the time you need.',
 			'What an agent changes in a session stays after it ends. Approve only when the code matches your chat and the reason makes sense.',
-			'Deploybot keeps who asked, who approved, and every command with its output, and deletes the commands and output after a set time. Saved secrets that it recognizes are hidden.'
+			'Deploybot keeps who asked, who approved, and every command with its output; of a very long output, the start and the end. It deletes the commands and output after a set time. Saved secrets that it recognizes are hidden.'
 		],
 		stopTitle: 'Stop it, and turn it off',
 		stop: [
@@ -306,9 +306,9 @@ export const SECURITY_CN: SecurityCopy = {
 			{ name: '签名密钥', kept: '云端密钥服务中，从不交出', signs: '用于一次登录的证书', checked: '你的服务器' }
 		],
 		after: [
-			'两处核对都通过，命令才能运行。所以，即使有人控制了 Deploybot 服务器，没有你也无法开始会话。',
+			'两处核对都通过，命令才能运行。所以，即使有人控制了 Deploybot 服务器，没有你也无法开始会话。会话打开期间，命令会经过这台服务器，所以只批准你需要的时长。',
 			'agent 在会话中所做的更改，在会话结束后仍会保留。只有当代码和聊天中的相同、原因也合理时，才批准。',
-			'Deploybot 会记录是谁请求的、谁批准的，以及每条命令和它的输出；命令和输出会在设定的时间后删除。它能识别的已保存密钥值会被隐藏。'
+			'Deploybot 会记录是谁请求的、谁批准的，以及每条命令和它的输出；输出很长时，只保留开头和结尾。命令和输出会在设定的时间后删除。它能识别的已保存密钥值会被隐藏。'
 		],
 		stopTitle: '结束会话，关闭访问',
 		stop: [
@@ -479,9 +479,9 @@ export const SECURITY_TW: SecurityCopy = {
 			{ name: '簽署金鑰', kept: '雲端金鑰服務中，從不交出', signs: '用於一次登入的憑證', checked: '你的伺服器' }
 		],
 		after: [
-			'兩處核對都通過，指令才能執行。所以，即使有人控制了 Deploybot 伺服器，沒有你也無法開始工作階段。',
+			'兩處核對都通過，指令才能執行。所以，即使有人控制了 Deploybot 伺服器，沒有你也無法開始工作階段。工作階段開啟期間，指令會經過這台伺服器，所以只核准你需要的時長。',
 			'agent 在工作階段中所做的變更，在工作階段結束後仍會保留。只有當代碼和聊天中的相同、原因也合理時，才核准。',
-			'Deploybot 會記錄是誰請求的、誰核准的，以及每個指令和它的輸出；指令和輸出會在設定的時間後刪除。它能辨識的已儲存金鑰值會被隱藏。'
+			'Deploybot 會記錄是誰請求的、誰核准的，以及每個指令和它的輸出；輸出很長時，只保留開頭和結尾。指令和輸出會在設定的時間後刪除。它能辨識的已儲存金鑰值會被隱藏。'
 		],
 		stopTitle: '結束工作階段，關閉存取',
 		stop: [
