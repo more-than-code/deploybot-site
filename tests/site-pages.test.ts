@@ -328,6 +328,12 @@ describe('site pages', () => {
 		}
 	});
 
+	test('the Privacy Policy says what we keep of an SSH session, and for how long', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /When you approve an SSH session for your AI agent, we keep who asked, who approved, the reason, the times and how it ended/);
+		assert.match(words, /The commands and output are deleted after 90 days; the rest stays/);
+	});
+
 	test('the Privacy Policy says what the public demo collects, and where its sample apps run', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.match(words, /demo\.deploybot\.dev needs no account\. Every visit starts with a Cloudflare Turnstile check/);
