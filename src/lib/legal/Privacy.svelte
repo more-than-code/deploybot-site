@@ -51,6 +51,12 @@
 			them, for 10 minutes at most.
 		</li>
 		<li>
+			<strong>SSH sessions.</strong> When you approve an SSH session for your AI agent, we keep who asked, who
+			approved, the reason, the times and how it ended. We also keep every command and its output, and only the start and
+			the end of a very long output. The commands and output are deleted after 90 days; the rest stays. Secrets saved in
+			Deploybot are hidden where it recognizes them, but anything else a command prints is kept as it is.
+		</li>
+		<li>
 			<strong>Technical data.</strong> A session cookie that keeps you signed in, a cookie that remembers
 			your theme preference, and request logs kept to run and secure the service. On deploybot.dev your browser
 			remembers in that tab only whether the assistant is open and how large it is, so that it stays open on the next
