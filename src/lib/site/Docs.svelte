@@ -46,7 +46,6 @@
 	import SlidersIcon from '@lucide/svelte/icons/sliders-horizontal';
 	import SquarePlayIcon from '@lucide/svelte/icons/square-play';
 	import TerminalIcon from '@lucide/svelte/icons/terminal';
-	import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
 	import UndoIcon from '@lucide/svelte/icons/undo-2';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import ComponentsDiagram from './ComponentsDiagram.svelte';
@@ -65,7 +64,7 @@
 		SIGN_IN_URL,
 		TESTED_REPORT_URL
 	} from './links';
-	import { SELINUX_LIMITS, TESTED_AGENT, TESTED_SETUP, TESTED_SUMMARY, TESTED_SYSTEMS } from './tested-systems';
+	import { DEBIAN_ARM64_AGENT, TESTED_AGENT, TESTED_SETUP, TESTED_SUMMARY, TESTED_SYSTEMS } from './tested-systems';
 
 	const linkClass =
 		'text-primary rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -342,9 +341,7 @@
 					{#each [row.amd64, row.arm64] as verdict, index (index)}
 						<td class={[cell, verdict === 'Not tested' && 'text-muted-foreground whitespace-nowrap']}>
 							<span class="flex items-center gap-1.5"
-								>{#if verdict === 'Not tested'}<CircleDashedIcon class="size-4 shrink-0" />{:else if row.limited}<TriangleAlertIcon
-										class="text-warning size-4 shrink-0"
-									/>{:else}<CircleCheckIcon class="text-success size-4 shrink-0" />{/if}{verdict}</span
+								>{#if verdict === 'Not tested'}<CircleDashedIcon class="size-4 shrink-0" />{:else}<CircleCheckIcon class="text-success size-4 shrink-0" />{/if}{verdict}</span
 							>
 						</td>
 					{/each}
@@ -352,15 +349,11 @@
 			{/each}
 		</tbody>
 	</table>
-	<p class="text-warning bg-warning/10 border-warning/40 mt-3 flex w-fit max-w-2xl gap-1.5 rounded-md border px-2 py-1 text-sm">
-		<TriangleAlertIcon class="mt-0.5 size-4 shrink-0" />
-		<span>AlmaLinux and SUSE: with SELinux on, {SELINUX_LIMITS.join(' and ')} don't work with {TESTED_AGENT}.</span>
-	</p>
 	<details class="mt-2">
 		<summary class={[linkClass, 'min-h-11 w-fit cursor-pointer content-center']}>What was tested, and what was not</summary>
 		<p class="mt-2 max-w-2xl text-sm">
-			We tested on 25 and 26 December 2026, on AMD64 (x86_64) and ARM64 cloud machines with 2 cores and 4 GB of memory, with these
-			versions:
+			We tested Ubuntu, AlmaLinux and SUSE on 31 December 2026, on AMD64 (x86_64) and ARM64 cloud machines with 2 cores and 4 GB of
+			memory. These are the versions on the machines; Debian's are from our test machines of 26 December.
 		</p>
 		<!-- Fits a 390 px phone; a narrower one scrolls the table, not the page. -->
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -383,16 +376,21 @@
 			</table>
 		</div>
 		<ul class="mt-4 max-w-2xl list-disc space-y-1 pl-5 text-sm">
-			<li>On every machine, bot-agent {TESTED_AGENT} was online in Deploybot, listed the disks, and started and stopped a program.</li>
 			<li>
-				On ARM64, and on AlmaLinux and SUSE on AMD64, we also installed it on a machine that had no bot-agent, deployed a container
-				from Deploybot with a port, a volume and a health check, and changed a config file.
+				Ubuntu, AlmaLinux and SUSE, on AMD64 and ARM64: we installed bot-agent {TESTED_AGENT} on a machine that never had it, then
+				deployed a container from Deploybot with a port, a volume, a health check and a mounted file, and opened it at a web
+				address over HTTPS. We also checked the list of disks, started and stopped a program, and changed a config file. Every step
+				passed, on AlmaLinux and SUSE with SELinux on.
 			</li>
-			<li>On Ubuntu and Debian on AMD64, those three steps have not been run with {TESTED_AGENT} yet.</li>
+			<li>
+				Debian on AMD64: two servers that run our own services deployed containers and served web addresses with {TESTED_AGENT}. A
+				new install, a program, a config file change and a mounted file have not been tested with it there.
+			</li>
+			<li>
+				Debian on ARM64: last tested on 26 December 2026 with {DEBIAN_ARM64_AGENT}: a new install, a container, a program and a config
+				file change. Web addresses and mounted files have not been tested there.
+			</li>
 			<li>Programs and config files were tested on the host, not from the console.</li>
-			<li>
-				Web addresses, and files that Deploybot mounts into a container, were not part of these tests on any system.
-			</li>
 			<li>
 				Also not tested yet: Red Hat Enterprise Linux, CentOS Stream, Rocky Linux and Fedora, and other versions of
 				the four systems above.
