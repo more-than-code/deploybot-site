@@ -80,7 +80,7 @@ test('llms.txt lists the released MCP tools, with env-set and route edits under 
 });
 
 test('llms.txt says who can use SSH sessions today', () => {
-	assert.ok(LLMS.includes('Today only the owner of the hosted service can use SSH sessions, on their own hosts.'));
+	assert.ok(LLMS.includes('Today only the owner of the hosted service can use either one, on their own hosts.'));
 	assert.ok(LLMS.includes('not open to other accounts or to a self-hosted server yet'));
 });
 
