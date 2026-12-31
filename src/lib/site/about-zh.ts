@@ -42,7 +42,7 @@ export const ABOUT_CN: AboutCopy = {
 		},
 		limits: {
 			title: '只能运行你允许的应用',
-			body: '每台服务器都有一份清单，写明能运行什么。你的 agent 不能自行更改这份清单。',
+			body: '每台服务器都有一份清单，写明能运行什么。你的 agent 改不了这份清单。',
 			on: '在清单上，运行',
 			off: '不在清单上，拒绝'
 		},
@@ -89,7 +89,7 @@ export const ABOUT_CN: AboutCopy = {
 	limits: {
 		title: '你的 agent 能做什么，不能做什么',
 		can: { title: '能', items: ['部署、重启、停止和回滚你的应用', '查看日志和健康状态，帮你找问题', '需要密码或文件时，请你来提供'] },
-		cannot: { title: '不能', items: ['没有你的通行密钥，就在你的服务器上打开命令行', '批准新服务器，或更改谁有访问权限', '做超出你角色权限的事'] },
+		cannot: { title: '不能', items: ['通过 Deploybot 在你的服务器上打开命令行', '批准新服务器，或更改谁有访问权限', '做超出你角色权限的事'] },
 		link: 'Deploybot 如何保证安全（英文）',
 		lock: {
 			text: '采用纵深防御：对受保护的项目，没有你的通行密钥，被盗的登录或被误导的 AI agent 什么都改不了。',
@@ -141,7 +141,7 @@ export const ABOUT_TW: AboutCopy = {
 		},
 		limits: {
 			title: '只能執行你允許的應用程式',
-			body: '每台伺服器都有一份清單，寫明能執行什麼。你的 agent 不能自行更改這份清單。',
+			body: '每台伺服器都有一份清單，寫明能執行什麼。你的 agent 改不了這份清單。',
 			on: '在清單上，執行',
 			off: '不在清單上，拒絕'
 		},
@@ -188,7 +188,7 @@ export const ABOUT_TW: AboutCopy = {
 	limits: {
 		title: '你的 agent 能做什麼，不能做什麼',
 		can: { title: '能', items: ['部署、重新啟動、停止和還原你的應用程式', '查看日誌和健康狀態，幫你找問題', '需要密碼或檔案時，請你提供'] },
-		cannot: { title: '不能', items: ['沒有你的通行金鑰，就在你的伺服器上開啟命令列', '核准新的伺服器，或更改誰有存取權限', '做超出你角色權限的事'] },
+		cannot: { title: '不能', items: ['透過 Deploybot 在你的伺服器上開啟命令列', '核准新的伺服器，或更改誰有存取權限', '做超出你角色權限的事'] },
 		link: 'Deploybot 如何確保安全（英文）',
 		lock: {
 			text: '採用縱深防禦：對受保護的專案，沒有你的通行金鑰，遭竊的登入或被誤導的 AI agent 什麼都改不了。',

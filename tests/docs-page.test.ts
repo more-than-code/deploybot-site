@@ -65,7 +65,10 @@ describe('Docs page', () => {
 			['Secrets', 'Asks you'],
 			['Data', 'Asks you']
 		]);
-		assert.ok(text(section('safety')).includes('A command line on a server needs your passkey each time'));
+		const safety = section('safety');
+		assert.ok(text(safety).includes('It has no open command line on your servers.'));
+		for (const anchor of ['layers', 'protect', 'ssh']) assert.ok(safety.includes(`href="/docs/security#${anchor}"`), anchor);
+		assert.ok(text(safety).includes('Not open to every account yet'), 'who can use SSH sessions');
 	});
 
 	test('tested systems: exact versions, what was not tested, and the same names on the landing page and in llms.txt', () => {

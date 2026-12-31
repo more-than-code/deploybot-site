@@ -19,6 +19,9 @@ export const SUPPORT_EMAIL = 'support@deploybot.dev';
 export const REPO_URL = (repo: string, dir?: string) =>
 	`https://github.com/more-than-code/${repo}/tree/main${dir ? `/${dir}` : ''}`;
 
+/** Where the install was tested, step by step (bot-agent, on main). */
+export const TESTED_REPORT_URL = 'https://github.com/more-than-code/bot-agent/blob/main/docs/tested-systems.md';
+
 /** This site's repo (its README is the product overview); linked from the footer as Site source. */
 export const GITHUB_URL = 'https://github.com/more-than-code/deploybot-site';
 

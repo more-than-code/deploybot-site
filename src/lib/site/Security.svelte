@@ -90,6 +90,13 @@
 <section id="ssh" class={section} aria-labelledby="ssh-title">
 	{@render heading('ssh', copy.ssh.title, TerminalIcon)}
 	<p class={text}>{copy.ssh.intro}</p>
+	<div class="text-warning bg-warning/10 border-warning/40 mt-4 flex max-w-2xl gap-2.5 rounded-md border px-3 py-2.5">
+		<TriangleAlertIcon class="mt-0.5 size-5 shrink-0" />
+		<div>
+			<p class="font-semibold">{copy.ssh.now.title}</p>
+			<p class="text-foreground mt-0.5">{copy.ssh.now.words}</p>
+		</div>
+	</div>
 	{@render flow(copy.ssh.steps)}
 	<h3 class="mt-7 text-lg font-semibold">{copy.ssh.keysTitle}</h3>
 	<div class="mt-3 grid gap-4 sm:grid-cols-2">
@@ -108,6 +115,10 @@
 		{/each}
 	</div>
 	{#each copy.ssh.after as words (words)}<p class={text}>{words}</p>{/each}
+	<h3 class="mt-7 text-lg font-semibold">{copy.ssh.stopTitle}</h3>
+	<ul class={bullets}>
+		{#each copy.ssh.stop as item (item)}<li>{item}</li>{/each}
+	</ul>
 </section>
 
 <section id="back-in" class={section} aria-labelledby="back-in-title">

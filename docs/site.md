@@ -38,7 +38,7 @@ Cloudflare's documentation (developers.cloudflare.com/web-analytics, Dimensions,
 - `/docs/security` (`Security.svelte`, words in `security-copy.ts`), with `/zh-cn/security` and `/zh-tw/security`, explains defense in depth:
   what each lock stops and what gets past it, protecting a project, and the ways back in (Joe, 2026-12-26; DD n5ok). The three languages
   make the same claims. The authority is bot-control-plane `docs/spec-protected-projects.md` and `api/README.md`; the console's labels are
-  quoted as the console writes them. Its `ssh` section (Joe, 2026-12-29; DD c2bu) takes its facts from bot-control-plane `docs/ssh-access-security.md`. It names no server of ours. The landing page's `limits` section links to it. It is made like Docs (below): the layers as a chain, each
+  quoted as the console writes them. Its `ssh` section (Joe, 2026-12-29 and 2026-12-31; DD c2bu) takes its facts from bot-control-plane `docs/ssh-access-security.md` and says first who can use SSH sessions today (`ssh.now`). The release that opens them to more people changes that note, the layer's name, the tile on Docs, `README.md`, `llms.txt` and the landing pages' line on a command line, and the Privacy Policy then covers the commands that are kept. It names no server of ours. The landing page's `limits` section links to it. It is made like Docs (below): the layers as a chain, each
   with what it stops and what gets past it, the ways back in as cards with their time first, and steps as numbered flows.
 - `/docs#systems` lists the tested Linux systems (Joe, 2026-12-25), from `src/lib/site/tested-systems.ts`: a short table, system by
   processor type, and the test machines and limits behind an expander (Joe, 2026-12-26: a compact table, not cards). A cell names
@@ -114,6 +114,7 @@ no motion.
 - "What your agent can touch" uses the five things, the order and the icons of Product Kit's approval pages (`ApprovalTouches`:
   access key, host files page, programs play mark, secrets padlock, data database). None of the five means anything else on the
   page. Whether an agent "Can do" it or "Asks you" is a claim: check it against `static/llms.txt` after each server release.
+- "Extra locks for what matters most" is the short overview of the security page: four tiles, each a link to its section there.
 - "Connect your agent" is complete on the page: each way has the text to copy and what to do with it. It names no program that
   no release ships (`deploybot login`) and leaves the MCP README to Full docs (Joe, 2026-12-27; DD 0x5o).
 - A state is a shape, a colour and a word together (tick, hand, dashed ring), never a colour alone.
