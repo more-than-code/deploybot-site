@@ -42,7 +42,7 @@ test('llms.txt sends secrets through one-time console pages, never chat', () => 
 	assert.ok(instructions.includes('Call `whats_new` when a tool you expect is missing or behaves differently.'));
 });
 
-// Every tool of the latest server release, v0.2.78 (bot-control-plane mcp/server_test.go at the tag).
+// Every tool of the latest server release, v0.2.79 (bot-control-plane mcp/server_test.go at the tag).
 const RELEASED_TOOLS = [
 	'list_orgs', 'list_projects', 'list_hosts', 'list_services', 'query_metrics', 'list_processes',
 	'service_health_history', 'get_health_checks', 'host_snapshot', 'probe_service', 'list_catalog', 'run_entry',
@@ -61,7 +61,8 @@ const RELEASED_TOOLS = [
 	'request_unlock', 'get_unlock_request', 'request_host_approval', 'get_host_approval_request',
 	'send_report', 'request_sql_access', 'request_sql_change', 'get_sql_request', 'run_sql',
 	'how_to', 'request_volume_copy', 'get_volume_copy_request',
-	'request_host_session', 'run_host_command', 'get_host_session', 'end_host_session', 'request_host_command', 'get_host_command'
+	'request_host_session', 'run_host_command', 'get_host_session', 'end_host_session', 'request_host_command', 'get_host_command',
+	'get_log_limit', 'set_log_limit'
 ];
 
 test('llms.txt lists the released MCP tools, with env-set and route edits under plan and confirm', () => {
@@ -79,8 +80,8 @@ test('llms.txt lists the released MCP tools, with env-set and route edits under 
 	}
 });
 
-test('llms.txt says who can use SSH sessions today', () => {
-	assert.ok(LLMS.includes('Today only the owner of the hosted service can use either one, on their own hosts.'));
+test('llms.txt says who can use SSH sessions and the terminal today', () => {
+	assert.ok(LLMS.includes('Today only the owner of the hosted service can use any of them, on their own hosts.'));
 	assert.ok(LLMS.includes('not open to other accounts or to a self-hosted server yet'));
 });
 

@@ -115,6 +115,11 @@
 		{/each}
 	</div>
 	{#each copy.ssh.after as words (words)}<p class={text}>{words}</p>{/each}
+	<h3 class="mt-7 text-lg font-semibold">{copy.ssh.terminal.title}</h3>
+	<p class={text}>{copy.ssh.terminal.intro}</p>
+	<ul class={bullets}>
+		{#each copy.ssh.terminal.items as item (item)}<li>{item}</li>{/each}
+	</ul>
 	<h3 class="mt-7 text-lg font-semibold">{copy.ssh.stopTitle}</h3>
 	<ul class={bullets}>
 		{#each copy.ssh.stop as item (item)}<li>{item}</li>{/each}

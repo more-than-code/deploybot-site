@@ -20,6 +20,8 @@ export type SecurityCopy = {
 		labels: { kept: string; signs: string; checked: string };
 		keys: { name: string; kept: string; signs: string; checked: string }[];
 		after: string[];
+		/** The terminal a person types in. Who can use it is in `now`. */
+		terminal: { title: string; intro: string; items: string[] };
 		stopTitle: string;
 		stop: string[];
 	};
@@ -88,7 +90,7 @@ export const SECURITY_EN: SecurityCopy = {
 			{
 				name: "The host's own list",
 				stops: 'Anything the list does not name: other images, other commands, other projects. It is a file on the host that belongs to root, and AI agents cannot change it.',
-				past: 'Root on that host, which includes an SSH session you approved. Organization owners and admins too, for the parts the host lets them edit from the console.'
+				past: 'Root on that host, which includes an SSH session you approved and a terminal you opened. Organization owners and admins too, for the parts the host lets them edit from the console.'
 			},
 			{
 				name: 'The server itself',
@@ -115,7 +117,7 @@ export const SECURITY_EN: SecurityCopy = {
 	ssh: {
 		title: 'When an AI agent needs SSH',
 		intro: 'Some repairs need a command line on the server. Your agent can ask for one, but it never gets a key. It gets a short session that you approve.',
-		now: { title: 'Who can use this today', words: 'Only the owner of the hosted service at deploybot.dev, on their own servers. It is not open yet to other accounts, or to a Deploybot server you run yourself. Until it is, no AI agent can open a command line on your servers through Deploybot.' },
+		now: { title: 'Who can use this today', words: 'Only the owner of the hosted service at deploybot.dev, on their own servers. SSH sessions and the terminal are not open yet to other accounts, or to a Deploybot server you run yourself. Until they are, no AI agent can open a command line on your servers through Deploybot.' },
 		steps: [
 			'The agent asks. It names the server, the reason and how long, from 15 minutes to 2 hours, and sends you a link and a short code.',
 			'You approve. A separate page, which the Deploybot server does not run, shows exactly what is asked. You confirm with a passkey used only for this.',
@@ -134,10 +136,21 @@ export const SECURITY_EN: SecurityCopy = {
 			'What an agent changes in a session stays after it ends. Approve only when the code matches your chat and the reason makes sense.',
 			'Deploybot keeps who asked, who approved, and every command with its output; of a very long output, the start and the end. It deletes the commands and output after a set time. Saved secrets that it recognizes are hidden.'
 		],
+		terminal: {
+			title: 'A terminal you type in yourself',
+			intro: "You can also work on a server yourself, from a computer or a phone. In the console, open the server's page, then its SSH tab, and choose Open terminal. You approve it with the same passkey, and the relay and the server check it in the same way.",
+			items: [
+				'No AI agent can open it, see it or type in it.',
+				'It works only in the browser tab where you opened it. Any other tab, and any other owner or admin, can only see that it is open and end it.',
+				'It ends when the time you chose is over, 2 hours at most, when you press End now, or some minutes after its page is gone.',
+				'What you type and see is not stored. Deploybot keeps who opened it, on which server, when, and how it ended.',
+				'You work as root. What you type passes through the Deploybot server and the network service in front of it, so do not type passwords of other systems there.'
+			]
+		},
 		stopTitle: 'Stop it, and turn it off',
 		stop: [
 			"End now, on the session's page, ends that session at once.",
-			"Turn off, on the server's SSH tab, ends an open session and refuses new ones on that server.",
+			"Turn off, on the server's SSH tab, ends an open session or terminal and refuses new ones on that server.",
 			'Turn on again, on the same tab, needs the passkey you use for SSH sessions. The relay checks it itself.',
 			"If you lose the device with that passkey, switch the relay's server off first. Then take the passkey out of the relay's file."
 		]
@@ -264,7 +277,7 @@ export const SECURITY_CN: SecurityCopy = {
 			{
 				name: '主机自己的清单',
 				stops: '清单上没有的一切：其他镜像、其他命令、其他项目。它是主机上属于 root 的一个文件，AI agent 改不了。',
-				past: '这台主机的 root，包括你批准的 SSH 会话。如果主机允许在控制台中编辑其中一部分，组织的所有者和管理员也可以更改那一部分。'
+				past: '这台主机的 root，包括你批准的 SSH 会话和你打开的终端。如果主机允许在控制台中编辑其中一部分，组织的所有者和管理员也可以更改那一部分。'
 			},
 			{
 				name: '服务器本身',
@@ -291,7 +304,7 @@ export const SECURITY_CN: SecurityCopy = {
 	ssh: {
 		title: 'AI agent 需要 SSH 时',
 		intro: '有些修复要在服务器的命令行里做。你的 agent 可以提出请求，但它拿不到密钥，只能得到一次由你批准的短时会话。',
-		now: { title: '现在谁可以使用', words: '只有 deploybot.dev 托管服务的所有者，而且只用于其自己的服务器。它还没有对其他账号开放，也还不能用于你自己运行的 Deploybot 服务器。在开放之前，没有 AI agent 能通过 Deploybot 在你的服务器上打开命令行。' },
+		now: { title: '现在谁可以使用', words: '只有 deploybot.dev 托管服务的所有者，而且只用于其自己的服务器。SSH 会话和终端都还没有对其他账号开放，也还不能用于你自己运行的 Deploybot 服务器。在开放之前，没有 AI agent 能通过 Deploybot 在你的服务器上打开命令行。' },
 		steps: [
 			'agent 提出请求。它写明服务器、原因和时长（15 分钟到 2 小时），并发给你一个链接和一个短代码。',
 			'你来批准。一个单独的页面会原样显示请求的内容，这个页面不由 Deploybot 服务器提供。你用一个专用的通行密钥确认。',
@@ -310,10 +323,21 @@ export const SECURITY_CN: SecurityCopy = {
 			'agent 在会话中所做的更改，在会话结束后仍会保留。只有当代码和聊天中的相同、原因也合理时，才批准。',
 			'Deploybot 会记录是谁请求的、谁批准的，以及每条命令和它的输出；输出很长时，只保留开头和结尾。命令和输出会在设定的时间后删除。它能识别的已保存密钥值会被隐藏。'
 		],
+		terminal: {
+			title: '由你自己输入的终端',
+			intro: '你也可以用电脑或手机，亲自在服务器上操作。在控制台中打开服务器的页面，进入 SSH 标签页，选择“打开终端”。你用同一个通行密钥批准，中继和服务器也以同样的方式核对。',
+			items: [
+				'AI agent 不能打开它，看不到它，也不能在里面输入。',
+				'它只能在你打开它的那个浏览器标签页中使用。其他标签页，以及其他所有者和管理员，只能看到它开着，并可以结束它。',
+				'你选择的时间到了（最多 2 小时）、你选择“立即结束”，或它的页面关闭几分钟之后，它就会结束。',
+				'你输入和看到的内容不会保存。Deploybot 只记录是谁打开的、在哪台服务器上、什么时间，以及怎样结束的。',
+				'你是以 root 身份操作。你输入的内容会经过 Deploybot 服务器和它前面的网络服务，所以不要在这里输入其他系统的密码。'
+			]
+		},
 		stopTitle: '结束会话，关闭访问',
 		stop: [
 			'会话页面上的“立即结束”会马上结束这次会话。',
-			'服务器的 SSH 标签页上的“关闭”会结束打开的会话，并拒绝这台服务器上的新会话。',
+			'服务器的 SSH 标签页上的“关闭”会结束打开的会话或终端，并拒绝在这台服务器上再打开新的。',
 			'同一标签页上的“重新开启”需要你用于 SSH 会话的通行密钥，由中继自己核对。',
 			'如果丢失了存有这个通行密钥的设备，请先关掉中继的服务器，再把这个通行密钥从中继的文件中删除。'
 		]
@@ -437,7 +461,7 @@ export const SECURITY_TW: SecurityCopy = {
 			{
 				name: '主機自己的清單',
 				stops: '清單上沒有的一切：其他映像檔、其他指令、其他專案。它是主機上屬於 root 的一個檔案，AI agent 改不了。',
-				past: '這台主機的 root，包括你核准的 SSH 工作階段。如果主機允許在主控台中編輯其中一部分，組織的擁有者和管理員也可以變更那一部分。'
+				past: '這台主機的 root，包括你核准的 SSH 工作階段和你開啟的終端機。如果主機允許在主控台中編輯其中一部分，組織的擁有者和管理員也可以變更那一部分。'
 			},
 			{
 				name: '伺服器本身',
@@ -464,7 +488,7 @@ export const SECURITY_TW: SecurityCopy = {
 	ssh: {
 		title: 'AI agent 需要 SSH 時',
 		intro: '有些修復要在伺服器的命令列裡做。你的 agent 可以提出請求，但它拿不到金鑰，只能得到一次由你核准的短時工作階段。',
-		now: { title: '現在誰可以使用', words: '只有 deploybot.dev 代管服務的擁有者，而且只用於其自己的伺服器。它還沒有對其他帳號開放，也還不能用於你自己執行的 Deploybot 伺服器。在開放之前，沒有 AI agent 能透過 Deploybot 在你的伺服器上開啟命令列。' },
+		now: { title: '現在誰可以使用', words: '只有 deploybot.dev 代管服務的擁有者，而且只用於其自己的伺服器。SSH 工作階段和終端機都還沒有對其他帳號開放，也還不能用於你自己執行的 Deploybot 伺服器。在開放之前，沒有 AI agent 能透過 Deploybot 在你的伺服器上開啟命令列。' },
 		steps: [
 			'agent 提出請求。它寫明伺服器、原因和時長（15 分鐘到 2 小時），並傳給你一個連結和一個短代碼。',
 			'你來核准。一個單獨的頁面會原樣顯示請求的內容，這個頁面不由 Deploybot 伺服器提供。你用一個專用的通行金鑰確認。',
@@ -483,10 +507,21 @@ export const SECURITY_TW: SecurityCopy = {
 			'agent 在工作階段中所做的變更，在工作階段結束後仍會保留。只有當代碼和聊天中的相同、原因也合理時，才核准。',
 			'Deploybot 會記錄是誰請求的、誰核准的，以及每個指令和它的輸出；輸出很長時，只保留開頭和結尾。指令和輸出會在設定的時間後刪除。它能辨識的已儲存金鑰值會被隱藏。'
 		],
+		terminal: {
+			title: '由你自己輸入的終端機',
+			intro: '你也可以用電腦或手機，親自在伺服器上操作。在主控台中開啟伺服器的頁面，進入 SSH 分頁，選擇「開啟終端機」。你用同一個通行金鑰核准，中繼和伺服器也以同樣的方式核對。',
+			items: [
+				'AI agent 不能開啟它，看不到它，也不能在裡面輸入。',
+				'它只能在你開啟它的那個瀏覽器分頁中使用。其他分頁，以及其他擁有者和管理員，只能看到它開著，並可以結束它。',
+				'你選擇的時間到了（最多 2 小時）、你選擇「立即結束」，或它的頁面關閉幾分鐘之後，它就會結束。',
+				'你輸入和看到的內容不會儲存。Deploybot 只記錄是誰開啟的、在哪台伺服器上、什麼時間，以及怎樣結束的。',
+				'你是以 root 身分操作。你輸入的內容會經過 Deploybot 伺服器和它前面的網路服務，所以不要在這裡輸入其他系統的密碼。'
+			]
+		},
 		stopTitle: '結束工作階段，關閉存取',
 		stop: [
 			'工作階段頁面上的「立即結束」會馬上結束這次工作階段。',
-			'伺服器的 SSH 分頁上的「關閉」會結束開啟的工作階段，並拒絕這台伺服器上的新工作階段。',
+			'伺服器的 SSH 分頁上的「關閉」會結束開啟的工作階段或終端機，並拒絕在這台伺服器上再開啟新的。',
 			'同一分頁上的「重新開啟」需要你用於 SSH 工作階段的通行金鑰，由中繼自己核對。',
 			'如果遺失了存有這個通行金鑰的裝置，請先關掉中繼的伺服器，再把這個通行金鑰從中繼的檔案中刪除。'
 		]

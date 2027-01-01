@@ -332,6 +332,19 @@ describe('site pages', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.match(words, /When you approve an SSH session for your AI agent, we keep who asked, who approved, the reason, the times and how it ended/);
 		assert.match(words, /The commands and output are deleted after 90 days; the rest stays/);
+		assert.match(words, /type in it yourself, we do not keep what you type or see/);
+	});
+
+	test('the Privacy Policy says how long log lines saved with a deploy stay, and what is kept of a change the assistant prepared', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /log lines of your app that we save with a deploy are deleted after 30 days/);
+		assert.match(words, /We keep each one and its result with the chat, and delete them with it/);
+	});
+
+	test('the Privacy Policy says where the server and its database are', () => {
+		const words = text(render(PrivacyPage).body);
+		assert.match(words, /Amazon Web Services ?provides the server, in Sydney, Australia, that runs Deploybot and stores its database/);
+		assert.match(words, /Your data is stored and processed in Australia/);
 	});
 
 	test('the Privacy Policy says what the public demo collects, and where its sample apps run', () => {
@@ -340,7 +353,7 @@ describe('site pages', () => {
 		assert.match(words, /We keep your IP address in memory, not on disk, for about a day/);
 		const processors = words.slice(words.indexOf('Who processes your data'));
 		assert.match(processors, /Microsoft Azure ?provides the server, in New Zealand, that runs the public demo's sample apps/);
-		assert.match(processors, /two exceptions: the public demo's sample apps run in New Zealand, and the copies of the pictures in your reports are stored in Cloudflare's Oceania region/);
+		assert.match(processors, /three exceptions: the public demo's sample apps run in New Zealand, the copies of the pictures in your reports are stored in Cloudflare's Oceania region, and/);
 	});
 
 	test('the Privacy Policy says that copies of the pictures in reports are kept, and where', () => {

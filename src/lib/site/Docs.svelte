@@ -109,10 +109,10 @@
 		{ name: 'One-time links', icon: LinkIcon, anchor: 'layers', text: 'When your agent needs more, you get a link that shows what will happen. Nothing changes until you say yes.' },
 		{ name: 'Protected projects', icon: ShieldCheckIcon, anchor: 'protect', text: 'No change to the project or its servers without your passkey.' },
 		{
-			name: 'SSH sessions',
+			name: 'SSH sessions and terminal',
 			icon: TerminalIcon,
 			anchor: 'ssh',
-			text: 'A command line for your agent, for one server and a short time. You approve each one with your passkey and watch every command.',
+			text: 'A command line for your agent, for one server and a short time. You approve each one with your passkey and watch every command. In a terminal of your own, only you type.',
 			note: 'Not open to every account yet'
 		}
 	];
@@ -122,11 +122,11 @@
 		{ term: 'Deploys', icon: RocketIcon, text: 'Health checks, automatic rollback for containers, and systemd programs' },
 		{ term: 'Configuration', icon: SlidersIcon, text: 'Env sets, secrets, managed files, registry logins' },
 		{ term: 'Networking', icon: GlobeIcon, text: 'Your own domain over HTTPS, shared networks between projects' },
-		{ term: 'Visibility', icon: ActivityIcon, text: 'Host metrics, processes, health history, live logs, a check of what is on a host, emails about host problems' },
+		{ term: 'Visibility', icon: ActivityIcon, text: 'Host metrics, processes, health history, live logs, old logs deleted after the days you choose, a check of what is on a host, emails about host problems' },
 		{ term: 'Databases', icon: DatabaseIcon, text: 'Postgres backups to your own S3 bucket, restore tests, restore and move, SQL from the console' },
 		{ term: 'File copy', icon: CopyIcon, text: "An app's files to another of your servers. Every file is compared, and the old ones stay" },
 		{ term: 'Built-in services', icon: PackageIcon, text: "Deploybot's own web server, database jobs and file copy, listed with their state. Turn one off for one project" },
-		{ term: 'Assistant', icon: BotIcon, text: 'Ask in the console how something works, or what is wrong with your servers' },
+		{ term: 'Assistant', icon: BotIcon, text: 'Ask in the console how something works, or what is wrong with your servers. It can prepare a deploy, rollback, restart, stop, run or version change, and nothing runs until you press Confirm' },
 		{ term: 'Teams', icon: UsersIcon, text: 'Organizations, project roles, rights per entry, invite links, projects the whole organization can read' }
 	];
 	const selfHost = [
@@ -286,7 +286,7 @@
 	</ul>
 	<p class="mt-5 max-w-2xl">
 		<a class={linkClass} href={SECURITY_PATH}>Security layers and getting back in</a>: what each lock stops, how to protect a
-		project, how an SSH session is approved, and what to do when you lose your passkeys.
+		project, how an SSH session or a terminal is approved, and what to do when you lose your passkeys.
 	</p>
 	<div class="mt-6 grid gap-4 @min-[40rem]:grid-cols-2">
 		<div class={[tile, 'flex gap-3']}>
