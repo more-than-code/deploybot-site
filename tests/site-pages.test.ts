@@ -345,6 +345,7 @@ describe('site pages', () => {
 		const words = text(render(PrivacyPage).body);
 		assert.match(words, /Amazon Web Services ?provides the server, in Sydney, Australia, that runs Deploybot and stores its database/);
 		assert.match(words, /Your data is stored and processed in Australia/);
+		assert.match(words, /HostUS ?provides the server, in the United States, that runs our issue tracker Defect Drainer/);
 	});
 
 	test('the Privacy Policy says what the public demo collects, and where its sample apps run', () => {
@@ -353,7 +354,7 @@ describe('site pages', () => {
 		assert.match(words, /We keep your IP address in memory, not on disk, for about a day/);
 		const processors = words.slice(words.indexOf('Who processes your data'));
 		assert.match(processors, /Microsoft Azure ?provides the server, in New Zealand, that runs the public demo's sample apps/);
-		assert.match(processors, /three exceptions: the public demo's sample apps run in New Zealand, the copies of the pictures in your reports are stored in Cloudflare's Oceania region, and/);
+		assert.match(processors, /four exceptions: the public demo's sample apps run in New Zealand, the pictures in your reports and our smaller copies of them are stored in Cloudflare's Oceania region, and two things are in the United States: the text of your reports in our issue tracker, and the copy/);
 	});
 
 	test('the Privacy Policy says that copies of the pictures in reports are kept, and where', () => {

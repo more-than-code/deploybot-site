@@ -213,8 +213,9 @@
 			database, and the storage there for our encrypted database backups.
 		</li>
 		<li>
-			<strong>HostUS</strong> provided our earlier server, in the United States. Until we delete it, that server still holds
-			a copy of the database from before we moved on 30 December 2026. It is no longer used.
+			<strong>HostUS</strong> provides the server, in the United States, that runs our issue tracker Defect Drainer and stores
+			its database, with the text of the reports you send us. It ran Deploybot too until 30 December 2026, and still holds a
+			copy of our database from before that day, until we delete that copy.
 		</li>
 		<li>
 			<strong>Microsoft Azure</strong> provides the server, in New Zealand, that runs the public demo's sample
@@ -240,6 +241,7 @@
 			send to Deploybot. It also measures visits to deploybot.dev
 			with Cloudflare Web Analytics. Its Turnstile runs the check for robots in the console, in the demo and before a visitor's first question to the assistant.
 			Cloudflare also stores the smaller copies of the pictures in your reports, in its Oceania region. It receives them encrypted, without your name or email address.
+			The pictures that we pass on to our issue tracker are stored there too.
 		</li>
 		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the
@@ -247,9 +249,10 @@
 		</li>
 	</ul>
 	<p>
-		Your data is stored and processed in Australia, which may be outside your country. There are three
-		exceptions: the public demo's sample apps run in New Zealand, the copies of the pictures in your reports are stored
-		in Cloudflare's Oceania region, and the earlier copy of the database is in the United States.
+		Your data is stored and processed in Australia, which may be outside your country. There are four
+		exceptions: the public demo's sample apps run in New Zealand, the pictures in your reports and our smaller copies of
+		them are stored in Cloudflare's Oceania region, and two things are in the United States: the text of your reports in our
+		issue tracker, and the copy of our database from before 30 December 2026.
 		Google sign-in, GitHub sign-in, Resend, Anthropic, GoatCounter and Cloudflare may process data in other regions.
 	</p>
 
