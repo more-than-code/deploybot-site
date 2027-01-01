@@ -126,7 +126,7 @@
 		{ term: 'Databases', icon: DatabaseIcon, text: 'Postgres backups to your own S3 bucket, restore tests, restore and move, SQL from the console' },
 		{ term: 'File copy', icon: CopyIcon, text: "An app's files to another of your servers. Every file is compared, and the old ones stay" },
 		{ term: 'Built-in services', icon: PackageIcon, text: "Deploybot's own web server, database jobs and file copy, listed with their state. Turn one off for one project" },
-		{ term: 'Assistant', icon: BotIcon, text: 'Ask in the console how something works, or what is wrong with your servers. It can prepare a deploy or restart for you; nothing runs until you press Confirm' },
+		{ term: 'Assistant', icon: BotIcon, text: 'Ask in the console how something works, or what is wrong with your servers. Preparing a deploy or restart for you is on trial and not open to every account yet' },
 		{ term: 'Teams', icon: UsersIcon, text: 'Organizations, project roles, rights per entry, invite links, projects the whole organization can read' }
 	];
 	const selfHost = [
