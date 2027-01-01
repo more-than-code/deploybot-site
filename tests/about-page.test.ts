@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { render } from 'svelte/server';
+import { SiteChat } from '@more-than-code/product-kit-site';
 import AboutPage from '../src/routes/+page.svelte';
 import About from '../src/lib/site/About.svelte';
 import { ABOUT_EN } from '../src/lib/site/about-en.ts';
@@ -66,8 +67,25 @@ describe('landing page', () => {
 			const links = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ href: m[1], text: text(m[2] ?? '') }));
 			const starts = links.flatMap((link, at) => (link.text === copy.start.text ? [at] : []));
 			assert.equal(starts.length, 2, 'the hero and the closing band');
-			for (const at of starts) assert.deepEqual(links[at + 1], { href: copy.demo.href, text: `${copy.demo.text} ${copy.demo.note} ${copy.demo.live}` });
+			for (const at of starts) assert.deepEqual(links[at + 1], { href: copy.demo.href, text: `${copy.demo.text} ${copy.demo.note}` });
+			assert.equal(text(page).split(`${copy.demo.text} ${copy.demo.note} ${copy.demo.live}`).length - 1, 2, 'the Live tag right after each');
 		}
+	});
+
+	test('the page\'s buttons, the video\'s and the assistant\'s jump on hover, from one rule, and not with less motion (DD 6euj)', () => {
+		const buttons = [...body.matchAll(/<a\b[^>]*class="([^"]*\bmin-h-12\b[^"]*)"/g)].map((m) => m[1] ?? '');
+		assert.equal(buttons.length, 5, 'three in the hero, two in the closing band');
+		for (const button of buttons) assert.match(button, /\bfx-jumpy\b/);
+		const css = readFileSync(new URL('../src/app.css', import.meta.url), 'utf8');
+		const both = /\.fx-jumpy:hover,\s*\[data-site-video\] summary:hover > \.play,\s*body:has\(\.fx-digits\) \[data-site-chat\] > \.open:hover\b/g;
+		assert.equal(css.match(both)?.length, 2, 'the jump and the less-motion rule');
+		const jump = css.match(/@keyframes fx-jump \{[\s\S]*?\n\}/)?.[0] ?? '';
+		assert.match(jump, /mask: linear-gradient/);
+		assert.doesNotMatch(jump, /clip-path/, 'a clipped strip ends the hover, and the jump starts again and again');
+		// The names the rule needs from the page and from Product Kit's two buttons.
+		assert.ok(body.includes('class="fx-digits'));
+		assert.match(body, /data-site-video[\s\S]*?<summary\b(?:(?!<\/summary>)[\s\S])*<span class="play\b/);
+		assert.match(render(SiteChat, { props: { page: 'https://example.com', title: 'x' } }).body, /data-site-chat[^>]*>\s*(<!--[^>]*-->\s*)*<button type="button" class="open\b/);
 	});
 
 	test('no commands, addresses, part names or tool jargon: those are on /docs', () => {
