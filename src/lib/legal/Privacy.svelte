@@ -236,7 +236,8 @@
 		</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev and the public demo's page, the steps visitors take in the demo, and plays of the video on deploybot.dev.</li>
 		<li>
-			<strong>Cloudflare</strong> delivers deploybot.dev and the public demo's page, and measures visits to deploybot.dev
+			<strong>Cloudflare</strong> delivers deploybot.dev, the public demo's page and the console, and passes on what your browser, AI agents and hosts
+			send to Deploybot. It also measures visits to deploybot.dev
 			with Cloudflare Web Analytics. Its Turnstile runs the check for robots in the console, in the demo and before a visitor's first question to the assistant.
 			Cloudflare also stores the smaller copies of the pictures in your reports, in its Oceania region. It receives them encrypted, without your name or email address.
 		</li>

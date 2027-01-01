@@ -122,11 +122,11 @@
 		{ term: 'Deploys', icon: RocketIcon, text: 'Health checks, automatic rollback for containers, and systemd programs' },
 		{ term: 'Configuration', icon: SlidersIcon, text: 'Env sets, secrets, managed files, registry logins' },
 		{ term: 'Networking', icon: GlobeIcon, text: 'Your own domain over HTTPS, shared networks between projects' },
-		{ term: 'Visibility', icon: ActivityIcon, text: 'Host metrics, processes, health history, live logs, old logs deleted after the days you choose, a check of what is on a host, emails about host problems' },
+		{ term: 'Visibility', icon: ActivityIcon, text: 'Host metrics, processes, health history, live logs, old logs deleted after a set time, a check of what is on a host, emails about host problems' },
 		{ term: 'Databases', icon: DatabaseIcon, text: 'Postgres backups to your own S3 bucket, restore tests, restore and move, SQL from the console' },
 		{ term: 'File copy', icon: CopyIcon, text: "An app's files to another of your servers. Every file is compared, and the old ones stay" },
 		{ term: 'Built-in services', icon: PackageIcon, text: "Deploybot's own web server, database jobs and file copy, listed with their state. Turn one off for one project" },
-		{ term: 'Assistant', icon: BotIcon, text: 'Ask in the console how something works, or what is wrong with your servers. It can prepare a deploy, rollback, restart, stop, run or version change, and nothing runs until you press Confirm' },
+		{ term: 'Assistant', icon: BotIcon, text: 'Ask in the console how something works, or what is wrong with your servers. It can prepare a deploy or restart for you; nothing runs until you press Confirm' },
 		{ term: 'Teams', icon: UsersIcon, text: 'Organizations, project roles, rights per entry, invite links, projects the whole organization can read' }
 	];
 	const selfHost = [
