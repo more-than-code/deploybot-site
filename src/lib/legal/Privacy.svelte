@@ -61,7 +61,7 @@
 			Deploybot are hidden where it recognizes them, but anything else a command prints is kept as it is.
 			When you open a terminal on a host and type in it yourself, we do not keep what you type or see. It passes
 			through our server and Cloudflare. We keep who opened it, on which host, for how long, when it opened and ended and why, and how
-			much was typed and shown.
+			much was typed and shown. The host itself can keep your commands, for example in its shell history.
 		</li>
 		<li>
 			<strong>Technical data.</strong> A session cookie that keeps you signed in, a cookie that remembers

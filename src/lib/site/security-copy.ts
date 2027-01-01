@@ -140,10 +140,10 @@ export const SECURITY_EN: SecurityCopy = {
 			title: 'A terminal you type in yourself',
 			intro: "You can also work on a server yourself, from a computer or a phone. In the console, open the server's page, then its SSH tab, and choose Open terminal. You approve it with the same passkey, and the relay and the server check it in the same way.",
 			items: [
-				'No AI agent can open it, see it or type in it.',
+				'No AI agent can open it, read it or type in it.',
 				'It works only in the browser tab where you opened it. Any other tab, and any other owner or admin, can only see that it is open and end it.',
-				'It ends when the time you chose is over, 2 hours at most, when you press End now, or some minutes after its page is gone.',
-				'What you type and see is not stored. Deploybot keeps who opened it, on which server, when, and how it ended.',
+				'It ends when the time you chose is over, 2 hours at most, when you press End now or sign out, or some minutes after its page is gone.',
+				'Deploybot does not store what you type or see. It keeps who opened it, on which server, when, and how it ended. The server itself can keep your commands, for example in its shell history.',
 				'You work as root. What you type passes through the Deploybot server and the network service in front of it, so do not type passwords of other systems there.'
 			]
 		},
@@ -327,10 +327,10 @@ export const SECURITY_CN: SecurityCopy = {
 			title: '由你自己输入的终端',
 			intro: '你也可以用电脑或手机，亲自在服务器上操作。在控制台中打开服务器的页面，进入 SSH 标签页，选择“打开终端”。你用同一个通行密钥批准，中继和服务器也以同样的方式核对。',
 			items: [
-				'AI agent 不能打开它，看不到它，也不能在里面输入。',
+				'AI agent 不能打开它，不能读取它的内容，也不能在里面输入。',
 				'它只能在你打开它的那个浏览器标签页中使用。其他标签页，以及其他所有者和管理员，只能看到它开着，并可以结束它。',
-				'你选择的时间到了（最多 2 小时）、你选择“立即结束”，或它的页面关闭几分钟之后，它就会结束。',
-				'你输入和看到的内容不会保存。Deploybot 只记录是谁打开的、在哪台服务器上、什么时间，以及怎样结束的。',
+				'你选择的时间到了（最多 2 小时）、你选择“立即结束”或退出登录，或它的页面关闭几分钟之后，它就会结束。',
+				'Deploybot 不会保存你输入和看到的内容，只记录是谁打开的、在哪台服务器上、什么时间，以及怎样结束的。服务器本身可能会保存你的命令，例如在 shell 历史记录中。',
 				'你是以 root 身份操作。你输入的内容会经过 Deploybot 服务器和它前面的网络服务，所以不要在这里输入其他系统的密码。'
 			]
 		},
@@ -511,10 +511,10 @@ export const SECURITY_TW: SecurityCopy = {
 			title: '由你自己輸入的終端機',
 			intro: '你也可以用電腦或手機，親自在伺服器上操作。在主控台中開啟伺服器的頁面，進入 SSH 分頁，選擇「開啟終端機」。你用同一個通行金鑰核准，中繼和伺服器也以同樣的方式核對。',
 			items: [
-				'AI agent 不能開啟它，看不到它，也不能在裡面輸入。',
+				'AI agent 不能開啟它，不能讀取它的內容，也不能在裡面輸入。',
 				'它只能在你開啟它的那個瀏覽器分頁中使用。其他分頁，以及其他擁有者和管理員，只能看到它開著，並可以結束它。',
-				'你選擇的時間到了（最多 2 小時）、你選擇「立即結束」，或它的頁面關閉幾分鐘之後，它就會結束。',
-				'你輸入和看到的內容不會儲存。Deploybot 只記錄是誰開啟的、在哪台伺服器上、什麼時間，以及怎樣結束的。',
+				'你選擇的時間到了（最多 2 小時）、你選擇「立即結束」或登出，或它的頁面關閉幾分鐘之後，它就會結束。',
+				'Deploybot 不會儲存你輸入和看到的內容，只記錄是誰開啟的、在哪台伺服器上、什麼時間，以及怎樣結束的。伺服器本身可能會儲存你的指令，例如在 shell 歷史記錄中。',
 				'你是以 root 身分操作。你輸入的內容會經過 Deploybot 伺服器和它前面的網路服務，所以不要在這裡輸入其他系統的密碼。'
 			]
 		},
