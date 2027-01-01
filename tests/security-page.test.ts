@@ -30,7 +30,7 @@ describe('security page', () => {
 			const page = html(copy);
 			const part = page.slice(page.indexOf('<section id="ssh"'), page.indexOf('<section id="back-in"'));
 			assert.equal(part.match(/<dt\b/g)?.length, 6);
-			for (const words of [copy.ssh.now.title, copy.ssh.now.words, ...copy.ssh.stop]) assert.ok(part.includes(words), words);
+			for (const words of [copy.ssh.now.title, copy.ssh.now.words, copy.ssh.terminal.title, copy.ssh.terminal.intro, ...copy.ssh.terminal.items, ...copy.ssh.stop]) assert.ok(part.includes(words), words);
 			for (const key of copy.ssh.keys) for (const words of [key.name, key.kept, key.signs, key.checked]) assert.ok(part.includes(words), words);
 		}
 		assert.ok(html(SECURITY_EN).includes('it can run any command on that server'), 'what a session lets the agent do');

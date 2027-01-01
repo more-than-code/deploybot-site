@@ -43,7 +43,11 @@
 			<strong>What you configure.</strong> Catalog entries, env sets, files and registry credentials.
 			Secret values are encrypted at rest.
 		</li>
-		<li><strong>History.</strong> Deploy history and an audit log of actions in your projects.</li>
+		<li>
+			<strong>History.</strong> Deploy history and an audit log of actions in your projects. The last log lines of your
+			app that we save with a deploy are deleted after 30 days, or sooner when the project deletes its logs sooner. The
+			deploy and its result stay.
+		</li>
 		<li>
 			<strong>SQL on your databases.</strong> When you run SQL from the console, or allow your AI agent to,
 			it runs on your host. We keep the text and the outcome for 90 days, so please do not write a password
@@ -55,6 +59,9 @@
 			approved, the reason, the times and how it ended. We also keep every command and its output, and only the start and
 			the end of a very long output. The commands and output are deleted after 90 days; the rest stays. Secrets saved in
 			Deploybot are hidden where it recognizes them, but anything else a command prints is kept as it is.
+			When you open a terminal on a host and type in it yourself, we do not keep what you type or see. It passes
+			through our server and Cloudflare. We keep who opened it, on which host, for how long, when it opened and ended and why, and how
+			much was typed and shown. The host itself can keep your commands, for example in its shell history.
 		</li>
 		<li>
 			<strong>Technical data.</strong> A session cookie that keeps you signed in, a cookie that remembers
@@ -183,6 +190,8 @@
 			and dates of the reports you sent us. A program
 			takes out secrets it recognises before anything is sent or saved, but it cannot find every one. We keep your chats
 			for 30 days, and you can delete one sooner. Log lines are not saved, except those the assistant quotes in an answer.
+			The assistant can also prepare a change, such as a deploy, for you to confirm. We keep each one and its result with
+			the chat, and delete them with it. The history of your projects says that you made the change with the assistant.
 			We also record what each answer
 			cost, without its text, and keep that for 90 days, even if you delete your account.
 		</li>
@@ -200,7 +209,13 @@
 	<h2>Who processes your data</h2>
 	<ul>
 		<li>
-			<strong>HostUS</strong> provides the server that runs Deploybot and stores its database.
+			<strong>Amazon Web Services</strong> provides the server, in Sydney, Australia, that runs Deploybot and stores its
+			database, and the storage there for our encrypted database backups.
+		</li>
+		<li>
+			<strong>HostUS</strong> provides the server, in the United States, that runs our issue tracker Defect Drainer and stores
+			its database, with the text of the reports you send us. It ran Deploybot too until 30 December 2026, and still holds a
+			copy of our database from before that day, until we delete that copy.
 		</li>
 		<li>
 			<strong>Microsoft Azure</strong> provides the server, in New Zealand, that runs the public demo's sample
@@ -222,9 +237,11 @@
 		</li>
 		<li><strong>GoatCounter</strong> counts page views on deploybot.dev and the public demo's page, the steps visitors take in the demo, and plays of the video on deploybot.dev.</li>
 		<li>
-			<strong>Cloudflare</strong> delivers deploybot.dev and the public demo's page, and measures visits to deploybot.dev
+			<strong>Cloudflare</strong> delivers deploybot.dev, the public demo's page and the console, and passes on what your browser, AI agents and hosts
+			send to Deploybot. It also measures visits to deploybot.dev
 			with Cloudflare Web Analytics. Its Turnstile runs the check for robots in the console, in the demo and before a visitor's first question to the assistant.
 			Cloudflare also stores the smaller copies of the pictures in your reports, in its Oceania region. It receives them encrypted, without your name or email address.
+			The pictures that we pass on to our issue tracker are stored there too.
 		</li>
 		<li>
 			<strong>Your own hosts</strong> run the agent and receive what you deploy to them, including the
@@ -232,9 +249,10 @@
 		</li>
 	</ul>
 	<p>
-		Your data is stored and processed in the United States, which may be outside your country. There are two
-		exceptions: the public demo's sample apps run in New Zealand, and the copies of the pictures in your reports are stored
-		in Cloudflare's Oceania region.
+		Your data is stored and processed in Australia, which may be outside your country. There are four
+		exceptions: the public demo's sample apps run in New Zealand, the pictures in your reports and our smaller copies of
+		them are stored in Cloudflare's Oceania region, and two things are in the United States: the text of your reports in our
+		issue tracker, and the copy of our database from before 30 December 2026.
 		Google sign-in, GitHub sign-in, Resend, Anthropic, GoatCounter and Cloudflare may process data in other regions.
 	</p>
 
